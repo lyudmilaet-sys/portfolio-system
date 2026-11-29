@@ -80,6 +80,23 @@
   --spacing-section-80: 80px;
   --spacing-section-96: 96px;
   --spacing-section-120: 120px;
+
+  /* Motion: animate-* (Marquee). Use only with motion-safe:, so it stops for reduced motion. */
+  --animate-marquee: marquee 60s linear infinite; /* one full loop of the strip */
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Pauses any animation: Marquee's Pause button, hover and keyboard focus (WCAG 2.2.2). */
+@utility animation-paused {
+  animation-play-state: paused;
 }
 
 /*

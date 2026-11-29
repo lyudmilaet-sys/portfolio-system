@@ -6,6 +6,7 @@ import coverOldLion from "@/assets/cover-old-lion.png";
 import portrait from "@/assets/portrait.png";
 import { Button } from "@/components/Button/Button";
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
+import { Marquee } from "@/components/Marquee/Marquee";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 
@@ -41,6 +42,23 @@ const cases: { title: string; description: string; image: StaticImageData }[] = 
 ];
 
 const path = ["20 years of teaching", "UX/UI", "AI"];
+
+// Marquee: areas of work, list from docs/plan.md, block 3.
+const areas = [
+  "UX/UI Design",
+  "AI UX/UI Engineering",
+  "UX Research",
+  "Competitor Analysis",
+  "User Flow",
+  "Information Architecture",
+  "Wireframing",
+  "Prototyping",
+  "UI Design",
+  "Design Systems",
+  "Interaction Design",
+  "Figma",
+  "AI Tools (Claude)",
+];
 
 // About block: text and numbers from docs/copy.md.
 const aboutStats = [
@@ -139,7 +157,15 @@ export default function Home() {
             </ul>
           </section>
 
-          {/* About: text on the left, numbers on the right (under the text on narrow screens). 48 + main's 48 gap = 96 from the cases. */}
+          {/* Areas of work: block 3 of the plan. 48 + main's 48 gap = 96 from the cases. */}
+          <section aria-labelledby="areas-title" className="pt-section-48">
+            <h2 id="areas-title" className="sr-only">
+              What I do
+            </h2>
+            <Marquee items={areas} />
+          </section>
+
+          {/* About: text on the left, numbers on the right (under the text on narrow screens). 48 + main's 48 gap = 96 from the strip. */}
           <section id="about" aria-labelledby="about-title" className="flex flex-col gap-8 pt-section-48">
             <h2 id="about-title" className="text-heading">
               About me

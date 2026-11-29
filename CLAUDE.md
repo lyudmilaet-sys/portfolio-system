@@ -58,6 +58,7 @@
 - **Форма кишені** (лише WorkCard): `rounded-sheet` (12, аркуш), `rounded-t-pocket` (48, верх передньої стінки), `inset-x-sheet-inset` (12%), `h-pocket-front` (58%).
 - **Пропорції:** `aspect-cover` (2:1, обкладинка кейсу), `aspect-portrait` (5:6, фото).
 - **Підкреслення посилань:** утиліта `link-underline` у `globals.css` (2 px, відступ 8 px), колір через `decoration-*`.
+- **Рух:** `animate-marquee` (оберт біжучого рядка) лише з `motion-safe:`; утиліта `animation-paused` у `globals.css` зупиняє анімацію. Кожен рух довше 5 с має кнопку паузи й вимикається для «зменшити рух».
 
 ## Компоненти
 
@@ -70,6 +71,7 @@
 | **Navigation** | від `md` — рядок посилань; нижче — кнопка Menu і панель поверх контенту (Escape закриває) | default, hover, focus, активний (`activeHref`, `aria-current="page"`) |
 | **LanguageSwitch** | EN / DE через скісну риску | поточна (`current`, `aria-current`), інша, hover, focus |
 | **WorkCard** | обкладинка-кишеня (`image` з `src/assets` або порожній аркуш), назва, опис; уся картка — посилання | default, hover і focus (аркуш висувається, назва `accent`) |
+| **Marquee** | біжучий рядок напрямів (`items`), друга копія для безшовного кола; кнопка Pause / Play (Button `secondary`) | рух, пауза (кнопка, наведення, фокус), без руху для «зменшити рух» (пункти в кілька рядків, без кнопки) |
 
 Сторінка токенів у Storybook: `Foundations/Tokens` ([src/foundations/Tokens.mdx](src/foundations/Tokens.mdx)).
 

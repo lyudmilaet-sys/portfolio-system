@@ -123,6 +123,16 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
 
 \`link-underline\` — утиліта з \`globals.css\`: підкреслення товщиною 2 і з відступом 8, колір задається \`decoration-*\`. Контур фокусу — \`outline-ink\` товщиною 2; відступ 2 для кнопок і полів, 4 для посилань і карток.
 
+## Рух
+
+\`animate-marquee\` — один повний оберт біжучого рядка (компонент Marquee), рівномірно. Ставиться лише з \`motion-safe:\`, тож для тих, хто вимкнув рух у системі, нічого не рухається. \`animation-paused\` — утиліта з \`globals.css\`, що зупиняє анімацію (кнопка Pause, наведення, фокус).
+
+<div className="sb-unstyled font-sans text-ink overflow-hidden rounded-card border border-line p-6">
+  <div className="flex w-max gap-8 pr-8 text-nav motion-safe:animate-marquee hover:animation-paused">
+    <span>animate-marquee ·</span><span>наведіть, щоб зупинити ·</span><span>animate-marquee ·</span><span>наведіть, щоб зупинити ·</span>
+  </div>
+</div>
+
 ## Відступи
 
 Дозволені кроки: 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4` тощо).
