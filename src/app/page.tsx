@@ -42,6 +42,13 @@ const cases: { title: string; description: string; image: StaticImageData }[] = 
 
 const path = ["20 years of teaching", "UX/UI", "AI"];
 
+// About block: text and numbers from docs/copy.md.
+const aboutStats = [
+  { value: "20", label: "years of teaching English" },
+  { value: "2026", label: "in UX/UI design since March" },
+  { value: "4", label: "case studies" },
+];
+
 export default function Home() {
   return (
     <div id="top" className="bg-canvas px-4 font-sans text-ink lg:px-8 xl:px-section-80">
@@ -130,6 +137,36 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          {/* About: text on the left, numbers on the right (under the text on narrow screens). 48 + main's 48 gap = 96 from the cases. */}
+          <section id="about" aria-labelledby="about-title" className="flex flex-col gap-8 pt-section-48">
+            <h2 id="about-title" className="text-heading">
+              About me
+            </h2>
+            <div className="flex flex-col gap-section-48 lg:flex-row lg:justify-between lg:gap-section-96">
+              <div className="flex max-w-lead flex-col gap-6 text-body md:text-lead">
+                <p>
+                  Hi! I&apos;m Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design,
+                  technology and artificial intelligence meet. I design interfaces around users&apos; needs, build user
+                  flows, create wireframes and prototypes, and use AI tools to speed up research, generate ideas and
+                  improve the design process.
+                </p>
+                <p>
+                  For over 20 years I taught English, and this experience helps me create digital products that are easy
+                  to use and understand. It taught me to understand people&apos;s needs, analyse their behaviour and
+                  explain complex things in simple words.
+                </p>
+              </div>
+              <dl className="grid grid-cols-3 gap-6 lg:flex lg:w-photo lg:shrink-0 lg:flex-col lg:gap-8">
+                {aboutStats.map((stat) => (
+                  <div key={stat.label} className="flex flex-col-reverse justify-end gap-2">
+                    <dt className="text-caption text-ink-muted">{stat.label}</dt>
+                    <dd className="text-heading md:text-display-tablet">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </section>
         </main>
       </div>

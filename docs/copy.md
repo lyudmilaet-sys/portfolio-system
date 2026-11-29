@@ -26,3 +26,30 @@
 Примітки:
 - Цифру «20 років викладання» прибрано з підзаголовка; її варто дати нижче, у блоці «Коротко про мене».
 - AI у тексті лише в назві ролі; роботу з AI показати в блоці «Як я працюю з AI».
+
+## Головна — «Коротко про мене» (`#about`)
+
+Текст Liudmyla, Nov 29, 2026; узято як є, можлива корекція пізніше.
+
+**EN**
+
+- Заголовок секції: About me
+- Абзац 1: Hi! I'm Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design, technology and artificial intelligence meet. I design interfaces around users' needs, build user flows, create wireframes and prototypes, and use AI tools to speed up research, generate ideas and improve the design process.
+- Абзац 2: For over 20 years I taught English, and this experience helps me create digital products that are easy to use and understand. It taught me to understand people's needs, analyse their behaviour and explain complex things in simple words.
+- Цифри: **20** — years of teaching English; **2026** — in UX/UI design since March; **4** — case studies.
+
+**DE** (переклад, ще не затверджено)
+
+- Заголовок секції: Über mich
+- Абзац 1: Hallo! Ich bin Liudmyla, UX/UI Designerin und AI UX/UI Engineer. Ich entwickle digitale Produkte an der Schnittstelle von Design, Technologie und künstlicher Intelligenz. Ich gestalte Interfaces, die sich an den Bedürfnissen der Nutzer orientieren, entwickle User Flows, erstelle Wireframes und Prototypen und nutze AI-Tools, um Recherchen zu beschleunigen, Ideen zu entwickeln und den Designprozess zu verbessern.
+- Абзац 2: Über 20 Jahre habe ich Englisch unterrichtet, und diese Erfahrung hilft mir, benutzerfreundliche und verständliche digitale Produkte zu gestalten. Sie hat mich gelehrt, die Bedürfnisse von Menschen zu verstehen, ihr Verhalten zu analysieren und komplexe Dinge einfach zu erklären.
+- Цифри: **20** — Jahre Englischunterricht; **2026** — seit März im UX/UI Design; **4** — Fallstudien.
+
+**RU** (оригінал Liudmyla, для довідки)
+
+- Привет! Меня зовут Людмила. Я UX/UI Designer и AI UX/UI Engineer. Создаю цифровые продукты на стыке дизайна, технологий и искусственного интеллекта. Проектирую интерфейсы, ориентированные на потребности пользователей, разрабатываю пользовательские сценарии, создаю wireframes и прототипы, а также использую AI-инструменты для ускорения исследований, генерации идей и улучшения процесса проектирования.
+- Более 20 лет я преподавала английский язык, и этот опыт помогает мне создавать удобные и понятные цифровые продукты. Он научил меня понимать потребности людей, анализировать их поведение и объяснять сложные вещи простым языком.
+
+Примітки:
+- Третя цифра — «4 case studies»: лише те, що є на сайті (лендинг ресторану не показано).
+- «Ускорение исследований, генерация идей» в інтерв'ю не звучали; при корекції звірити з блоком «Як я працюю з AI».
