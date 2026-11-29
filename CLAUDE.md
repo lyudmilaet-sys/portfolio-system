@@ -92,5 +92,6 @@
 - План сайту: [docs/plan.md](docs/plan.md)
 - Чернетка токенів з макета першого екрана: [docs/tokens.md](docs/tokens.md)
 - Факти для текстів головної (з відповідей Liudmyla): [docs/facts.md](docs/facts.md)
+- Затверджені тексти сайту: [docs/copy.md](docs/copy.md)
 - Storybook: https://portfolio-system-psi.vercel.app/storybook (локально — `npm run storybook` → http://localhost:6006)
 - Живий сайт: https://portfolio-system-psi.vercel.app
