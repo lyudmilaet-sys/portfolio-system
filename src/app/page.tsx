@@ -65,12 +65,14 @@ export default function Home() {
             <div className="flex flex-1 flex-col gap-8 lg:justify-between lg:gap-section-48">
               <div className="flex flex-col gap-8">
                 <h1 id="hero-title" className="max-w-headline text-heading md:text-display-tablet xl:text-display">
-                  I design intuitive products that people like and that work for business.
+                  I design intuitive products that <span className="text-accent">people like</span> and that{" "}
+                  <span className="text-accent">work for business</span>.
                 </h1>
-                {/* Approved copy: docs/copy.md */}
+                {/* Approved copy: docs/copy.md. Accent marks the result and the difference (CLAUDE.md, colours). */}
                 <p className="max-w-lead text-body md:text-lead">
-                  UX/UI Designer &amp; AI UX/UI Engineer with a teaching background, turning complex information into
-                  clear digital products for startups and tech companies.
+                  UX/UI Designer &amp; AI UX/UI Engineer with a <span className="text-accent">teaching background</span>,
+                  turning complex information into <span className="text-accent">clear digital products</span> for
+                  startups and tech companies.
                 </p>
               </div>
               <div className="flex flex-wrap items-start gap-6">
