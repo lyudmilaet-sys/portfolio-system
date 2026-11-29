@@ -70,8 +70,8 @@ export default function Home() {
                 </h1>
                 {/* Approved copy: docs/copy.md. Accent marks the result and the difference (CLAUDE.md, colours). */}
                 <p className="max-w-lead text-body md:text-lead">
-                  UX/UI Designer &amp; AI UX/UI Engineer with a <span className="text-accent">teaching background</span>,
-                  turning complex information into <span className="text-accent">clear digital products</span> for
+                  UX/UI Designer &amp; AI UX/UI Engineer with a <span className="font-medium text-accent">teaching background</span>,
+                  turning complex information into <span className="font-medium text-accent">clear digital products</span> for
                   startups and tech companies.
                 </p>
               </div>
