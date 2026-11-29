@@ -4,6 +4,7 @@ import coverHealthMate from "@/assets/cover-healthmate.png";
 import coverHotelNostalgia from "@/assets/cover-hotel-nostalgia.webp";
 import coverOldLion from "@/assets/cover-old-lion.png";
 import portrait from "@/assets/portrait.png";
+import { ContactForm } from "@/app/contact/ContactForm";
 import { Button } from "@/components/Button/Button";
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { Marquee } from "@/components/Marquee/Marquee";
@@ -192,6 +193,16 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
+            </div>
+          </section>
+
+          {/* Contact form: layout in docs/homepage.md. Right column (lg+) stays free for the rest of block 9. */}
+          <section id="contacts" aria-labelledby="contacts-title" className="flex flex-col gap-8 pt-section-48">
+            <h2 id="contacts-title" className="text-heading">
+              Contacts
+            </h2>
+            <div className="max-w-lead">
+              <ContactForm />
             </div>
           </section>
         </main>

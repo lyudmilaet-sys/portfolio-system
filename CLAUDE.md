@@ -67,7 +67,7 @@
 | Компонент | Варіанти | Стани |
 | --- | --- | --- |
 | **Button** | `primary` / `secondary`; `md` / `lg`; без `href` — `<button>`, з `href` — `<a>` (`download` для файлу) | default, hover, focus, disabled (`aria-disabled` + `disabledReason`) |
-| **FormField** | один: поле з підписом над ним | default, hover, focus, заповнене, помилка (`error` + `errorMessage`, іконка, `aria-invalid`), disabled (атрибут `disabled`) |
+| **FormField** | поле з підписом над ним; `multiline` — багаторядкове (`rounded-card`); `hint` — підказка під полем | default, hover, focus, заповнене, помилка (`error` + `errorMessage`, іконка, прихований префікс «Error:», `aria-invalid`; підказку заміняє текст помилки), disabled (атрибут `disabled`) |
 | **Navigation** | від `md` — рядок посилань; нижче — кнопка Menu і панель поверх контенту (Escape закриває) | default, hover, focus, активний (`activeHref`, `aria-current="page"`) |
 | **LanguageSwitch** | EN / DE через скісну риску | поточна (`current`, `aria-current`), інша, hover, focus |
 | **WorkCard** | обкладинка-кишеня (`image` з `src/assets` або порожній аркуш), назва, опис; уся картка — посилання | default, hover і focus (аркуш висувається, назва `accent`) |
@@ -96,5 +96,7 @@
 - Чернетка токенів з макета першого екрана: [docs/tokens.md](docs/tokens.md)
 - Факти для текстів головної (з відповідей Liudmyla): [docs/facts.md](docs/facts.md)
 - Затверджені тексти сайту: [docs/copy.md](docs/copy.md)
+- Розкладка блоків головної поза макетом (форма заявки): [docs/homepage.md](docs/homepage.md)
+- Форма заявки: `src/app/contact/` — тексти й перевірки `validation.ts` (спільні для браузера й сервера), Server Action `actions.ts` (лист поки не надсилається), `ContactForm.tsx`
 - Storybook: https://portfolio-system-psi.vercel.app/storybook (локально — `npm run storybook` → http://localhost:6006)
 - Живий сайт: https://portfolio-system-psi.vercel.app

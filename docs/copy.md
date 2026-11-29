@@ -53,3 +53,30 @@
 Примітки:
 - Третя цифра — «4 case studies»: лише те, що є на сайті (лендинг ресторану не показано).
 - «Ускорение исследований, генерация идей» в інтерв'ю не звучали; при корекції звірити з блоком «Як я працюю з AI».
+
+## Головна — форма заявки (`#contacts`)
+
+Затверджено Liudmyla, Nov 29, 2026. Звертання на ви (у DE — Sie). На сайті поки лише EN.
+
+| Поле або ситуація | EN | DE |
+| --- | --- | --- |
+| Заголовок секції | Contacts | Kontakt |
+| Мітка: ім'я | Name | Name |
+| Мітка: пошта | Email | E-Mail |
+| Мітка: повідомлення | Message | Nachricht |
+| Підказка під повідомленням | Up to 1000 characters | Bis zu 1000 Zeichen |
+| Кнопка | Send message | Nachricht senden |
+| Рядок під кнопкою | I reply within one business day. | Ich antworte innerhalb eines Werktags. |
+| Заголовок зведення помилок | To send your message, correct these fields: | Korrigieren Sie diese Felder, um Ihre Nachricht zu senden: |
+| Ім'я порожнє | Enter your name | Geben Sie Ihren Namen ein |
+| Пошта порожня | Enter your email | Geben Sie Ihre E-Mail ein |
+| Пошта в неправильному форматі | Email must look like name@example.com | Die E-Mail muss das Format name@example.com haben |
+| Повідомлення порожнє | Enter your message | Geben Sie Ihre Nachricht ein |
+| Повідомлення довше за 1000 символів | Message must be 1000 characters or fewer | Die Nachricht darf höchstens 1000 Zeichen lang sein |
+| Префікс помилки для скрінрідера (прихований) | Error: | Fehler: |
+| Кнопка під час надсилання | Sending… | Wird gesendet… |
+| Успіх | Your message has been sent. I will reply to your email within one business day. | Ihre Nachricht wurde gesendet. Ich antworte Ihnen innerhalb eines Werktags per E-Mail. |
+| Збій | Your message wasn't sent because of a technical error. Try again or write to lyudmila.et@gmail.com. | Ihre Nachricht wurde wegen eines technischen Fehlers nicht gesendet. Versuchen Sie es noch einmal oder schreiben Sie an lyudmila.et@gmail.com. |
+| Мітка поля-пастки (приховане) | Leave this field empty | Dieses Feld leer lassen |
+
+Примітки: «Contacts» узято з пункту меню; DE «Kontakt» і «Fehler:» — переклад, ще не затверджено.
