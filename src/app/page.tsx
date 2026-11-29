@@ -65,13 +65,13 @@ export default function Home() {
             <div className="flex flex-1 flex-col gap-8 lg:justify-between lg:gap-section-48">
               <div className="flex flex-col gap-8">
                 <h1 id="hero-title" className="max-w-headline text-heading md:text-display-tablet xl:text-display">
-                  I design intuitive products that <span className="text-accent">people like</span> and that{" "}
-                  <span className="text-accent">work for business</span>.
+                  I design intuitive products that <span className="text-highlight">people like</span> and that{" "}
+                  <span className="text-highlight">work for business</span>.
                 </h1>
-                {/* Approved copy: docs/copy.md. Accent marks the result and the difference (CLAUDE.md, colours). */}
+                {/* Approved copy: docs/copy.md. highlight (copper) marks the result and the difference (CLAUDE.md, colours). */}
                 <p className="max-w-lead text-body md:text-lead">
-                  UX/UI Designer &amp; AI UX/UI Engineer with a <span className="font-medium text-accent">teaching background</span>,
-                  turning complex information into <span className="font-medium text-accent">clear digital products</span> for
+                  UX/UI Designer &amp; AI UX/UI Engineer with a <span className="font-medium text-highlight">teaching background</span>,
+                  turning complex information into <span className="font-medium text-highlight">clear digital products</span> for
                   startups and tech companies.
                 </p>
               </div>
