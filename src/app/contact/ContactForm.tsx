@@ -147,7 +147,7 @@ export function ContactForm() {
           </div>
 
           <div className="flex flex-col items-start gap-3">
-            <Button type="submit" disabled={pending}>
+            <Button type="submit" fullWidth="mobile" disabled={pending}>
               {pending ? contactText.sending : contactText.submit}
             </Button>
             <p className="text-caption text-ink-muted">{contactText.replyTime}</p>

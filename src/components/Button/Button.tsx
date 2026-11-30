@@ -12,6 +12,7 @@ import {
 
 export type ButtonVariant = "primary" | "secondary";
 export type ButtonSize = "md" | "lg";
+export type ButtonWidth = "auto" | "mobile" | "always";
 
 export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
   /** Текст кнопки. Коротка дія дієсловом: «View case studies», «Download CV». */
@@ -41,6 +42,11 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disable
    * і зв'язане з нею через `aria-describedby`.
    */
   disabledReason?: string;
+  /**
+   * Ширина: `auto` — за текстом; `mobile` — на всю ширину на телефоні (до `md`), далі за текстом;
+   * `always` — завжди на всю ширину контейнера.
+   */
+  fullWidth?: ButtonWidth;
   /** Посилання на сам елемент (`<button>` або `<a>`), наприклад щоб повернути на нього фокус. */
   ref?: Ref<HTMLButtonElement>;
 };
@@ -63,6 +69,13 @@ const variants: Record<ButtonVariant, string> = {
   secondary: "ring-2 ring-inset ring-ink-muted text-accent hover:bg-surface cursor-pointer",
 };
 
+// The button itself and, with a disabledReason, the wrapper that holds it and the reason.
+const widths: Record<ButtonWidth, { button: string; wrapper: string }> = {
+  auto: { button: "", wrapper: "inline-flex" },
+  mobile: { button: "w-full md:w-auto", wrapper: "flex w-full md:inline-flex md:w-auto" },
+  always: { button: "w-full", wrapper: "flex w-full" },
+};
+
 const disabledVariants: Record<ButtonVariant, string> = {
   primary: "bg-surface text-ink-muted cursor-not-allowed",
   secondary: "bg-surface text-ink-muted cursor-not-allowed",
@@ -81,6 +94,7 @@ export function Button({
   download,
   disabled = false,
   disabledReason,
+  fullWidth = "auto",
   type = "button",
   className,
   onClick,
@@ -92,7 +106,13 @@ export function Button({
   const showReason = disabled && Boolean(disabledReason);
   const describedByIds = [describedBy, showReason ? reasonId : undefined].filter(Boolean).join(" ") || undefined;
 
-  const classes = [base, sizes[size], disabled ? disabledVariants[variant] : variants[variant], className]
+  const classes = [
+    base,
+    sizes[size],
+    widths[fullWidth].button,
+    disabled ? disabledVariants[variant] : variants[variant],
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -143,7 +163,7 @@ export function Button({
   if (!showReason) return button;
 
   return (
-    <span className="inline-flex flex-col items-start gap-2">
+    <span className={`${widths[fullWidth].wrapper} flex-col items-start gap-2`}>
       {button}
       <span id={reasonId} className="text-caption text-ink-muted">
         {disabledReason}

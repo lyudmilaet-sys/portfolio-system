@@ -17,6 +17,7 @@ const description = `
 | \`download\` | boolean \\| текст | — | лише з \`href\`: завантажити файл (атрибут \`download\`); рядок — назва файлу |
 | \`disabled\` | boolean | \`false\` | вимикає кнопку через \`aria-disabled\`; вимкнена кнопка завжди \`<button>\`, навіть із \`href\` |
 | \`disabledReason\` | текст | — | пояснення під вимкненою кнопкою, зв'язане через \`aria-describedby\` |
+| \`fullWidth\` | \`auto\` \\| \`mobile\` \\| \`always\` | \`auto\` | ширина: за текстом; на всю ширину лише на телефоні (до \`md\`); завжди на всю ширину |
 | \`type\` | \`button\` \\| \`submit\` \\| \`reset\` | \`button\` | тип кнопки у формі |
 
 Решта атрибутів (\`onClick\`, \`aria-label\`, \`name\` тощо) передаються як є.
@@ -33,6 +34,13 @@ const description = `
 ### Розміри
 - **md** — текст \`text-button\`, відступи \`px-6 py-4\`. Розмір макета першого екрана.
 - **lg** — текст \`text-lead\` + \`font-medium\`, відступи \`px-8 py-3\`.
+
+### Ширина
+- **auto** — за текстом (за замовчуванням).
+- **mobile** — на телефоні (до \`md\`) на всю ширину контейнера, від \`md\` — за текстом. Кнопки першого екрана й форми заявки. Пояснення \`disabledReason\` стоїть під кнопкою так само.
+- **always** — завжди на всю ширину.
+
+Перевіряйте \`mobile\` через Viewport у тулбарі Storybook.
 
 ### Стани
 - **default** — як у варіантах вище.
@@ -83,6 +91,7 @@ const meta = {
     children: { control: "text" },
     href: { control: "text", description: "Порожньо — `<button>`; з адресою — посилання `<a>`." },
     download: { control: "boolean" },
+    fullWidth: { control: "select", options: ["auto", "mobile", "always"] },
   },
   args: {
     children: "View case studies",
@@ -92,6 +101,7 @@ const meta = {
     disabledReason: "CV coming soon",
     href: "",
     download: false,
+    fullWidth: "auto",
   },
 } satisfies Meta<typeof Button>;
 

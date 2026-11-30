@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Image, { type StaticImageData } from "next/image";
 import coverFluentia from "@/assets/cover-fluentia.png";
 import coverHealthMate from "@/assets/cover-healthmate.png";
@@ -83,11 +84,19 @@ const aboutStats = [
   { value: "4", label: "case studies" },
 ];
 
+// The year is read when the page is cached and refreshed daily: Cache Components don't allow
+// a bare `new Date()` while prerendering.
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
+}
+
 export default function Home() {
   return (
     <div id="top" className="bg-canvas px-4 font-sans text-ink lg:px-8 xl:px-section-80">
       <div className="mx-auto max-w-content">
-        <header className="flex flex-wrap items-center justify-between gap-6 pt-6 xl:pt-section-40">
+        <header id="nav" className="flex flex-wrap items-center justify-between gap-6 pt-6 xl:pt-section-40">
           <a
             href="#top"
             className="rounded-control text-heading outline-ink transition-colors hover:text-accent hover:link-underline focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -102,7 +111,7 @@ export default function Home() {
 
         <main className="flex flex-col gap-section-48 pt-8 pb-section-64 xl:pt-section-64 xl:pb-section-120">
           {/* Hero: text on the left, photo with the path caption on the right (photo first on narrow screens). */}
-          <section aria-labelledby="hero-title" className="flex flex-col gap-8 lg:flex-row lg:gap-section-96">
+          <section id="hero" aria-labelledby="hero-title" className="flex flex-col gap-8 lg:flex-row lg:gap-section-96">
             <div className="flex flex-1 flex-col gap-8 lg:justify-between lg:gap-section-48">
               <div className="flex flex-col gap-8">
                 <h1 id="hero-title" className="max-w-headline text-heading md:text-display-tablet xl:text-display">
@@ -116,9 +125,12 @@ export default function Home() {
                   startups and tech companies.
                 </p>
               </div>
-              <div className="flex flex-wrap items-start gap-6">
-                <Button href="#cases">View case studies</Button>
-                <Button variant="secondary" disabled disabledReason="CV coming soon">
+              {/* On a phone the buttons stack and fill the width (docs/homepage.md). */}
+              <div className="flex flex-col gap-6 md:flex-row md:flex-wrap md:items-start">
+                <Button href="#cases" fullWidth="mobile">
+                  View case studies
+                </Button>
+                <Button variant="secondary" fullWidth="mobile" disabled disabledReason="CV coming soon">
                   Download CV
                 </Button>
               </div>
@@ -260,6 +272,33 @@ export default function Home() {
             </div>
           </section>
         </main>
+
+        {/* Footer: name, year, LinkedIn and Behance. Stacked on a phone, one row from md. */}
+        <footer
+          id="footer"
+          className="flex flex-col gap-3 border-t border-line py-8 text-body md:flex-row md:items-center md:justify-between"
+        >
+          <p>
+            Liudmyla Khlystun · <CopyrightYear />
+          </p>
+          <ul className="flex flex-col gap-3 md:flex-row md:gap-8">
+            {contactLinks
+              .filter((link) => link.external)
+              .map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-control outline-ink transition-colors hover:text-accent hover:link-underline focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    {link.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </footer>
       </div>
     </div>
   );

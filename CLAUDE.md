@@ -66,7 +66,7 @@
 
 | Компонент | Варіанти | Стани |
 | --- | --- | --- |
-| **Button** | `primary` / `secondary`; `md` / `lg`; без `href` — `<button>`, з `href` — `<a>` (`download` для файлу) | default, hover, focus, disabled (`aria-disabled` + `disabledReason`) |
+| **Button** | `primary` / `secondary`; `md` / `lg`; ширина `fullWidth` (`auto` / `mobile` / `always`); без `href` — `<button>`, з `href` — `<a>` (`download` для файлу) | default, hover, focus, disabled (`aria-disabled` + `disabledReason`) |
 | **FormField** | поле з підписом над ним; `multiline` — багаторядкове (`rounded-card`); `hint` — підказка під полем | default, hover, focus, заповнене, помилка (`error` + `errorMessage`, іконка, прихований префікс «Error:», `aria-invalid`; підказку заміняє текст помилки), disabled (атрибут `disabled`) |
 | **Navigation** | від `md` — рядок посилань; нижче — кнопка Menu і панель поверх контенту (Escape закриває) | default, hover, focus, активний (`activeHref`, `aria-current="page"`) |
 | **LanguageSwitch** | EN / DE через скісну риску | поточна (`current`, `aria-current`), інша, hover, focus |

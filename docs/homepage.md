@@ -30,3 +30,11 @@
 - Заклик — `text-lead font-semibold`, під ним рядок `text-body` (відступ `gap-3`).
 - Три групи з відступом 32 px (`gap-8`): Work preferences, Languages, Find me online. Заголовки груп — `text-caption font-medium text-ink-muted`, пункти — `text-body`, між пунктами `gap-2`.
 - Посилання — як у меню: `ink`, при наведенні `accent` і `link-underline`, фокус `outline-offset-4`. LinkedIn і Behance — у новій вкладці з прихованим «(opens in a new tab)»; пошта — `mailto:`.
+
+## Навігація, перший екран і футер
+
+Затверджено Liudmyla, Nov 30, 2026 (з опису головної курсу взято лише ці пункти; тексти й секції сайту лишаються як затверджено).
+
+- **`id` секцій:** `nav` (хедер), `hero` (перший екран), `cases`, `about`, `contacts`, `footer`.
+- **Кнопки першого екрана і кнопка форми:** на телефоні (до `md`) одна під одною на всю ширину (Button `fullWidth="mobile"`), від `md` — за текстом.
+- **Футер (`#footer`):** ім'я, рік, LinkedIn і Behance (у новій вкладці). Межа зверху `border-line`, `py-8`, `text-body`. На телефоні — усе одне під одним, від `md` — в один рядок: ім'я з роком ліворуч, посилання праворуч.
