@@ -108,27 +108,25 @@ export function ContactForm() {
           )}
 
           <div className="flex flex-col gap-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <FormField
-                id={fieldIds.name}
-                name="name"
-                label={contactText.labels.name}
-                autoComplete="name"
-                defaultValue={state.values.name}
-                error={Boolean(errors.name)}
-                errorMessage={errors.name}
-              />
-              <FormField
-                id={fieldIds.email}
-                name="email"
-                type="email"
-                label={contactText.labels.email}
-                autoComplete="email"
-                defaultValue={state.values.email}
-                error={Boolean(errors.email)}
-                errorMessage={errors.email}
-              />
-            </div>
+            <FormField
+              id={fieldIds.name}
+              name="name"
+              label={contactText.labels.name}
+              autoComplete="name"
+              defaultValue={state.values.name}
+              error={Boolean(errors.name)}
+              errorMessage={errors.name}
+            />
+            <FormField
+              id={fieldIds.email}
+              name="email"
+              type="email"
+              label={contactText.labels.email}
+              autoComplete="email"
+              defaultValue={state.values.email}
+              error={Boolean(errors.email)}
+              errorMessage={errors.email}
+            />
             <FormField
               id={fieldIds.message}
               name="message"
