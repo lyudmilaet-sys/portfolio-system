@@ -22,3 +22,11 @@
 **Після надсилання.** Форма зникає; повідомлення про успіх (`text-lead`) з'являється в контейнері `role="status"`, який є на сторінці завжди.
 
 **Телефон.** Одна колонка на всю ширину: заголовок, зведення, Name, Email, Message, кнопка, рядок під нею.
+
+### Права колонка: заклик і контакти
+
+Затверджено Liudmyla, Nov 30, 2026. Від `lg` — праворуч від форми, ширина `w-photo` (як цифри в «About me»); нижче `lg` — під формою.
+
+- Заклик — `text-lead font-semibold`, під ним рядок `text-body` (відступ `gap-3`).
+- Три групи з відступом 32 px (`gap-8`): Work preferences, Languages, Find me online. Заголовки груп — `text-caption font-medium text-ink-muted`, пункти — `text-body`, між пунктами `gap-2`.
+- Посилання — як у меню: `ink`, при наведенні `accent` і `link-underline`, фокус `outline-offset-4`. LinkedIn і Behance — у новій вкладці з прихованим «(opens in a new tab)»; пошта — `mailto:`.

@@ -80,3 +80,19 @@
 | Мітка поля-пастки (приховане) | Leave this field empty | Dieses Feld leer lassen |
 
 Примітки: «Contacts» узято з пункту меню; DE «Kontakt» і «Fehler:» — переклад, ще не затверджено.
+
+## Головна — контакти поруч із формою (`#contacts`, блок 9)
+
+Затверджено Liudmyla, Nov 30, 2026. Без «Junior» і без «contract / freelance» (у фактах лише Full-time); мови показуємо.
+
+| Поле або ситуація | EN | DE (переклад, ще не затверджено) |
+| --- | --- | --- |
+| Заклик (заголовок колонки) | Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer | Offen für Vollzeitstellen als UX/UI Designerin oder AI UX/UI Engineer |
+| Під закликом | From startups to large tech companies. | Von Start-ups bis zu großen Tech-Unternehmen. |
+| Заголовок списку | Work preferences | Arbeitswünsche |
+| Пункти | Full-time · Remote or hybrid · Open to international opportunities · Available from January 2027 | Vollzeit · Remote oder hybrid · Offen für internationale Möglichkeiten · Verfügbar ab Januar 2027 |
+| Заголовок мов | Languages | Sprachen |
+| Мови | English C1 · German C1 · Ukrainian and Russian native | Englisch C1 · Deutsch C1 · Ukrainisch und Russisch Muttersprache |
+| Заголовок посилань | Find me online | Online |
+| Посилання | LinkedIn · Behance · lyudmila.et@gmail.com | LinkedIn · Behance · lyudmila.et@gmail.com |
+| Для скрінрідера після LinkedIn і Behance (приховане) | (opens in a new tab) | (öffnet in neuem Tab) |

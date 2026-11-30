@@ -61,6 +61,21 @@ const areas = [
   "AI Tools (Claude)",
 ];
 
+// Next to the contact form: texts from docs/copy.md, links from docs/plan.md (block 9).
+const contactGroups = [
+  {
+    title: "Work preferences",
+    items: ["Full-time", "Remote or hybrid", "Open to international opportunities", "Available from January 2027"],
+  },
+  { title: "Languages", items: ["English C1", "German C1", "Ukrainian and Russian native"] },
+];
+
+const contactLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/liudmyla-khlystun-72532641b/", external: true },
+  { label: "Behance", href: "https://www.behance.net/531cddc8", external: true },
+  { label: "lyudmila.et@gmail.com", href: "mailto:lyudmila.et@gmail.com", external: false },
+];
+
 // About block: text and numbers from docs/copy.md.
 const aboutStats = [
   { value: "20", label: "years of teaching English" },
@@ -201,8 +216,47 @@ export default function Home() {
             <h2 id="contacts-title" className="text-heading">
               Contacts
             </h2>
-            <div className="max-w-lead">
-              <ContactForm />
+            <div className="flex flex-col gap-section-48 lg:flex-row lg:justify-between lg:gap-section-96">
+              <div className="max-w-lead flex-1">
+                <ContactForm />
+              </div>
+
+              {/* Call to action and other ways to get in touch: texts in docs/copy.md, layout in docs/homepage.md. */}
+              <div className="flex flex-col gap-8 lg:w-photo lg:shrink-0">
+                <div className="flex flex-col gap-3">
+                  <h3 className="text-lead font-semibold">
+                    Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer
+                  </h3>
+                  <p className="text-body">From startups to large tech companies.</p>
+                </div>
+                {contactGroups.map((group) => (
+                  <div key={group.title} className="flex flex-col gap-2">
+                    <h4 className="text-caption font-medium text-ink-muted">{group.title}</h4>
+                    <ul className="flex flex-col gap-2 text-body">
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <div className="flex flex-col gap-2">
+                  <h4 className="text-caption font-medium text-ink-muted">Find me online</h4>
+                  <ul className="flex flex-col gap-2 text-body">
+                    {contactLinks.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="rounded-control outline-ink transition-colors hover:text-accent hover:link-underline focus-visible:outline-2 focus-visible:outline-offset-4"
+                        >
+                          {link.label}
+                          {link.external && <span className="sr-only"> (opens in a new tab)</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </section>
         </main>
