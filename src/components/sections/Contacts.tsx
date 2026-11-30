@@ -12,18 +12,19 @@ const contactGroups = [
 /**
  * Contacts (#contacts), variant B: the call to action in large type (the roles in `highlight`, like the
  * hero) with work preferences and languages as two short lines on the left; the form in a light card
- * on the right. The «Contacts» heading is for screen readers and the menu anchor only — the call to
- * action is the visible title. Layout: docs/homepage.md.
+ * on the right. A small «Get in touch» label above the call to action names the section (menu item:
+ * «Contact»). Layout: docs/homepage.md.
  */
 export function Contacts() {
   return (
     <section id="contacts" aria-labelledby="contacts-title" className="pt-section-48">
-      <h2 id="contacts-title" className="sr-only">
-        Contacts
-      </h2>
       <div className="grid gap-section-48 lg:grid-cols-2 lg:gap-section-96">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
+            {/* Small label that names the section for recruiters; the call to action below is the large title. */}
+            <h2 id="contacts-title" className="text-caption font-medium text-ink-muted">
+              Get in touch
+            </h2>
             <h3 className="text-heading xl:text-display-tablet">
               Open to full-time roles as a <span className="text-highlight">UX/UI Designer</span> or{" "}
               <span className="text-highlight">AI UX/UI Engineer</span>

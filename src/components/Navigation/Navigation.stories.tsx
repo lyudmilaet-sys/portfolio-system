@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Navigation } from "./Navigation";
 
 const description = `
-Навігація — пункти меню сайту в хедері: About, Works, Contacts. Активний пункт показує, на якій сторінці чи в якому розділі людина зараз.
+Навігація — пункти меню сайту в хедері: About, Works, Contact. Активний пункт показує, на якій сторінці чи в якому розділі людина зараз.
 
 ### Параметри
 | Проп | Тип | За замовчуванням | Що робить |
 | --- | --- | --- | --- |
-| \`items\` | масив \`{ label, href }\` | About / Works / Contacts (\`#about\`, \`#works\`, \`#contacts\`) | пункти меню зліва направо |
+| \`items\` | масив \`{ label, href }\` | About / Works / Contact (\`#about\`, \`#works\`, \`#contacts\`) | пункти меню зліва направо |
 | \`activeHref\` | текст | — | \`href\` активного пункту; йому ставиться \`aria-current="page"\` |
 | \`menuLabel\` | текст | \`Menu\` | підпис кнопки меню на вузькому екрані |
 | \`closeLabel\` | текст | \`Close\` | підпис тієї ж кнопки, коли меню відкрите |
@@ -65,7 +65,7 @@ const meta = {
     activeHref: {
       name: "active",
       description: "Активний пункт меню",
-      control: { type: "select", labels: { "": "none", "#about": "About", "#works": "Works", "#contacts": "Contacts" } },
+      control: { type: "select", labels: { "": "none", "#about": "About", "#works": "Works", "#contacts": "Contact" } },
       options: ["", "#about", "#works", "#contacts"],
     },
     items: { control: false },

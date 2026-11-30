@@ -6,7 +6,7 @@ import { textLinkClass } from "./links";
 const navItems = [
   { label: "About", href: "#about" },
   { label: "Works", href: "#cases" },
-  { label: "Contacts", href: "#contacts" },
+  { label: "Contact", href: "#contacts" },
 ];
 
 // No EN / DE versions yet: both stay on this page until translations exist.

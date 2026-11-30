@@ -12,7 +12,7 @@ export type NavigationItem = {
 };
 
 export type NavigationProps = {
-  /** Пункти меню зліва направо. За замовчуванням — About, Works, Contacts. */
+  /** Пункти меню зліва направо. За замовчуванням — About, Works, Contact. */
   items?: NavigationItem[];
   /** `href` активного пункту (поточна сторінка). Йому ставиться `aria-current="page"`. */
   activeHref?: string;
@@ -27,7 +27,7 @@ export type NavigationProps = {
 export const defaultNavigationItems: NavigationItem[] = [
   { label: "About", href: "#about" },
   { label: "Works", href: "#works" },
-  { label: "Contacts", href: "#contacts" },
+  { label: "Contact", href: "#contacts" },
 ];
 
 // outline-ink stays on all the time (invisible without a width), so transition-colors

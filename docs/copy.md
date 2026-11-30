@@ -60,7 +60,8 @@
 
 | Поле або ситуація | EN | DE |
 | --- | --- | --- |
-| Заголовок секції | Contacts | Kontakt |
+| Пункт меню | Contact | Kontakt |
+| Підпис над закликом (заголовок секції, малий) | Get in touch | Kontakt aufnehmen |
 | Мітка: ім'я | Name | Name |
 | Мітка: пошта | Email | E-Mail |
 | Мітка: повідомлення | Message | Nachricht |
@@ -85,7 +86,7 @@
 
 Nov 30, 2026: розділ «Find me online» прибрано (рішення Liudmyla) — LinkedIn і Behance є у футері.
 
-Nov 30, 2026 (затверджено Liudmyla): слово «Contacts» на екрані не показується (лише для скрінрідера й меню) — заголовок секції тепер заклик; ролі в заклику — `highlight` (мідний): «UX/UI Designer», «AI UX/UI Engineer»; «Available from January 2027» скорочено до «From January 2027»; умови й мови — кожні одним рядком через «·».
+Nov 30, 2026 (затверджено Liudmyla): пункт меню — «Contact» (було «Contacts»), над закликом малий підпис «Get in touch» (заголовок секції); великий заклик — головний текст секції; ролі в заклику — `highlight` (мідний): «UX/UI Designer», «AI UX/UI Engineer»; «Available from January 2027» скорочено до «From January 2027»; умови й мови — кожні одним рядком через «·».
 
 Затверджено Liudmyla, Nov 30, 2026. Без «Junior» і без «contract / freelance» (у фактах лише Full-time); мови показуємо.
 
