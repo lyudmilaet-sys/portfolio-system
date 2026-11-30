@@ -23,7 +23,7 @@
   --color-ink: #2b211c; /* main text */
   --color-ink-muted: #6b5a50; /* secondary text; border of outline buttons and fields */
   --color-danger: #a8174b; /* form errors: text and field border */
-  --color-highlight: #a3501e; /* copper: highlighted phrases in hero text only; 5.03:1 on canvas, not for text on surface */
+  --color-highlight: #a3501e; /* copper: highlighted phrases in the hero and the Contacts call to action; 5.03:1 on canvas, not for text on surface */
 
   /* Text (8) */
   --text-*: initial;

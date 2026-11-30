@@ -1,41 +1,52 @@
 import { ContactForm } from "@/app/contact/ContactForm";
 
-// Texts: docs/copy.md, «контакти поруч із формою».
+// Texts: docs/copy.md, «контакти поруч із формою». Each group is one line of facts separated by «·».
 const contactGroups = [
   {
     title: "Work preferences",
-    items: ["Full-time", "Remote or hybrid", "Open to international opportunities", "Available from January 2027"],
+    items: ["Full-time", "Remote or hybrid", "Open to international opportunities", "From January 2027"],
   },
   { title: "Languages", items: ["English C1", "German C1", "Ukrainian and Russian native"] },
 ];
 
 /**
- * Contacts (#contacts), variant B: the call to action in large type with work preferences and
- * languages on the left, the form in a light card on the right (`surface`, `rounded-card`, like About me).
- * Phone and 768: the call to action first, the form card under it. LinkedIn and Behance are in the
- * footer. Layout: docs/homepage.md.
+ * Contacts (#contacts), variant B: the call to action in large type (the roles in `highlight`, like the
+ * hero) with work preferences and languages as two short lines on the left; the form in a light card
+ * on the right. The «Contacts» heading is for screen readers and the menu anchor only — the call to
+ * action is the visible title. Layout: docs/homepage.md.
  */
 export function Contacts() {
   return (
-    <section id="contacts" aria-labelledby="contacts-title" className="flex flex-col gap-8 pt-section-48">
-      <h2 id="contacts-title" className="text-heading">
+    <section id="contacts" aria-labelledby="contacts-title" className="pt-section-48">
+      <h2 id="contacts-title" className="sr-only">
         Contacts
       </h2>
       <div className="grid gap-section-48 lg:grid-cols-2 lg:gap-section-96">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             <h3 className="text-heading xl:text-display-tablet">
-              Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer
+              Open to full-time roles as a <span className="text-highlight">UX/UI Designer</span> or{" "}
+              <span className="text-highlight">AI UX/UI Engineer</span>
             </h3>
             <p className="text-body md:text-lead">From startups to large tech companies.</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-1">
+          <div className="flex flex-col gap-6">
             {contactGroups.map((group) => (
               <div key={group.title} className="flex flex-col gap-2">
                 <h4 className="text-caption font-medium text-ink-muted">{group.title}</h4>
-                <ul className="flex flex-col gap-2 text-body">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
+                {/* Inline items: the dot sticks to the item before it (no-break space), so a line never starts with «·». */}
+                <ul className="text-body">
+                  {group.items.map((item, index) => (
+                    <li key={item} className="inline">
+                      {item}
+                      {index < group.items.length - 1 && (
+                        <>
+                          <span aria-hidden="true" className="text-ink-muted">
+                            {" ·"}
+                          </span>{" "}
+                        </>
+                      )}
+                    </li>
                   ))}
                 </ul>
               </div>

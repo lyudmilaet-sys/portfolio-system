@@ -31,7 +31,7 @@
 | `ink` | основний текст; наведення на головну кнопку; контур фокусу | `text-ink`, `bg-ink`, `outline-ink` |
 | `ink-muted` | другорядний текст, підказка в полі; межа поля й кнопки без заливки | `text-ink-muted`, `border-ink-muted`, `ring-ink-muted` |
 | `danger` | помилка в полі форми: текст, іконка й межа | `text-danger`, `border-danger` |
-| `highlight` | мідний (copper): лише виділені фрази в заголовку й підзаголовку першого екрана, без підкреслення — результат («people like», «work for business») і відмінність («teaching background», «clear digital products»). Лише текст на `canvas` (5,03:1), не на `surface` | `text-highlight` |
+| `highlight` | мідний (copper): лише виділені фрази, без підкреслення — на першому екрані (результат «people like», «work for business»; відмінність «teaching background», «clear digital products») і у фінальному заклику Contacts (ролі «UX/UI Designer», «AI UX/UI Engineer»). Лише текст на `canvas` (5,03:1), не на `surface` | `text-highlight` |
 
 У Figma `ink` і `ink-muted` поки звуться `color/text` і `color/text-muted`.
 

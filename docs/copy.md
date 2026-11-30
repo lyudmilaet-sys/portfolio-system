@@ -85,6 +85,8 @@
 
 Nov 30, 2026: розділ «Find me online» прибрано (рішення Liudmyla) — LinkedIn і Behance є у футері.
 
+Nov 30, 2026 (затверджено Liudmyla): слово «Contacts» на екрані не показується (лише для скрінрідера й меню) — заголовок секції тепер заклик; ролі в заклику — `highlight` (мідний): «UX/UI Designer», «AI UX/UI Engineer»; «Available from January 2027» скорочено до «From January 2027»; умови й мови — кожні одним рядком через «·».
+
 Затверджено Liudmyla, Nov 30, 2026. Без «Junior» і без «contract / freelance» (у фактах лише Full-time); мови показуємо.
 
 | Поле або ситуація | EN | DE (переклад, ще не затверджено) |
@@ -92,7 +94,7 @@ Nov 30, 2026: розділ «Find me online» прибрано (рішення L
 | Заклик (заголовок колонки) | Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer | Offen für Vollzeitstellen als UX/UI Designerin oder AI UX/UI Engineer |
 | Під закликом | From startups to large tech companies. | Von Start-ups bis zu großen Tech-Unternehmen. |
 | Заголовок списку | Work preferences | Arbeitswünsche |
-| Пункти | Full-time · Remote or hybrid · Open to international opportunities · Available from January 2027 | Vollzeit · Remote oder hybrid · Offen für internationale Möglichkeiten · Verfügbar ab Januar 2027 |
+| Пункти | Full-time · Remote or hybrid · Open to international opportunities · From January 2027 | Vollzeit · Remote oder hybrid · Offen für internationale Möglichkeiten · Verfügbar ab Januar 2027 |
 | Заголовок мов | Languages | Sprachen |
 | Мови | English C1 · German C1 · Ukrainian and Russian native | Englisch C1 · Deutsch C1 · Ukrainisch und Russisch Muttersprache |
 
