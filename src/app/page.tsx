@@ -5,7 +5,6 @@ import { Contacts } from "@/components/sections/Contacts";
 import { Hero } from "@/components/sections/Hero";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
-import { Skills } from "@/components/sections/Skills";
 
 /**
  * Home page: sections from docs/homepage.md, top to bottom. Each section is a component in
@@ -22,7 +21,6 @@ export default function Home() {
           <Cases />
           <Areas />
           <About />
-          <Skills />
           <Contacts />
         </main>
         <SiteFooter />
