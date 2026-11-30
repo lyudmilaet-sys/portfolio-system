@@ -21,8 +21,8 @@ export function Contacts() {
       <div className="grid gap-section-48 lg:grid-cols-2 lg:gap-section-96">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
-            {/* Small label that names the section for recruiters; the call to action below is the large title. */}
-            <h2 id="contacts-title" className="text-caption font-medium text-ink-muted">
+            {/* Label that names the section for recruiters (text-lead, semibold); the call to action below is the large title. */}
+            <h2 id="contacts-title" className="text-lead font-semibold">
               Get in touch
             </h2>
             <h3 className="text-heading xl:text-display-tablet">
