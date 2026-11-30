@@ -46,3 +46,12 @@
 - **Картка:** `bg-surface`, `rounded-card`, відступ `p-6` (від `md` — `p-8`), між текстом і цифрами `gap-8`.
 - **Текст:** на всю ширину картки; від 1024 — по абзацу в колонці (`gap-x-8`). `text-body`, від `md` — `text-lead`, колір `ink` (на `surface` — 11,7:1).
 - **Цифри:** плитки `bg-canvas` з `rounded-card` і `p-6`; на телефоні одна під одною (`gap-3`), від 768 — три в рядок (`gap-6`). Число `text-heading` (від `md` — `text-display-tablet`), підпис `text-caption text-ink-muted`.
+
+## Contacts — варіант B (Nov 30, 2026)
+
+Рішення Liudmyla: заклик великим шрифтом ліворуч, форма в картці праворуч. Замінює попередній опис розкладки форми й правої колонки вище (тексти й поведінка форми — без змін).
+
+- **1024 і 1440:** дві рівні колонки (`lg:grid-cols-2`, між ними `gap-section-96`). Ліворуч заклик «Open to full-time roles…» (`text-heading`, від 1280 — `text-display-tablet`), під ним «From startups to large tech companies.» (`text-lead`), далі Work preferences і Languages одна під одною. Праворуч форма в картці `bg-surface` з `rounded-card` і `p-8`, висота — за вмістом (`self-start`).
+- **768:** заклик на всю ширину, Work preferences і Languages у дві колонки, під ними картка з формою на всю ширину.
+- **375:** усе одне під одним; картка з `p-6`, кнопка на всю ширину.
+- На `surface` читаються всі стани форми: підказки `ink-muted` 4,87:1, помилки `danger` ≈ 5,3:1; поля лишаються `canvas`.

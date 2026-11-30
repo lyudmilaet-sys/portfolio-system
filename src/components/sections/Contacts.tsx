@@ -1,6 +1,6 @@
 import { ContactForm } from "@/app/contact/ContactForm";
 
-// Next to the form: texts from docs/copy.md.
+// Texts: docs/copy.md, «контакти поруч із формою».
 const contactGroups = [
   {
     title: "Work preferences",
@@ -10,8 +10,10 @@ const contactGroups = [
 ];
 
 /**
- * Contacts (#contacts): the form on the left, call to action, work preferences and languages on the
- * right (under the form on narrow screens). LinkedIn and Behance are in the footer. Layout: docs/homepage.md.
+ * Contacts (#contacts), variant B: the call to action in large type with work preferences and
+ * languages on the left, the form in a light card on the right (`surface`, `rounded-card`, like About me).
+ * Phone and 768: the call to action first, the form card under it. LinkedIn and Behance are in the
+ * footer. Layout: docs/homepage.md.
  */
 export function Contacts() {
   return (
@@ -19,26 +21,30 @@ export function Contacts() {
       <h2 id="contacts-title" className="text-heading">
         Contacts
       </h2>
-      <div className="flex flex-col gap-section-48 lg:flex-row lg:justify-between lg:gap-section-96">
-        <div className="max-w-lead flex-1">
-          <ContactForm />
+      <div className="grid gap-section-48 lg:grid-cols-2 lg:gap-section-96">
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-3">
+            <h3 className="text-heading xl:text-display-tablet">
+              Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer
+            </h3>
+            <p className="text-body md:text-lead">From startups to large tech companies.</p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-1">
+            {contactGroups.map((group) => (
+              <div key={group.title} className="flex flex-col gap-2">
+                <h4 className="text-caption font-medium text-ink-muted">{group.title}</h4>
+                <ul className="flex flex-col gap-2 text-body">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-col gap-8 lg:w-photo lg:shrink-0">
-          <div className="flex flex-col gap-3">
-            <h3 className="text-lead font-semibold">Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer</h3>
-            <p className="text-body">From startups to large tech companies.</p>
-          </div>
-          {contactGroups.map((group) => (
-            <div key={group.title} className="flex flex-col gap-2">
-              <h4 className="text-caption font-medium text-ink-muted">{group.title}</h4>
-              <ul className="flex flex-col gap-2 text-body">
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="self-start rounded-card bg-surface p-6 md:p-8">
+          <ContactForm />
         </div>
       </div>
     </section>
