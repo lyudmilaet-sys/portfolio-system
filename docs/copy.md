@@ -96,3 +96,17 @@
 | Заголовок посилань | Find me online | Online |
 | Посилання | LinkedIn · Behance · lyudmila.et@gmail.com | LinkedIn · Behance · lyudmila.et@gmail.com |
 | Для скрінрідера після LinkedIn і Behance (приховане) | (opens in a new tab) | (öffnet in neuem Tab) |
+
+## Головна — «Що я вмію» (`#skills`, блок 6)
+
+Затверджено Liudmyla, Nov 30, 2026 (Figma — її формулювання). Переклад шести тверджень з docs/plan.md, блок 6.
+
+| Поле | EN | Оригінал (план) |
+| --- | --- | --- |
+| Заголовок секції | Skills | Що я вмію |
+| Пігулка 1 | I'm confident in Figma | Володію Figma |
+| Пігулка 2 | I design interfaces | Проєктую інтерфейси |
+| Пігулка 3 | I love analytics | Люблю аналітику |
+| Пігулка 4 | I think about users first | Думаю про користувача |
+| Пігулка 5 | I have an eye for harmony | Відчуваю гармонію |
+| Пігулка 6 | I aim to raise conversion | Прагну підвищувати конверсію |

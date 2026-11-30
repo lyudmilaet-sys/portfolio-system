@@ -71,6 +71,7 @@
 | **Navigation** | від `md` — рядок посилань; нижче — кнопка Menu і панель поверх контенту (Escape закриває) | default, hover, focus, активний (`activeHref`, `aria-current="page"`) |
 | **LanguageSwitch** | EN / DE через скісну риску | поточна (`current`, `aria-current`), інша, hover, focus |
 | **WorkCard** | обкладинка-кишеня (`image` з `src/assets` або порожній аркуш), назва, опис; уся картка — посилання | default, hover і focus (аркуш висувається, назва `accent`) |
+| **Pill** | одна: статична мітка-твердження (заливка `surface`, текст `ink`, `rounded-control`), без межі | лише default: не інтерактивна, без hover, focus і disabled |
 | **Marquee** | біжучий рядок напрямів (`items`), друга копія для безшовного кола; кнопка Pause / Play (Button `secondary`) | рух, пауза (кнопка, наведення, фокус), без руху для «зменшити рух» (пункти в кілька рядків, без кнопки) |
 
 Сторінка токенів у Storybook: `Foundations/Tokens` ([src/foundations/Tokens.mdx](src/foundations/Tokens.mdx)).
