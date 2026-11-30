@@ -21,8 +21,8 @@ export default function Home() {
           <Hero />
           <Cases />
           <Areas />
-          <Skills />
           <About />
+          <Skills />
           <Contacts />
         </main>
         <SiteFooter />
