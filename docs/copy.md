@@ -83,6 +83,8 @@
 
 ## Головна — контакти поруч із формою (`#contacts`, блок 9)
 
+Nov 30, 2026: розділ «Find me online» прибрано (рішення Liudmyla) — LinkedIn і Behance є у футері.
+
 Затверджено Liudmyla, Nov 30, 2026. Без «Junior» і без «contract / freelance» (у фактах лише Full-time); мови показуємо.
 
 | Поле або ситуація | EN | DE (переклад, ще не затверджено) |
@@ -93,9 +95,6 @@
 | Пункти | Full-time · Remote or hybrid · Open to international opportunities · Available from January 2027 | Vollzeit · Remote oder hybrid · Offen für internationale Möglichkeiten · Verfügbar ab Januar 2027 |
 | Заголовок мов | Languages | Sprachen |
 | Мови | English C1 · German C1 · Ukrainian and Russian native | Englisch C1 · Deutsch C1 · Ukrainisch und Russisch Muttersprache |
-| Заголовок посилань | Find me online | Online |
-| Посилання | LinkedIn · Behance · lyudmila.et@gmail.com | LinkedIn · Behance · lyudmila.et@gmail.com |
-| Для скрінрідера після LinkedIn і Behance (приховане) | (opens in a new tab) | (öffnet in neuem Tab) |
 
 ## Головна — «Що я вмію» (`#skills`, блок 6)
 

@@ -1,5 +1,4 @@
 import { ContactForm } from "@/app/contact/ContactForm";
-import { contactLinks, textLinkClass } from "./links";
 
 // Next to the form: texts from docs/copy.md.
 const contactGroups = [
@@ -10,7 +9,10 @@ const contactGroups = [
   { title: "Languages", items: ["English C1", "German C1", "Ukrainian and Russian native"] },
 ];
 
-/** Contacts (#contacts): the form on the left, call to action and links on the right (under the form on narrow screens). Layout: docs/homepage.md. */
+/**
+ * Contacts (#contacts): the form on the left, call to action, work preferences and languages on the
+ * right (under the form on narrow screens). LinkedIn and Behance are in the footer. Layout: docs/homepage.md.
+ */
 export function Contacts() {
   return (
     <section id="contacts" aria-labelledby="contacts-title" className="flex flex-col gap-8 pt-section-48">
@@ -37,23 +39,6 @@ export function Contacts() {
               </ul>
             </div>
           ))}
-          <div className="flex flex-col gap-2">
-            <h4 className="text-caption font-medium text-ink-muted">Find me online</h4>
-            <ul className="flex flex-col gap-2 text-body">
-              {contactLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className={textLinkClass}
-                  >
-                    {link.label}
-                    {link.external && <span className="sr-only"> (opens in a new tab)</span>}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>

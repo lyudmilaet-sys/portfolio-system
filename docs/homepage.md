@@ -28,8 +28,8 @@
 Затверджено Liudmyla, Nov 30, 2026. Від `lg` — праворуч від форми, ширина `w-photo` (як цифри в «About me»); нижче `lg` — під формою.
 
 - Заклик — `text-lead font-semibold`, під ним рядок `text-body` (відступ `gap-3`).
-- Три групи з відступом 32 px (`gap-8`): Work preferences, Languages, Find me online. Заголовки груп — `text-caption font-medium text-ink-muted`, пункти — `text-body`, між пунктами `gap-2`.
-- Посилання — як у меню: `ink`, при наведенні `accent` і `link-underline`, фокус `outline-offset-4`. LinkedIn і Behance — у новій вкладці з прихованим «(opens in a new tab)»; пошта — `mailto:`.
+- Дві групи з відступом 32 px (`gap-8`): Work preferences, Languages. Заголовки груп — `text-caption font-medium text-ink-muted`, пункти — `text-body`, між пунктами `gap-2`.
+- «Find me online» прибрано (Nov 30, 2026): колонка має закінчуватися не нижче за кнопку форми. LinkedIn і Behance — у футері.
 
 ## Навігація, перший екран і футер
 
