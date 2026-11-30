@@ -52,14 +52,14 @@ export function About() {
         <div className="flex max-w-lead flex-col gap-6 text-body md:text-lead">
           <p>
             Hi! I&apos;m Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design,
-            technology and artificial intelligence meet. I design interfaces around users&apos; needs, build user flows,
-            create wireframes and prototypes, and use AI tools to speed up research, generate ideas and improve the
+            technology and artificial intelligence come together. I design user-centred interfaces, build user flows,
+            create wireframes and prototypes, and use AI tools to speed up research, explore ideas and improve the
             design process.
           </p>
           <p>
-            For over 20 years I taught English, and this experience helps me create digital products that are easy to
-            use and understand. It taught me to understand people&apos;s needs, analyse their behaviour and explain
-            complex things in simple words.
+            With over 20 years of experience teaching English, I&apos;ve learned to understand people&apos;s needs,
+            analyse their behaviour and explain complex ideas simply and clearly. This background helps me create
+            intuitive digital products that are easy to use and understand.
           </p>
         </div>
         <dl className="grid grid-cols-3 gap-6 lg:flex lg:w-photo lg:shrink-0 lg:flex-col lg:gap-8">

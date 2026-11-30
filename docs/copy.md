@@ -29,16 +29,16 @@
 
 ## Головна — «Коротко про мене» (`#about`)
 
-Текст Liudmyla, Nov 29, 2026; узято як є, можлива корекція пізніше.
+Текст Liudmyla, Nov 29, 2026; нова редакція затверджена Nov 30, 2026 (правки Claude, останнє речення — Liudmyla).
 
 **EN**
 
 - Заголовок секції: About me
-- Абзац 1: Hi! I'm Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design, technology and artificial intelligence meet. I design interfaces around users' needs, build user flows, create wireframes and prototypes, and use AI tools to speed up research, generate ideas and improve the design process.
-- Абзац 2: For over 20 years I taught English, and this experience helps me create digital products that are easy to use and understand. It taught me to understand people's needs, analyse their behaviour and explain complex things in simple words.
+- Абзац 1: Hi! I'm Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design, technology and artificial intelligence come together. I design user-centred interfaces, build user flows, create wireframes and prototypes, and use AI tools to speed up research, explore ideas and improve the design process.
+- Абзац 2: With over 20 years of experience teaching English, I've learned to understand people's needs, analyse their behaviour and explain complex ideas simply and clearly. This background helps me create intuitive digital products that are easy to use and understand.
 - Цифри: **20** — years of teaching English; **2026** — in UX/UI design since March; **4** — case studies.
 
-**DE** (переклад, ще не затверджено)
+**DE** (переклад попередньої версії EN, застарів — перекласти заново перед німецькою версією сайту)
 
 - Заголовок секції: Über mich
 - Абзац 1: Hallo! Ich bin Liudmyla, UX/UI Designerin und AI UX/UI Engineer. Ich entwickle digitale Produkte an der Schnittstelle von Design, Technologie und künstlicher Intelligenz. Ich gestalte Interfaces, die sich an den Bedürfnissen der Nutzer orientieren, entwickle User Flows, erstelle Wireframes und Prototypen und nutze AI-Tools, um Recherchen zu beschleunigen, Ideen zu entwickeln und den Designprozess zu verbessern.
