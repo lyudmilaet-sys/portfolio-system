@@ -1,6 +1,6 @@
 "use server";
 
-import { Resend } from "resend";
+import { sendToLiudmyla } from "@/app/lib/mail";
 import {
   HONEYPOT_FIELD,
   emptyContactValues,
@@ -10,28 +10,15 @@ import {
   type ContactValues,
 } from "./validation";
 
-// Without an own domain Resend sends only from its test address and only to the
-// account owner's email (the one used to sign up in Resend).
-const FROM = "Portfolio <onboarding@resend.dev>";
-const TO = "lyudmila.et@gmail.com";
-
-/** Sends the message to Liudmyla. Reply-To is the visitor, so «Reply» in the mail app writes to them. */
+/** Sends the message to Liudmyla; Reply-To is the visitor. */
 async function sendEmail(values: ContactValues) {
-  // Set in Vercel (Settings → Environment Variables) and locally in .env.local. Never in the code.
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
-
   const name = values.name.trim();
   const email = values.email.trim();
-  const { error } = await new Resend(apiKey).emails.send({
-    from: FROM,
-    to: TO,
+  await sendToLiudmyla({
     replyTo: email,
     subject: `Portfolio: new message from ${name}`,
     text: `Name: ${name}\nEmail: ${email}\n\n${values.message.trim()}`,
   });
-  // Resend returns errors instead of throwing them.
-  if (error) throw new Error(`Resend: ${error.name} — ${error.message}`);
 }
 
 /**

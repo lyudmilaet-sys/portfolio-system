@@ -100,6 +100,6 @@
 - Факти для текстів головної (з відповідей Liudmyla): [docs/facts.md](docs/facts.md)
 - Затверджені тексти сайту: [docs/copy.md](docs/copy.md)
 - Розкладка блоків головної поза макетом (форма заявки): [docs/homepage.md](docs/homepage.md)
-- Форма заявки: `src/app/contact/` — тексти й перевірки `validation.ts` (спільні для браузера й сервера), Server Action `actions.ts` (лист через Resend на lyudmila.et@gmail.com, Reply-To — пошта відвідувача; ключ `RESEND_API_KEY` лише у Vercel і `.env.local`, не в коді), `ContactForm.tsx`
+- Форма заявки: `src/app/contact/` — тексти й перевірки `validation.ts` (спільні для браузера й сервера), Server Action `actions.ts` (лист через `src/app/lib/mail.ts` і Resend на lyudmila.et@gmail.com, Reply-To — пошта відвідувача; ключ `RESEND_API_KEY` лише у Vercel і `.env.local`, не в коді), `ContactForm.tsx`
 - Storybook: https://portfolio-system-psi.vercel.app/storybook (локально — `npm run storybook` → http://localhost:6006)
 - Живий сайт: https://portfolio-system-psi.vercel.app
