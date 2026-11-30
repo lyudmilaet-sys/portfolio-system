@@ -5,14 +5,14 @@ const aboutStats = [
   { value: "4", label: "case studies" },
 ];
 
-/** About (#about): text on the left, numbers on the right (under the text on narrow screens). 48 + main's 48 gap = 96 from the strip. */
+/** About (#about): heading and text centred, the numbers in a centred row below. 48 + main's 48 gap = 96 from the strip. */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="flex flex-col gap-8 pt-section-48">
+    <section id="about" aria-labelledby="about-title" className="flex flex-col items-center gap-8 pt-section-48 text-center">
       <h2 id="about-title" className="text-heading">
         About me
       </h2>
-      <div className="flex flex-col gap-section-48 lg:flex-row lg:justify-between lg:gap-section-96">
+      <div className="flex w-full flex-col items-center gap-section-48">
         <div className="flex max-w-lead flex-col gap-6 text-body md:text-lead">
           <p>
             Hi! I&apos;m Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design,
@@ -26,9 +26,9 @@ export function About() {
             intuitive digital products that are easy to use and understand.
           </p>
         </div>
-        <dl className="grid grid-cols-3 gap-6 lg:flex lg:w-photo lg:shrink-0 lg:flex-col lg:gap-8">
+        <dl className="grid w-full max-w-lead grid-cols-3 gap-6">
           {aboutStats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse justify-end gap-2">
+            <div key={stat.label} className="flex flex-col-reverse items-center justify-end gap-2">
               <dt className="text-caption text-ink-muted">{stat.label}</dt>
               <dd className="text-heading md:text-display-tablet">{stat.value}</dd>
             </div>
