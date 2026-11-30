@@ -19,10 +19,10 @@ const description = `
 Лише default. Пігулку не натискають: у неї немає hover, focus і disabled, і вона не потрапляє в порядок Tab. Межі \`ink-muted\` немає навмисно — така межа в системі означає кнопку чи поле.
 
 ### Розмір тексту
-\`text-body\` на телефоні, \`text-lead\` від \`md\`; \`font-medium\`. Відступи \`px-6 py-4\`.
+\`text-body\` на телефоні, \`text-lead\` від \`md\`; \`font-medium\`. Відступ \`p-6\` (24 з усіх боків): пігулка коротка й округла, ширина — за текстом.
 
 ### Токени
-\`surface\`, \`ink\`, \`rounded-control\`, \`text-body\`, \`text-lead\`, \`font-medium\`, \`font-sans\`; відступи кроками 4, 6.
+\`surface\`, \`ink\`, \`rounded-control\`, \`text-body\`, \`text-lead\`, \`font-medium\`, \`font-sans\`; відступ кроком 6.
 
 ### Коли використовувати
 - Перелік коротких тверджень, які не ведуть нікуди: навички, якості.

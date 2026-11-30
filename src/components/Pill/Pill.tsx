@@ -14,7 +14,7 @@ export function Pill({ children, className, ...rest }: PillProps) {
     <span
       {...rest}
       className={[
-        "inline-flex items-center justify-center rounded-control bg-surface px-6 py-4 text-center font-sans text-body font-medium text-ink md:text-lead",
+        "inline-flex items-center justify-center rounded-control bg-surface p-6 text-center font-sans text-body font-medium text-ink md:text-lead",
         className,
       ]
         .filter(Boolean)

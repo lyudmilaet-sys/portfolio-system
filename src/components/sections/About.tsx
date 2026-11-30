@@ -117,8 +117,8 @@ export function About() {
               className="relative grid gap-6 md:grid-cols-2 md:gap-x-8 md:pb-8 xl:grid-flow-col xl:grid-cols-3 xl:grid-rows-2"
             >
               {skills.map((skill, index) => (
-                <li key={skill} className={offsets[index]}>
-                  <Pill className="size-full">{skill}</Pill>
+                <li key={skill} className={`flex justify-center ${offsets[index]}`}>
+                  <Pill>{skill}</Pill>
                 </li>
               ))}
             </ul>
