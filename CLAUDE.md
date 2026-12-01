@@ -82,6 +82,7 @@
 - **Довільні значення в квадратних дужках заборонені:** `p-[13px]`, `h-[150px]`, `text-[#2B4BDB]`, `rounded-[10px]`. Також без hex і rgb у компонентах та історіях.
 - **Відступи в компонентах — тільки кроки 8, 12, 16, 24, 32 px** (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`section-*`, `max-w-content`, `max-w-headline`, `max-w-lead`, `w-photo`) — тільки на сторінках і в секціях. Ширина контенту — лише `max-w-content`, відстань між секціями — лише `section-*`; бічні поля на вузьких екранах — кроки системи (`px-4`, `lg:px-8`).
 - **Ширини курсу → префікси Tailwind:** 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
+- **Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.**
 - **Секції сторінки** — у `src/components/sections/` (одна секція — один файл, з `id` з [docs/homepage.md](docs/homepage.md)). Це не компоненти системи, історій у Storybook вони не потребують; будуються лише з токенів і компонентів системи. Історія потрібна лише новим або зміненим компонентам системи.
 - **Готові компоненти замість нових.** Якщо потрібного елемента в системі немає — не вигадувати, а перелічити, чого бракує, і запитати.
 - **Стани:** кожен інтерактивний елемент має default, hover, focus і disabled (якщо дію можна вимкнути); поле форми — ще й помилку. Вимкнена кнопка — через `aria-disabled` з поясненням `disabledReason`, не атрибут `disabled`.
@@ -99,6 +100,7 @@
 - Факти для текстів головної (з відповідей Liudmyla): [docs/facts.md](docs/facts.md)
 - Затверджені тексти сайту: [docs/copy.md](docs/copy.md)
 - Розкладка блоків головної поза макетом (форма заявки): [docs/homepage.md](docs/homepage.md)
+- Спільне для всіх сторінок (рамка, навігація, футер): [docs/layout.md](docs/layout.md)
 - Форма заявки: `src/app/contact/` — тексти й перевірки `validation.ts` (спільні для браузера й сервера), Server Action `actions.ts` (лист через `src/app/lib/mail.ts` і Resend на lyudmila.et@gmail.com, Reply-To — пошта відвідувача; ключ `RESEND_API_KEY` лише у Vercel і `.env.local`, не в коді), `ContactForm.tsx`
 - Storybook: https://portfolio-system-psi.vercel.app/storybook (локально — `npm run storybook` → http://localhost:6006)
 - Живий сайт: https://portfolio-system-psi.vercel.app
