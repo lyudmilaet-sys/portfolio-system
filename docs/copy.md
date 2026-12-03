@@ -83,7 +83,7 @@
   - Illustrations — ChatGPT, Recraft — Made the illustrations.
   - Motion — Figma Make — Created the animations.
   - Code — AI-assisted code — I also build code with AI, though I’m not a professional developer. (Назви інструмента для коду у фактах немає; «AI-assisted code» затверджено, конкретний інструмент можна поставити пізніше.)
-- Відкрите: у [plan.md](plan.md) Claude — «UX-дослідження й аналіз», у facts.md для Old Lion — «створила інтерфейси»; текст іде за facts.md. Речення «This website is an example: I built it with Claude Code on a design system of my own» запропоновано, але не додано.
+- Claude — інтерфейси, як у facts.md (підтверджено Liudmyla, Dec 3, 2026; plan.md виправлено). Речення «This website is an example: I built it with Claude Code on a design system of my own» запропоновано, але не додано.
 
 **Заклик** (`#next`) — чернетка Claude з фактів («Умови роботи»), затверджено Liudmyla, Dec 3, 2026.
 
