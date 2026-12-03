@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { textLinkClass } from "./links";
+
 // Text and numbers: docs/copy.md, «Коротко про мене».
 const aboutStats = [
   { value: "20", label: "years of teaching English" },
@@ -7,8 +10,8 @@ const aboutStats = [
 
 /**
  * About (#about): the text and the numbers sit in a light card (`surface`, `rounded-card`, like the
- * case covers); each number is a tile in `canvas`. Text across the card width, one paragraph per
- * column from 1024. Numbers: stacked on a phone, three in a row from 768.
+ * case covers); each number is a tile in `canvas`. One paragraph across the card width, then «Read more»
+ * leading to the About page (/about) with the teaching story. Numbers: stacked on a phone, three in a row from 768.
  * 48 + main's 48 gap = 96 from the strip.
  */
 export function About() {
@@ -18,18 +21,20 @@ export function About() {
         About me
       </h2>
       <div className="flex flex-col gap-8 rounded-card bg-surface p-6 md:p-8">
-        <div className="grid gap-6 text-body md:text-lead lg:grid-cols-2 lg:gap-x-8">
+        <div className="flex flex-col items-start gap-3 text-body md:text-lead">
           <p>
             Hi! I&apos;m Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design,
             technology and artificial intelligence come together. I design user-centred interfaces, build user flows,
             create wireframes and prototypes, and use AI tools to speed up research, explore ideas and improve the
             design process.
           </p>
-          <p>
-            With over 20 years of experience teaching English, I&apos;ve learned to understand people&apos;s needs,
-            analyse their behaviour and explain complex ideas simply and clearly. This background helps me create
-            intuitive digital products that are easy to use and understand.
-          </p>
+          {/* A text link, not a secondary Button: its `surface` hover would vanish on this card. */}
+          <Link href="/about" className={`font-medium ${textLinkClass}`}>
+            Read more<span className="sr-only"> about me</span>{" "}
+            <span aria-hidden="true" className="text-accent">
+              →
+            </span>
+          </Link>
         </div>
         <dl className="grid gap-3 md:grid-cols-3 md:gap-6">
           {aboutStats.map((stat) => (

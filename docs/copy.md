@@ -35,7 +35,7 @@
 
 - Заголовок секції: About me
 - Абзац 1: Hi! I'm Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design, technology and artificial intelligence come together. I design user-centred interfaces, build user flows, create wireframes and prototypes, and use AI tools to speed up research, explore ideas and improve the design process.
-- Абзац 2: With over 20 years of experience teaching English, I've learned to understand people's needs, analyse their behaviour and explain complex ideas simply and clearly. This background helps me create intuitive digital products that are easy to use and understand.
+- ~~Абзац 2~~ — прибрано з головної (рішення Liudmyla, Dec 3, 2026): про викладання розповідає сторінка About (див. нижче).
 - Цифри: **20** — years of teaching English; **2026** — in UX/UI design since March; **4** — case studies.
 
 **DE** (переклад попередньої версії EN, застарів — перекласти заново перед німецькою версією сайту)
@@ -53,6 +53,28 @@
 Примітки:
 - Третя цифра — «4 case studies»: лише те, що є на сайті (лендинг ресторану не показано).
 - «Ускорение исследований, генерация идей» в інтерв'ю не звучали; при корекції звірити з фактами (docs/facts.md, «Як працюю з AI»).
+- Dec 3, 2026: на сайті лишився тільки абзац 1. DE і RU вище ще з другим абзацом — для довідки.
+
+## Сторінка About (`/about`)
+
+Текст Liudmyla, Dec 3, 2026; того ж дня на її прохання скорочено останній абзац і поділено текст на абзаци за темами. На сторінку веде «Read more» з About me на головній. Розкладка — [about.md](about.md).
+
+**EN**
+
+- Підпис сторінки (`h1`, малий): About me
+- Теза (великий текст під підписом; запропонував Claude, Liudmyla обрала цей варіант Dec 3, 2026 — текст ще можна змінити): I came from teaching to designing clear digital products.
+- Рядок шляху і підписи кроків: Teaching → UX/UI → Growth → Life
+- Кроки — абзац на тему, під підписами вище (рішення Liudmyla, Dec 3, 2026; другий абзац оригіналу перед тим скорочено на її прохання):
+  1. I have over 20 years of experience teaching English. Throughout this journey, I have learned to understand people’s needs, analyse information, and explain complex ideas in a simple and accessible way.
+  2. Today, I apply these skills to UX/UI design, creating intuitive digital products that are clear, useful, and enjoyable to use.
+  3. I am committed to continuous growth, exploring emerging technologies, artificial intelligence, and new languages.
+  4. In my free time, I enjoy running and an active lifestyle — it keeps me energised, open to new ideas, and helps me balance work, growth, and rest.
+- Абзац 2, повний оригінал (для довідки): I am committed to continuous growth, exploring emerging technologies, artificial intelligence, and new languages. In my free time, I enjoy running and maintaining an active lifestyle. Taking care of my well-being, staying active, learning new things, and connecting with interesting people help me stay energised, open to new ideas, and maintain a healthy balance between work, personal growth, and rest.
+- Посилання на головній (About me, під абзацом): Read more → (для скрінрідера — «Read more about me»)
+
+**DE** — ще немає.
+
+Попередній варіант сторінки (переклад секцій Figma «My story», «Expertise», «Contact invitation») замінено цим текстом (рішення Liudmyla, Dec 3, 2026).
 
 ## Головна — форма заявки (`#contacts`)
 

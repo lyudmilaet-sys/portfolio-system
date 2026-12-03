@@ -3,10 +3,10 @@ import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { textLinkClass } from "./links";
 
-// Menu items lead to sections of the home page (docs/layout.md); pages that don't exist yet get no links.
+// About leads to the About page; Works and Contact lead to sections of the home page (docs/layout.md).
 // Anchors start with «/» so they work from any page.
 const navItems = [
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Works", href: "/#cases" },
   { label: "Contact", href: "/#contacts" },
 ];
