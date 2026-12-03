@@ -63,6 +63,7 @@
 
 - Підпис сторінки (`h1`, малий): About me
 - Теза (великий текст під підписом; запропонував Claude, Liudmyla обрала цей варіант Dec 3, 2026 — текст ще можна змінити): I came from teaching to designing clear digital products.
+- Виділення в тезі кольором `highlight` (мідний): «teaching», «clear digital products» (рішення Liudmyla, Dec 3, 2026).
 - Рядок шляху і підписи кроків: Teaching → UX/UI → Growth → Life
 - Кроки — абзац на тему, під підписами вище (рішення Liudmyla, Dec 3, 2026; другий абзац оригіналу перед тим скорочено на її прохання):
   1. I have over 20 years of experience teaching English. Throughout this journey, I have learned to understand people’s needs, analyse information, and explain complex ideas in a simple and accessible way.
@@ -71,6 +72,26 @@
   4. In my free time, I enjoy running and an active lifestyle — it keeps me energised, open to new ideas, and helps me balance work, growth, and rest.
 - Абзац 2, повний оригінал (для довідки): I am committed to continuous growth, exploring emerging technologies, artificial intelligence, and new languages. In my free time, I enjoy running and maintaining an active lifestyle. Taking care of my well-being, staying active, learning new things, and connecting with interesting people help me stay energised, open to new ideas, and maintain a healthy balance between work, personal growth, and rest.
 - Посилання на головній (About me, під абзацом): Read more → (для скрінрідера — «Read more about me»)
+
+**How I work with AI** (`#ai`) — чернетка Claude з фактів ([facts.md](facts.md), «Як працюю з AI»), затверджено Liudmyla, Dec 3, 2026.
+
+- Заголовок: How I work with AI
+- Вступ: I go through the whole process, from research to interactive prototypes, and use AI tools at every step. Here is how it worked in Old Lion.
+- Етапи — картки (етап — інструмент — речення). Dec 3, 2026, з переходом на картки Claude прибрав із речень назви інструментів, бо вони стоять великим шрифтом над реченням; затверджено Liudmyla, Dec 3, 2026:
+  - Research — Copilot — Analysed reviews of competing apps and turned them into a list of user pain points.
+  - Interfaces — Claude — Created the app’s interfaces.
+  - Illustrations — ChatGPT, Recraft — Made the illustrations.
+  - Motion — Figma Make — Created the animations.
+  - Code — AI-assisted code — I also build code with AI, though I’m not a professional developer. (Назви інструмента для коду у фактах немає; «AI-assisted code» затверджено, конкретний інструмент можна поставити пізніше.)
+- Відкрите: у [plan.md](plan.md) Claude — «UX-дослідження й аналіз», у facts.md для Old Lion — «створила інтерфейси»; текст іде за facts.md. Речення «This website is an example: I built it with Claude Code on a design system of my own» запропоновано, але не додано.
+
+**Заклик** (`#next`) — чернетка Claude з фактів («Умови роботи»), затверджено Liudmyla, Dec 3, 2026.
+
+- Заголовок: Open to full-time roles from January 2027
+- Рядок: Remote or hybrid, open to international opportunities.
+- Кнопка: Get in touch (веде на `/#contacts`)
+
+**Відгуки** — заплановано між `#ai` і `#next` (рішення Liudmyla, Dec 3, 2026). Потрібні оригінальні тексти відгуків ментора й дизайнера Видавництва Старого Лева, підписи авторів і їхня згода; переказ із facts.md цитатою не подаємо.
 
 **DE** — ще немає.
 

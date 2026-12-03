@@ -1,3 +1,5 @@
+import { AboutAI } from "@/components/sections/AboutAI";
+import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutStory } from "@/components/sections/AboutStory";
 
 /**
@@ -9,6 +11,8 @@ export default function AboutPage() {
   return (
     <main className="flex flex-col gap-section-48 pt-8 pb-section-64 xl:pt-section-64 xl:pb-section-120">
       <AboutStory />
+      <AboutAI />
+      <AboutCta />
     </main>
   );
 }

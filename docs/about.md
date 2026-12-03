@@ -2,15 +2,40 @@
 
 Рішення Liudmyla, Dec 3, 2026: сторінка продовжує розповідь з About me на головній — туди веде посилання «Read more». Попередній варіант із секціями з Figma (My path, Expertise, Let's talk) замінено. Тексти — [copy.md](copy.md), розділ «Сторінка About». Шапка, футер і рамка — [layout.md](layout.md).
 
-Сторінка: `src/app/about/page.tsx`; секція — `src/components/sections/AboutStory.tsx`. Відступи `<main>` — як на головній. На сторінку ведуть пункт меню About і «Read more» з About me на головній (рішення Liudmyla, Dec 3, 2026).
+Сторінка: `src/app/about/page.tsx`; секції — `AboutStory.tsx` (`#story`), `AboutAI.tsx` (`#ai`), `AboutCta.tsx` (`#next`) у `src/components/sections/`. Відступи `<main>` — як на головній. На сторінку ведуть пункт меню About і «Read more» з About me на головній (рішення Liudmyla, Dec 3, 2026).
 
 ## `#story`
 
 Варіант B «Шлях у чотири кроки» з великою фразою-тезою (рішення Liudmyla, Dec 3, 2026).
 
-- **Вступ** (`gap-3`): малий підпис `h1` «About me» (`text-lead`, `font-semibold`, як «Get in touch» у Contacts); під ним теза (`text-heading`, від `md` — `text-display-tablet`, від `xl` — `text-display`; `max-w-headline`, колір `ink`, без мідного); під тезою з `pt-3` рядок шляху «Teaching → UX/UI → Growth → Life» (`text-body`, `font-medium`, стрілки `accent` і приховане для скрінрідера «, then», як підпис під фото на першому екрані; `gap-2`, від `md` — `gap-3`).
+- **Вступ** (`gap-3`): малий підпис `h1` «About me» (`text-lead`, `font-semibold`, як «Get in touch» у Contacts); під ним теза (`text-heading`, від `md` — `text-display-tablet`, від `xl` — `text-display`; `max-w-headline`, колір `ink`; «teaching» і «clear digital products» — `highlight`, мідний, як виділення на першому екрані, рішення Liudmyla, Dec 3, 2026); під тезою з `pt-3` рядок шляху «Teaching → UX/UI → Growth → Life» (`text-body`, `font-medium`, стрілки `accent` і приховане для скрінрідера «, then», як підпис під фото на першому екрані; `gap-2`, від `md` — `gap-3`).
 - Від вступу до кроків — `gap-section-48`. Без картки.
+- Великі номери кроків «01»–«04» (`accent`) пробували й прибрали (рішення Liudmyla, Dec 3, 2026).
 - **Кроки** — нумерований список (`ol`) із чотирьох пунктів; кожен — підпис `h2` (`text-body`, `font-medium`, `ink-muted`) і абзац (`text-body`, від `md` — `text-lead`). Між кроками й по краях — лінії `border-line` (1 px), у кроці `py-6`. На 375 підпис над текстом (`gap-2`); від 768 — сітка на 4 колонки: підпис у першій, текст у трьох (`gap-6`). Підписи кроків і рядка шляху однакові.
 - **Фото** (рішення Liudmyla, Dec 3, 2026): одне — Liudmyla на природі, на оглядовому майданчику над лісом (`src/assets/about-hike.jpg`, `alt` англійською в `AboutStory.tsx`). Колаж із чотирьох фото пробували й відмовилися.
 - `aspect-portrait`, `rounded-card`, `object-cover object-left` (фото горизонтальне, Liudmyla ліворуч у кадрі), фон `surface` під час завантаження; ширина до `max-w-photo` (320). Файл замінено на кадр з меншим небом (Dec 3, 2026).
+- **Аркуш за фото** (рішення Liudmyla, Dec 3, 2026): декоративна пластина `bg-line`, `rounded-card`, розміром із фото, зсунута на 16 px вправо й униз (`translate-x-4 translate-y-4`), `aria-hidden` — фото ніби лежить на аркуші, як аркуш у кишені обкладинки кейсу. Закріплюється при прокручуванні разом із фото.
 - **375, 768:** фото під кроками (`gap-8`). **Від 1024:** кроки ліворуч, фото праворуч (`w-photo`, `gap-section-96`, `self-start`), закріплене при прокручуванні (`sticky top-8`).
+
+## `#ai`
+
+«How I work with AI» на прикладі Old Lion (рішення Liudmyla, Dec 3, 2026). Секція: `src/components/sections/AboutAI.tsx`.
+
+- `pt-section-48` (з `gap-section-48` у `<main>` — 96 від `#story`), як секції головної.
+- Заголовок `h2` (`text-heading`) і вступ (`text-body`, від `md` — `text-lead`; `max-w-lead`), `gap-3`; до списку — `gap-8`.
+- Оформлення — варіант A «Картки інструментів» (рішення Liudmyla, Dec 3, 2026), щоб секція не повторювала рядки `#story`.
+- Етапи — нумерований список (`ol`) карток: рамка `border-line` (1 px) без заливки, `rounded-card`, `p-6`, `gap-3`. У картці: етап — «пігулка» (`rounded-control`, `bg-surface`, `px-3 py-2`, `text-caption`, `font-medium`, колір `ink`, 11,7:1; рішення Liudmyla, Dec 3, 2026), інструмент `h3` (`text-heading`), речення (`text-body`). Без заливки, щоб відрізнялися від суцільної картки заклику `#next`.
+- **375:** одна колонка (`gap-3`). **Від 768:** дві (`gap-6`). **Від 1280:** п'ять у ряд.
+
+## Відгуки — заплановано
+
+Між `#ai` і `#next`: дві картки `surface` (`rounded-card`), цитата й підпис автора під нею; на телефоні одна під одною. Чекаємо оригінальні тексти, підписи й згоду авторів (див. [copy.md](copy.md)).
+
+## `#next`
+
+Заклик у кінці сторінки (рішення Liudmyla, Dec 3, 2026). Секція: `src/components/sections/AboutCta.tsx`.
+
+- Картка `surface`, `rounded-card`, `p-6`, від `md` — `p-8`; `pt-section-48` над нею.
+- Заголовок `h2` (`text-heading`) і рядок умов (`text-body`, від `md` — `text-lead`), `gap-3`.
+- Кнопка Button `primary`, `lg`, `fullWidth="mobile"`, веде на форму `/#contacts`.
+- **375, 768:** кнопка під текстом (`gap-6`); на 375 — на всю ширину, від 768 — за текстом (`items-start`, щоб колонка не розтягувала кнопку). **Від 1024:** текст ліворуч, кнопка праворуч, по центру по вертикалі.

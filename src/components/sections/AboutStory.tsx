@@ -35,7 +35,8 @@ export function AboutStory() {
           About me
         </h1>
         <p className="max-w-headline text-heading md:text-display-tablet xl:text-display">
-          I came from teaching to designing clear digital products.
+          I came from <span className="text-highlight">teaching</span> to designing{" "}
+          <span className="text-highlight">clear digital products</span>.
         </p>
         <p className="flex flex-wrap items-center gap-2 pt-3 md:gap-3 text-body font-medium">
           {steps.map((step, index) => (
@@ -64,16 +65,20 @@ export function AboutStory() {
           ))}
         </ol>
 
-        <div className="relative aspect-portrait w-full max-w-photo shrink-0 self-start overflow-hidden rounded-card bg-surface lg:sticky lg:top-8 lg:w-photo">
-          <Image
-            src={hike}
-            alt="Liudmyla at a viewpoint above a forest and sandstone rocks"
-            fill
-            sizes="(min-width: 1024px) 320px, 100vw"
-            placeholder="blur"
-            // Landscape shot: keep the left part, where Liudmyla stands, in the portrait frame.
-            className="object-cover object-left"
-          />
+        {/* The photo lies on a decorative sheet (`line`) shifted 16 px right and down, like the sheet in the case covers. */}
+        <div className="relative w-full max-w-photo shrink-0 self-start lg:sticky lg:top-8 lg:w-photo">
+          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-line" />
+          <div className="relative aspect-portrait overflow-hidden rounded-card bg-surface">
+            <Image
+              src={hike}
+              alt="Liudmyla at a viewpoint above a forest and sandstone rocks"
+              fill
+              sizes="(min-width: 1024px) 320px, 100vw"
+              placeholder="blur"
+              // Landscape shot: keep the left part, where Liudmyla stands, in the portrait frame.
+              className="object-cover object-left"
+            />
+          </div>
         </div>
       </div>
     </section>
