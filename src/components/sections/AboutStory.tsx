@@ -23,7 +23,8 @@ const steps = [
 /**
  * About page (/about), #story, variant B: a small «About me» label with a large thesis and the path line
  * (like the hero caption), then Liudmyla's text as four labelled steps between `line` dividers and a photo
- * of Liudmyla outdoors. From 1024 the photo stands to the right of the steps and stays in view while they scroll.
+ * of Liudmyla outdoors. The photo comes first: above the steps on 375 and 768, from 1024 to the left of them,
+ * staying in view while they scroll.
  * Layout: docs/about.md; texts: docs/copy.md, «Сторінка About».
  */
 export function AboutStory() {
@@ -55,7 +56,25 @@ export function AboutStory() {
         </p>
       </div>
 
-      <div className="flex flex-col gap-8 lg:flex-row lg:gap-section-96">
+      {/* Photo first: above the steps on 375 and 768, to the left of them from 1024. */}
+      <div className="flex flex-col gap-section-40 lg:flex-row lg:gap-section-96">
+        {/* The photo lies on a decorative sheet (`line`) shifted 16 px right and down, like the sheet in the case covers.
+            Width: full on 375, half the content on 768, 320 px from 1024. */}
+        <div className="relative w-full shrink-0 self-start md:w-1/2 lg:sticky lg:top-8 lg:w-photo">
+          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-line" />
+          <div className="relative aspect-portrait overflow-hidden rounded-card bg-surface">
+            <Image
+              src={hike}
+              alt="Liudmyla at a viewpoint above a forest and sandstone rocks"
+              fill
+              sizes="(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw"
+              placeholder="blur"
+              // Landscape shot: keep the left part, where Liudmyla stands, in the portrait frame.
+              className="object-cover object-left"
+            />
+          </div>
+        </div>
+
         <ol className="flex flex-1 flex-col self-start border-b border-line">
           {steps.map((step) => (
             <li key={step.label} className="grid gap-2 border-t border-line py-6 md:grid-cols-4 md:gap-6">
@@ -64,22 +83,6 @@ export function AboutStory() {
             </li>
           ))}
         </ol>
-
-        {/* The photo lies on a decorative sheet (`line`) shifted 16 px right and down, like the sheet in the case covers. */}
-        <div className="relative w-full max-w-photo shrink-0 self-start lg:sticky lg:top-8 lg:w-photo">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-line" />
-          <div className="relative aspect-portrait overflow-hidden rounded-card bg-surface">
-            <Image
-              src={hike}
-              alt="Liudmyla at a viewpoint above a forest and sandstone rocks"
-              fill
-              sizes="(min-width: 1024px) 320px, 100vw"
-              placeholder="blur"
-              // Landscape shot: keep the left part, where Liudmyla stands, in the portrait frame.
-              className="object-cover object-left"
-            />
-          </div>
-        </div>
       </div>
     </section>
   );
