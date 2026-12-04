@@ -3,12 +3,12 @@ import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { textLinkClass } from "./links";
 
-// About leads to the About page; Works and Contact lead to sections of the home page (docs/layout.md).
-// Anchors start with «/» so they work from any page.
+// About and Contact lead to their pages; Works leads to a section of the home page (docs/layout.md).
+// The anchor starts with «/» so it works from any page.
 const navItems = [
   { label: "About", href: "/about" },
   { label: "Works", href: "/#cases" },
-  { label: "Contact", href: "/#contacts" },
+  { label: "Contact", href: "/contact" },
 ];
 
 // No EN / DE versions yet: both stay on this page until translations exist.
