@@ -1,6 +1,6 @@
 # План сайту-портфоліо — чернетка
 
-Nov 5, 2026 · @Liudmyla · оновлено Dec 1, 2026 під зроблену головну
+Nov 5, 2026 · @Liudmyla · оновлено Dec 4, 2026 під фактичну структуру проєкту (головна, About, Contact)
 
 Дизайн: Figma, файл «HW-1», фрейм «Home — First screen (Mocha)». Сайт: https://portfolio-system-psi.vercel.app/ (Storybook — `/storybook`). Затверджені тексти — [copy.md](copy.md), розкладка блоків поза макетом — [homepage.md](homepage.md).
 
@@ -16,39 +16,42 @@ Nov 5, 2026 · @Liudmyla · оновлено Dec 1, 2026 під зроблену
 
 Сім сторінок — як у першому референсі (About / Works / Contact), без зайвого: рекрутер має дійти до кейсу за один клік.
 
-| Сторінка | Призначення | Стан (Dec 1, 2026) |
-| --- | --- | --- |
-| Головна | За 30 секунд показати, хто ви, що вмієте, і привести до одного з чотирьох кейсів. | Готова й опублікована (розділ 3). |
-| Кейс: HealthMate: Simple Health Tracking — веб-сервіс управління здоров’ям | Показати, як ви структуруєте чутливу й складну інформацію у веб-продукті. | Пізніше |
-| Кейс: Fluentia: Learn by Live Practice — застосунок для вивчення мов | Показати, як досвід викладання перетворюється на продуктові рішення в навчальному мобільному застосунку. | Пізніше |
-| Кейс: Old Lion: One App for Every Book — книжковий e-commerce застосунок | Показати роботу з кількома сценаріями в одному продукті (купівля, читання, слухання) і системою лояльності. | Пізніше |
-| Кейс: Hotel Nostalgia: A Clearer, Warmer Website — редизайн сайту бутик-готелю | Показати редизайн наявного продукту: аналіз конкурентів, навігацію, довіру через social proof і атмосферну галерею. | Пізніше |
-| Про мене | Розповісти шлях «викладання → UX/UI → AI» і як ви працюєте з AI-інструментами. | Цього тижня |
-| Контакти / CV | Дати один зрозумілий спосіб зв’язатися і завантажити резюме. | Цього тижня |
+| Сторінка | Адреса | Призначення | Опис | Стан (Dec 4, 2026) |
+| --- | --- | --- | --- | --- |
+| Головна | `/` | За 30 секунд показати, хто ви, що вмієте, і привести до одного з чотирьох кейсів. | [homepage.md](homepage.md), розділ 3 нижче | Є |
+| About | `/about` | Розповісти шлях «викладання → UX/UI → AI» і як ви працюєте з AI-інструментами. | [about.md](about.md) | Є |
+| Contact | `/contact` | Дати всі способи зв'язатися: email із кнопкою «Copy email», LinkedIn, Behance і форму заявки. | [contact.md](contact.md) | Є; посилання на резюме (PDF) з'явиться, коли буде файл |
+| Кейс: HealthMate: Simple Health Tracking — веб-сервіс управління здоров’ям | — | Показати, як ви структуруєте чутливу й складну інформацію у веб-продукті. | — | Пізніше |
+| Кейс: Fluentia: Learn by Live Practice — застосунок для вивчення мов | — | Показати, як досвід викладання перетворюється на продуктові рішення в навчальному мобільному застосунку. | — | Пізніше |
+| Кейс: Old Lion: One App for Every Book — книжковий e-commerce застосунок | — | Показати роботу з кількома сценаріями в одному продукті (купівля, читання, слухання) і системою лояльності. | — | Пізніше |
+| Кейс: Hotel Nostalgia: A Clearer, Warmer Website — редизайн сайту бутик-готелю | — | Показати редизайн наявного продукту: аналіз конкурентів, навігацію, довіру через social proof і атмосферну галерею. | — | Пізніше |
+
+Шапка, футер і рамка спільні для всіх сторінок — [layout.md](layout.md). Адреси кейсів ще не вибрано.
 
 Структура сторінки кожного кейсу (з матеріалів, що є): Competitive Analysis → Persona → JTBD → User Flow → Wireframes → UI Design. Метрик немає, тому показуємо процес і рішення.
 
-Поки сторінок кейсів немає, Works і картки ведуть на якір секції головної (`#cases`). About веде на `/about` (Dec 3, 2026), Contact — на `/contact` (Dec 4, 2026).
+Меню: ім'я → `/`, About → `/about` (Dec 3, 2026), Works → `/#cases`, Contact → `/contact` (Dec 4, 2026); у футері — About, Contact, LinkedIn і Behance. Поки сторінок кейсів немає, Works і картки ведуть на якір секції головної (`#cases`).
 
-**Що вже є на головній для нових сторінок:**
+**Як головна пов'язана з іншими сторінками:**
 
-- «Про мене»: шлях «20 years of teaching → UX/UI → AI» (підпис під фото), два абзаци й цифри в секції About me. Немає: формати викладання й вік учнів. Як ви працюєте з AI, розповідає сторінка About (секція How I work with AI, Dec 3, 2026).
-- «Контакти / CV»: заклик, Work preferences, Languages і форма заявки (лист приходить на пошту); LinkedIn і Behance — у футері. Немає: email на сторінці і файлу CV (кнопка «Download CV» вимкнена з поясненням «CV coming soon»).
+- About: на головній — коротко (шлях під фото, один абзац і цифри в About me) і посилання «Read more →» на `/about`. Сторінка `/about` — шлях у чотири кроки з фото, секція How I work with AI на прикладі Old Lion і заклик із кнопкою на `/contact`. Відгуки на About заплановано, чекаємо тексти й згоду авторів.
+- Contact: форма заявки стоїть і на головній (`#contacts`), і на `/contact` — це той самий компонент ContactForm (лист приходить на пошту). Під формою на головній — посилання «Contact page →». Email (з кнопкою «Copy email») показано лише на `/contact`.
+- CV: файлу ще немає — кнопка «Download CV» на першому екрані вимкнена з поясненням «CV coming soon», а пункт «Resume (PDF)» на `/contact` не показується.
 
 ## 3. Блоки головної сторінки
 
-Зроблено й опубліковано. Порядок на сайті: хедер → перший екран → кейси → біжучий рядок → About me → Contacts → футер (`id`: `nav`, `hero`, `cases`, `areas`, `about`, `contacts`, `footer`). Номери блоків нижче — історичні, з першої версії плану; блоки 6, 7 і 8 прибрано. Структура з першого референсу, кольори — світла палітра «Мокко» (див. розділ 4).
+Зроблено. Порядок на сайті: хедер → перший екран → кейси → біжучий рядок → About me → Contacts → футер (`id`: `nav`, `hero`, `cases`, `areas`, `about`, `contacts`, `footer`). Номери блоків нижче — історичні, з першої версії плану; блоки 6, 7 і 8 прибрано. Структура з першого референсу, кольори — світла палітра «Мокко» (див. розділ 4).
 
-1. **Хедер.** Liudmyla Khlystun зліва (посилання нагору), справа — About, Works, Contact і перемикач мов EN / DE (поточна мова — `ink`, інша — `ink-muted`). Від `md` — рядок посилань, нижче — кнопка Menu з панеллю. Німецької версії ще немає: обидві мови ведуть на ту саму сторінку.
+1. **Хедер** (спільний для всіх сторінок, [layout.md](layout.md)). Зліва логотип — знак-«кишеня» з «LK» і ім'я Liudmyla Khlystun, посилання на головну `/`; справа — About, Works, Contact і перемикач мов EN / DE (поточна мова — `ink`, інша — `ink-muted`). Пункт поточної сторінки позначений підкресленням. Від `lg` (1024) — рядок посилань, нижче — кнопка меню з панеллю поверх сторінки. Німецької версії ще немає: обидві мови ведуть на ту саму сторінку.
 2. **Перший екран (hero).** Ліворуч: заголовок «I design intuitive products that people like and that work for business.» (`text-display`, на планшеті `text-display-tablet`, на телефоні `text-heading`; «people like» і «work for business» — мідний `highlight`), під ним підзаголовок «UX/UI Designer & AI UX/UI Engineer with a teaching background, turning complex information into clear digital products for startups and tech companies.» (`text-lead`; «teaching background» і «clear digital products» — `highlight`) і дві кнопки: «View case studies» (`primary`, веде на `#cases`) і «Download CV» (`secondary`, поки вимкнена — «CV coming soon»). Праворуч — фото на фоні `surface` (5:6, 320×384), під ним підпис-таймлайн «20 years of teaching → UX/UI → AI» (стрілки `accent`). На телефоні: фото з підписом → заголовок → текст → кнопки на всю ширину → кейси.
 3. **Біжучий рядок напрямів** (`#areas`, компонент Marquee): UX/UI Design · AI UX/UI Engineering · UX Research · Competitor Analysis · User Flow · Information Architecture · Wireframing · Prototyping · UI Design · Design Systems · Interaction Design · Figma · AI Tools (Claude). Стоїть під кейсами. Є кнопка Pause / Play; для «зменшити рух» рядок не крутиться, пункти стоять у кілька рядків.
-4. **About me** (`#about`). Заголовок «About me», текст і цифри — у картці `surface`. Два абзаци: хто ви і що робите з AI-інструментами; 20+ років викладання англійської — звідки вміння розуміти людей і пояснювати складне просто. Цифри: «20 — years of teaching English», «2026 — in UX/UI design since March», «4 — case studies».
+4. **About me** (`#about`). Заголовок «About me», текст і цифри — у картці `surface`. Один абзац: хто ви і що робите з AI-інструментами (другий, про викладання, з Dec 3, 2026 — на сторінці `/about`); під ним посилання «Read more →» на `/about`. Цифри: «20 — years of teaching English», «2026 — in UX/UI design since March», «4 — case studies».
 5. **Вибрані роботи** (`#cases`). Одразу під першим екраном; на ноутбуці 1440×900 назви видно без прокрутки. Чотири картки WorkCard (від 1280 px — чотири в ряд, на планшеті й невеликому ноутбуці — по дві, на телефоні — одна під одною): «Old Lion: One App for Every Book», «Fluentia: Learn by Live Practice», «HealthMate: Simple Health Tracking», «Hotel Nostalgia: A Clearer, Warmer Website». Обкладинка — «кишеня» 2:1 (задня стінка `line`, аркуш `canvas` з мокапом кейсу, передня стінка `surface`); при наведенні аркуш висувається. Під обкладинкою — назва (`text-lead`, 600) і рядок «тип продукту · контекст · період» (`text-caption`, `ink-muted`): «Mobile app · IT School Go IT internship for Old Lion Publishing House · Sep–Nov 2026», «Mobile app · IT School Go IT course project · Aug–Sep 2026», «Web service · IT School Go IT course project · Jun–Jul 2026», «Website redesign · IT School Go IT course project · May 2026». Роль і результат на картці не показані. Поки сторінок кейсів немає, картки ведуть на `#cases`.
 6. ~~Що я вмію~~ — прибрано за рішенням Liudmyla (Nov 30, 2026): пігулки повторювали біжучий рядок і текст «Коротко про мене».
 7. ~~Як я працюю з AI~~ — прибрано з головної за рішенням Liudmyla (Nov 30, 2026).
 8. ~~Відгуки~~ — прибрано за рішенням Liudmyla (Nov 30, 2026): окремої секції не буде. Відгуки — текстом там, де доречно (наприклад, у кейсі), або посиланням на рекомендації в LinkedIn.
-9. **Contacts** (`#contacts`). Ліворуч: підпис «Get in touch», заклик «Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer» (ролі — `highlight`; без «Junior»), під ним «From startups to large tech companies.»; Work preferences одним рядком: Full-time · Remote or hybrid · Open to international opportunities · From January 2027 (без contract / freelance); Languages: English C1 · German C1 · Ukrainian and Russian native. Праворуч — форма заявки в картці `surface` (Name, Email, Message, «Send message»; лист приходить на пошту Liudmyla, «Reply-To» — пошта відвідувача). Email окремим посиланням не показано.
-10. **Футер** (`#footer`). Ім’я, рік, LinkedIn і Behance (у новій вкладці): [linkedin.com/in/liudmyla-khlystun-72532641b](https://www.linkedin.com/in/liudmyla-khlystun-72532641b/), [behance.net/531cddc8](https://www.behance.net/531cddc8).
+9. **Contacts** (`#contacts`). Ліворуч: підпис «Get in touch», заклик «Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer» (ролі — `highlight`; без «Junior»), під ним «From startups to large tech companies.»; Work preferences одним рядком: Full-time · Remote or hybrid · Open to international opportunities · From January 2027 (без contract / freelance); Languages: English C1 · German C1 · Ukrainian and Russian native. Праворуч — форма заявки в картці `surface` (Name, Email, Message, «Send message»; лист приходить на пошту Liudmyla, «Reply-To» — пошта відвідувача). Під формою — рядок «Other ways to reach me are on the Contact page →» з посиланням на `/contact` (Dec 4, 2026). Email на головній не показано — він на `/contact`.
+10. **Футер** (`#footer`, спільний для всіх сторінок). Ім’я, рік, посилання About і Contact, LinkedIn і Behance (у новій вкладці): [linkedin.com/in/liudmyla-khlystun-72532641b](https://www.linkedin.com/in/liudmyla-khlystun-72532641b/), [behance.net/531cddc8](https://www.behance.net/531cddc8).
 
 **Картки блоку 5 — ваші дані:**
 
@@ -109,13 +112,13 @@ Nov 5, 2026 · @Liudmyla · оновлено Dec 1, 2026 під зроблену
 
 Найважливіші — перші в кожній групі.
 
-**Відкриті — для сторінок цього тижня**
+**Відкриті — для сторінок About і Contact**
 
-- [ ] «Контакти»: сторінка `/contact` поруч із блоком на головній чи замість нього? Якщо форма переїжджає на сторінку, що лишається на головній і куди веде пункт меню Contact?
+- [x] «Контакти»: сторінка `/contact` поруч із блоком на головній чи замість нього? Поруч: форма лишається на головній, під нею посилання на `/contact`; пункт меню Contact веде на `/contact` (рішення Liudmyla, Dec 4, 2026).
 - [x] «Про мене»: чи розповідаємо на сторінці, як ви працюєте з AI? Так: секція How I work with AI на прикладі Old Lion (рішення Liudmyla, Dec 3, 2026).
 - [ ] CV: потрібен сам файл (PDF), щоб увімкнути кнопку «Download CV». У якій мові (EN, DE чи обидві)?
-- [ ] Чи показуємо email на сторінці «Контакти» поруч із формою?
-- [ ] Чи ставимо на «Про мене» відгуки або посилання на рекомендації в LinkedIn?
+- [x] Чи показуємо email на сторінці «Контакти» поруч із формою? Так: email із кнопкою «Copy email» над формою (Dec 4, 2026).
+- [ ] Чи ставимо на «Про мене» відгуки або посилання на рекомендації в LinkedIn? Місце для двох відгуків на `/about` заплановано ([about.md](about.md)); потрібні тексти, підписи й згода авторів.
 
 **Про вас**
 
