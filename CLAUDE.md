@@ -44,10 +44,10 @@
 | `text-caption` | 14 / 1.5 | — | опис кейсу, підпис поля, текст помилки, пояснення під кнопкою |
 | `text-body` | 18 / 1.5 | — | значення поля, підпис під фото (+ `font-medium`), текст на телефоні |
 | `text-lead` | 20 / 1.5 | — | лід першого екрана; назва кейсу (+ `font-semibold`); кнопка `lg` (+ `font-medium`) |
-| `text-heading` | 32 / 1.2 | 500 | ім'я в хедері, заголовок на телефоні |
+| `text-heading` | 32 / 1.2 | 500 | ім'я в логотипі (від `lg`), заголовок на телефоні |
 | `text-display` | 56 / 1.15, −0.01em | 600 | головний заголовок (від `xl`) |
 | `text-display-tablet` | 44 / 1.15, −0.01em | 600 | головний заголовок (`md`–`lg`) |
-| `text-nav` | 24 / 1.2 | 500 | пункти меню, EN / DE |
+| `text-nav` | 24 / 1.2 | 500 | пункти меню, EN / DE, ім'я в логотипі (до `lg`) |
 | `text-button` | 16 / 1 | 500 | кнопка `md` |
 
 ## Відступи, радіуси й пропорції
@@ -71,6 +71,7 @@
 | **Navigation** | від `md` — рядок посилань; нижче — кнопка Menu і панель поверх контенту (Escape закриває) | default, hover, focus, активний (`activeHref`, `aria-current="page"`) |
 | **LanguageSwitch** | EN / DE через скісну риску | поточна (`current`, `aria-current`), інша, hover, focus |
 | **WorkCard** | обкладинка-кишеня (`image` з `src/assets` або порожній аркуш), назва, опис; уся картка — посилання | default, hover і focus (аркуш висувається, назва `accent`) |
+| **Logo** | темний знак-«кишеня» з «LK» (задня стінка `ink`, передня `accent`, аркуш і «LK» `canvas`; як обкладинка WorkCard, `size-10` / від `lg` `size-12`) і ім'я живим текстом; `href` (за замовчуванням `/#top`). Favicon — `src/app/icon.svg`, файли з контурами — `docs/logo/` | default, hover і focus (аркуш висувається, ім'я `accent` + підкреслення) |
 | **Marquee** | біжучий рядок напрямів (`items`), друга копія для безшовного кола; кнопка Pause / Play (Button `secondary`) | рух, пауза (кнопка, наведення, фокус), без руху для «зменшити рух» (пункти в кілька рядків, без кнопки) |
 
 Сторінка токенів у Storybook: `Foundations/Tokens` ([src/foundations/Tokens.mdx](src/foundations/Tokens.mdx)).

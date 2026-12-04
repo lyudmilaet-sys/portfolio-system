@@ -12,7 +12,7 @@
 
 Затверджено Liudmyla, Nov 30, 2026. Компонент — `src/components/sections/SiteHeader.tsx`.
 
-- Зліва — ім'я «Liudmyla Khlystun» (`text-heading`), посилання нагору головної (`/#top`).
+- Зліва — логотип (компонент Logo): знак-«кишеня» з «LK» і ім'я «Liudmyla Khlystun» (`text-nav`, від `lg` — `text-heading`); посилання нагору головної (`/#top`). Варіант P з порівняння логотипів (кишеня D у темних кольорах: задня стінка `ink`, передня `accent`), рішення Liudmyla, Dec 4, 2026; замінив варіанти B (мідна крапка) і D (світла кишеня). Favicon — той самий знак, `src/app/icon.svg`; файли з контурами для резюме й соцмереж — `docs/logo/`.
 - Справа — меню (компонент Navigation): About, Works, Contact; і перемикач мов EN / DE (LanguageSwitch). Від `md` — рядок посилань, нижче — кнопка Menu з панеллю поверх контенту.
 - About веде на сторінку `/about` (Dec 3, 2026, [about.md](about.md)); Contact — на сторінку `/contact` (рішення Liudmyla, Dec 4, 2026, [contact.md](contact.md); раніше — на форму `/#contacts`); Works — на секцію головної `/#cases`. Якорі пишемо з `/`, щоб вони працювали з будь-якої сторінки.
 - Німецької версії ще немає: обидві мови ведуть на `/`.
