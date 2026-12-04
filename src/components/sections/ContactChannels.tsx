@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Button } from "@/components/Button/Button";
+import { contactLinks, textLinkClass } from "./links";
+
+const email = "lyudmila.et@gmail.com";
+
+// Resume file: not in the project yet (src/assets). Until it is, the link is not shown.
+const resumeHref: string | null = null;
+
+// text-body on a phone, so the address and the «Copy email» button fit on one 375 px line.
+const channelLinkClass = `text-body font-medium md:text-lead ${textLinkClass}`;
+
+type CopyState = "idle" | "copied" | "failed";
+
+/**
+ * Contact page (/contact), #contact-channels: the email as a mailto link with a «Copy email» button,
+ * LinkedIn, Behance and the resume. From 1024 the channels stand in one row; on 768 and 375 one under
+ * another. The button always stands next to the address, at its own width. Layout: docs/contact.md; texts: docs/copy.md, «Сторінка Contact».
+ */
+export function ContactChannels() {
+  const [copyState, setCopyState] = useState<CopyState>("idle");
+
+  // «Copied» goes back to «Copy email» after a few seconds, so the button can be used again.
+  useEffect(() => {
+    if (copyState !== "copied") return;
+    const timer = setTimeout(() => setCopyState("idle"), 3000);
+    return () => clearTimeout(timer);
+  }, [copyState]);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  }
+
+  const externalLinks = contactLinks.filter((link) => link.external);
+
+  return (
+    <section id="contact-channels" aria-labelledby="contact-channels-title">
+      <h2 id="contact-channels-title" className="sr-only">
+        Ways to reach me
+      </h2>
+      <ul className="flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-section-48 lg:gap-y-6">
+        {/* The button stays next to the address at its own width; it only moves under it if a line is too narrow. */}
+        <li className="flex flex-wrap items-center gap-2 md:gap-3 lg:gap-6">
+          <a href={`mailto:${email}`} className={channelLinkClass}>
+            {email}
+          </a>
+          <Button variant="secondary" onClick={copyEmail}>
+            {copyState === "copied" ? "Copied" : "Copy email"}
+          </Button>
+        </li>
+        {externalLinks.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} target="_blank" rel="noopener noreferrer" className={channelLinkClass}>
+              {link.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+        {resumeHref && (
+          <li>
+            <a href={resumeHref} target="_blank" rel="noopener noreferrer" className={channelLinkClass}>
+              Resume (PDF)
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        )}
+      </ul>
+      {/* Read out after the copy; a failed copy is shown, so the address can be copied by hand. */}
+      <p role="status" className={copyState === "failed" ? "pt-3 text-caption text-ink-muted" : "sr-only"}>
+        {copyState === "copied" && "Email copied"}
+        {copyState === "failed" && `Couldn't copy the email. The address is ${email}.`}
+      </p>
+    </section>
+  );
+}

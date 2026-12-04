@@ -2,7 +2,7 @@ import { Button } from "@/components/Button/Button";
 
 /**
  * About page (/about), #next: the closing call to action in a light card (`surface`, like the form in
- * Contacts). The button leads to the contact form on the home page. On a phone the text sits above a
+ * Contacts). The button leads to the Contact page (/contact). On a phone the text sits above a
  * full-width button; from 1024 the button stands to the right of the text.
  * Texts: docs/copy.md, «Сторінка About»; layout: docs/about.md.
  */
@@ -16,7 +16,7 @@ export function AboutCta() {
           </h2>
           <p className="text-body md:text-lead">Remote or hybrid, open to international opportunities.</p>
         </div>
-        <Button href="/#contacts" size="lg" fullWidth="mobile" className="shrink-0">
+        <Button href="/contact" size="lg" fullWidth="mobile" className="shrink-0">
           Get in touch
         </Button>
       </div>

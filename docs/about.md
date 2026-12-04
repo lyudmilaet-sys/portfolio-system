@@ -37,5 +37,5 @@
 
 - Картка `surface`, `rounded-card`, `p-6`, від `md` — `p-8`; `pt-section-48` над нею.
 - Заголовок `h2` (`text-heading`) і рядок умов (`text-body`, від `md` — `text-lead`), `gap-3`.
-- Кнопка Button `primary`, `lg`, `fullWidth="mobile"`, веде на форму `/#contacts`.
+- Кнопка Button `primary`, `lg`, `fullWidth="mobile"`, веде на сторінку `/contact` ([contact.md](contact.md); до Dec 4, 2026 — на форму `/#contacts`).
 - **375, 768:** кнопка під текстом (`gap-6`); на 375 — на всю ширину, від 768 — за текстом (`items-start`, щоб колонка не розтягувала кнопку). **Від 1024:** текст ліворуч, кнопка праворуч, по центру по вертикалі.

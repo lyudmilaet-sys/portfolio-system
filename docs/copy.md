@@ -89,13 +89,28 @@
 
 - Заголовок: Open to full-time roles from January 2027
 - Рядок: Remote or hybrid, open to international opportunities.
-- Кнопка: Get in touch (веде на `/#contacts`)
+- Кнопка: Get in touch (веде на `/contact`; до Dec 4, 2026 — на `/#contacts`)
 
 **Відгуки** — заплановано між `#ai` і `#next` (рішення Liudmyla, Dec 3, 2026). Потрібні оригінальні тексти відгуків ментора й дизайнера Видавництва Старого Лева, підписи авторів і їхня згода; переказ із facts.md цитатою не подаємо.
 
 **DE** — ще немає.
 
 Попередній варіант сторінки (переклад секцій Figma «My story», «Expertise», «Contact invitation») замінено цим текстом (рішення Liudmyla, Dec 3, 2026).
+
+## Сторінка Contact (`/contact`)
+
+Опис Liudmyla, Dec 4, 2026 (українською); EN — переклад Claude, ще не затверджено. Розкладка — [contact.md](contact.md). Тексти форми — як на головній (нижче).
+
+| Місце | EN | UA (оригінал, на сайті не використовується) |
+| --- | --- | --- |
+| Заголовок сторінки (`h1`) | Contact | Контакти |
+| Підзаголовок | Tell me about your project or just say hello. I reply within one business day. | Розкажіть про проєкт або просто напишіть. Відповідаю протягом одного робочого дня. |
+| Заголовок каналів (лише для скрінрідера) | Ways to reach me | — |
+| Кнопка копіювання | Copy email | Скопіювати пошту |
+| Кнопка після копіювання | Copied (скрінрідер: «Email copied») | — |
+| Якщо не скопіювалося | Couldn't copy the email. The address is lyudmila.et@gmail.com. | — |
+| Посилання на резюме | Resume (PDF) | Резюме (PDF) |
+| Заголовок біля форми | Or write to me here | Або напишіть тут |
 
 ## Головна — форма заявки (`#contacts`)
 
