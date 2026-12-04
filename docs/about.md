@@ -2,7 +2,7 @@
 
 Рішення Liudmyla, Dec 3, 2026: сторінка продовжує розповідь з About me на головній — туди веде посилання «Read more». Попередній варіант із секціями з Figma (My path, Expertise, Let's talk) замінено. Тексти — [copy.md](copy.md), розділ «Сторінка About». Шапка, футер і рамка — [layout.md](layout.md).
 
-Сторінка: `src/app/about/page.tsx`; секції — `AboutStory.tsx` (`#story`), `AboutAI.tsx` (`#ai`), `AboutCta.tsx` (`#next`) у `src/components/sections/`. Відступи `<main>` — як на головній. На сторінку ведуть пункт меню About і «Read more» з About me на головній (рішення Liudmyla, Dec 3, 2026).
+Сторінка: `src/app/about/page.tsx`; секції — `AboutStory.tsx` (`#story`), `AboutAI.tsx` (`#ai`), `AboutCta.tsx` (`#next`) у `src/components/sections/`. Відступи `<main>` — як на головній. На сторінку ведуть пункт меню About (на цій сторінці він активний, `aria-current="page"`), посилання About у футері і «Read more» з About me на головній (рішення Liudmyla, Dec 3, 2026).
 
 ## `#story`
 

@@ -1,6 +1,6 @@
 # Сторінка Contact (`/contact`)
 
-Опис Liudmyla, Dec 4, 2026. Тексти — [copy.md](copy.md), розділ «Сторінка Contact». Шапка, футер і рамка — [layout.md](layout.md).
+Опис Liudmyla, Dec 4, 2026. Тексти — [copy.md](copy.md), розділ «Сторінка Contact». Шапка, футер і рамка — [layout.md](layout.md). На сторінку ведуть пункт меню Contact (на цій сторінці він активний, `aria-current="page"`), посилання Contact у футері й посилання з секції Contacts на головній.
 
 Сторінка: `src/app/contact/page.tsx`; секції — `ContactIntro.tsx` (`#contact-intro`), `ContactChannels.tsx` (`#contact-channels`), `ContactFormSection.tsx` (`#contact-form`) у `src/components/sections/`. Відступи `<main>` — як на головній і About.
 

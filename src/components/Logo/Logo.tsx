@@ -1,8 +1,15 @@
 import Link from "next/link";
 
 export type LogoProps = {
-  /** Куди веде логотип. За замовчуванням — нагору головної (`/#top`). */
+  /** Куди веде логотип. За замовчуванням — на головну (`/`). */
   href?: string;
+  /**
+   * Логотип веде на поточну сторінку: ставить `aria-current="page"` і постійне підкреслення `accent`,
+   * як в активного пункту меню. Його вмикає Navigation на головній.
+   */
+  current?: boolean;
+  /** Що зробити при натисканні, наприклад закрити меню (Navigation). */
+  onClick?: () => void;
 };
 
 // «LK» in Inter SemiBold, outlined to paths, sitting on the pocket front (viewBox 64 × 64).
@@ -20,10 +27,11 @@ const linkClass =
  * Знак повторює обкладинку кейсу (WorkCard), але в темних кольорах: задня стінка `ink`, аркуш `canvas`
  * з рядками `accent` і `line`, передня стінка `accent` (мокко) зі світлими літерами «LK» (`canvas`). При наведенні й фокусі аркуш висувається, як у картці.
  * Увесь логотип — одне посилання; знак декоративний, скрінрідер чує лише ім'я.
+ * На поточній сторінці (`current`) — `aria-current="page"` і постійне підкреслення, як в активного пункту меню.
  */
-export function Logo({ href = "/#top" }: LogoProps) {
+export function Logo({ href = "/", current = false, onClick }: LogoProps) {
   return (
-    <Link href={href} className={linkClass}>
+    <Link href={href} aria-current={current ? "page" : undefined} onClick={onClick} className={linkClass}>
       <svg viewBox="0 0 64 64" aria-hidden="true" className="size-10 shrink-0 lg:size-12">
         <rect width="64" height="64" rx="14" className="fill-ink" />
         <g className="transition-transform motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:-translate-y-2">
@@ -34,7 +42,7 @@ export function Logo({ href = "/#top" }: LogoProps) {
         <path d="M0 42Q0 26 16 26H48Q64 26 64 42V50Q64 64 50 64H14Q0 64 0 50Z" className="fill-accent" />
         <path d={monogramPath} className="fill-canvas" />
       </svg>
-      <span className="group-hover:link-underline">Liudmyla Khlystun</span>
+      <span className={current ? "link-underline decoration-accent" : "group-hover:link-underline"}>Liudmyla Khlystun</span>
     </Link>
   );
 }

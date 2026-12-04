@@ -1,3 +1,11 @@
+// Menu items after the name (docs/layout.md). About and Contact are pages, Works is a section of
+// the home page (no /works page yet). The anchor starts with «/» so it works from any page.
+export const pageLinks = [
+  { label: "About", href: "/about" },
+  { label: "Works", href: "/#cases" },
+  { label: "Contact", href: "/contact" },
+];
+
 // Links shared by the contact section and the footer: docs/plan.md, block 9.
 export const contactLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/liudmyla-khlystun-72532641b/", external: true },

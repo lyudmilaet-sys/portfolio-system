@@ -27,9 +27,10 @@ export const defaultLanguages: Language[] = [
 ];
 
 // outline-ink stays on all the time (invisible without a width), so transition-colors
-// doesn't animate the focus ring colour.
+// doesn't animate the focus ring colour. p-2 makes each link a target of at least 44 × 44 px
+// (24 px text × 1.2 + 2 × 8 px); it also spaces the links from the slash, so the list has no gap.
 const linkBase =
-  "rounded-control text-nav outline-ink transition-colors " +
+  "inline-block rounded-control p-2 text-nav outline-ink transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-4";
 
 /**
@@ -40,7 +41,7 @@ const linkBase =
 export function LanguageSwitch({ languages = defaultLanguages, current, ariaLabel = "Language" }: LanguageSwitchProps) {
   return (
     <nav aria-label={ariaLabel} className="font-sans">
-      <ul className="flex items-center gap-2 text-nav">
+      <ul className="flex items-center text-nav">
         {languages.map((language, index) => {
           const active = language.code === current;
           return (
