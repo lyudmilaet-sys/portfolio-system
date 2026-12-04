@@ -57,4 +57,5 @@
 - **768:** заклик на всю ширину, Work preferences і Languages у дві колонки, під ними картка з формою на всю ширину.
 - **375:** усе одне під одним; картка з `p-6`, кнопка на всю ширину.
 - На `surface` читаються всі стани форми: підказки `ink-muted` 4,87:1, помилки `danger` ≈ 5,3:1; поля лишаються `canvas`.
+- **Посилання на сторінку Contact (Dec 4, 2026, рішення Liudmyla):** під карткою з формою (`gap-6`) рядок «Other ways to reach me are on the Contact page →» (`text-body`); «Contact page →» — посилання (`next/link`) на `/contact`, стиль як у «Read more →» в About me (`font-medium`, `ink`, при наведенні `accent` з підкресленням, стрілка `accent`). Саму форму не змінено. Рядок і картка — одна колонка: від 1024 праворуч, нижче — під Work preferences і Languages, як і була картка.
 - **Оновлення (Nov 30, 2026):** над закликом — підпис «Get in touch» (`h2`, `text-lead font-semibold`, колір `ink`), пункт меню — «Contact»; ролі в заклику — `text-highlight`. Work preferences і Languages — кожні одним рядком фактів через «·» (крапки `ink-muted`, приховані від скрінрідера), між групами `gap-6`.

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { ContactForm } from "@/app/contact/ContactForm";
+import { textLinkClass } from "./links";
 
 // Texts: docs/copy.md, «контакти поруч із формою». Each group is one line of facts separated by «·».
 const contactGroups = [
@@ -12,7 +14,7 @@ const contactGroups = [
 /**
  * Contacts (#contacts), variant B: the call to action in large type (the roles in `highlight`, like the
  * hero) with work preferences and languages as two short lines on the left; the form in a light card
- * on the right. A small «Get in touch» label above the call to action names the section (menu item:
+ * on the right, with a line under it leading to the Contact page (/contact). A small «Get in touch» label above the call to action names the section (menu item:
  * «Contact»). Layout: docs/homepage.md.
  */
 export function Contacts() {
@@ -55,8 +57,20 @@ export function Contacts() {
           </div>
         </div>
 
-        <div className="self-start rounded-card bg-surface p-6 md:p-8">
-          <ContactForm />
+        <div className="flex flex-col gap-6 self-start">
+          <div className="rounded-card bg-surface p-6 md:p-8">
+            <ContactForm />
+          </div>
+          {/* Same text link as «Read more» in About me: ink, accent and underline on hover, accent arrow. */}
+          <p className="text-body">
+            Other ways to reach me are on the{" "}
+            <Link href="/contact" className={`font-medium ${textLinkClass}`}>
+              Contact page{" "}
+              <span aria-hidden="true" className="text-accent">
+                →
+              </span>
+            </Link>
+          </p>
         </div>
       </div>
     </section>

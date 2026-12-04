@@ -137,6 +137,7 @@
 | Успіх | Your message has been sent. I will reply to your email within one business day. | Ihre Nachricht wurde gesendet. Ich antworte Ihnen innerhalb eines Werktags per E-Mail. |
 | Збій | Your message wasn't sent because of a technical error. Try again or write to lyudmila.et@gmail.com. | Ihre Nachricht wurde wegen eines technischen Fehlers nicht gesendet. Versuchen Sie es noch einmal oder schreiben Sie an lyudmila.et@gmail.com. |
 | Мітка поля-пастки (приховане) | Leave this field empty | Dieses Feld leer lassen |
+| Рядок під формою (посилання — «Contact page →», на `/contact`; Dec 4, 2026, переклад Claude з «Інші способи зв'язку — на сторінці „Контакти“», ще не затверджено) | Other ways to reach me are on the Contact page → | — |
 
 Примітки: «Contacts» узято з пункту меню; DE «Kontakt» і «Fehler:» — переклад, ще не затверджено.
 
