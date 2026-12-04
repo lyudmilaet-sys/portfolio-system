@@ -54,7 +54,7 @@
 Рішення Liudmyla: заклик великим шрифтом ліворуч, форма в картці праворуч. Замінює попередній опис розкладки форми й правої колонки вище (тексти й поведінка форми — без змін).
 
 - **1024 і 1440:** дві рівні колонки (`lg:grid-cols-2`, між ними `gap-section-96`). Ліворуч заклик «Open to full-time roles…» (`text-heading`, від 1280 — `text-display-tablet`), під ним «From startups to large tech companies.» (`text-lead`), далі Work preferences і Languages одна під одною. Праворуч форма в картці `bg-surface` з `rounded-card` і `p-8`, висота — за вмістом (`self-start`).
-- **768:** заклик на всю ширину, Work preferences і Languages у дві колонки, під ними картка з формою на всю ширину.
+- **768:** заклик на всю ширину, Work preferences і Languages одна під одною (кожна одним рядком фактів, див. «Оновлення» нижче; раніше — у дві колонки, виправлено Dec 4, 2026), під ними картка з формою на всю ширину.
 - **375:** усе одне під одним; картка з `p-6`, кнопка на всю ширину.
 - На `surface` читаються всі стани форми: підказки `ink-muted` 4,87:1, помилки `danger` ≈ 5,3:1; поля лишаються `canvas`.
 - **Посилання на сторінку Contact (Dec 4, 2026, рішення Liudmyla):** під карткою з формою (`gap-6`) рядок «Other ways to reach me are on the Contact page →» (`text-body`); «Contact page →» — посилання (`next/link`) на `/contact`, стиль як у «Read more →» в About me (`font-medium`, `ink`, при наведенні `accent` з підкресленням, стрілка `accent`). Саму форму не змінено. Рядок і картка — одна колонка: від 1024 праворуч, нижче — під Work preferences і Languages, як і була картка.

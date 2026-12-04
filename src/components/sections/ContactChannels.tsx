@@ -10,7 +10,8 @@ const email = "lyudmila.et@gmail.com";
 const resumeHref: string | null = null;
 
 // text-body on a phone, so the address and the «Copy email» button fit on one 375 px line.
-const channelLinkClass = `text-body font-medium md:text-lead ${textLinkClass}`;
+// inline-block: the link box takes the line height (27 px on a phone, 30 from md), so each target is at least 24 px tall.
+const channelLinkClass = `inline-block text-body font-medium md:text-lead ${textLinkClass}`;
 
 type CopyState = "idle" | "copied" | "failed";
 

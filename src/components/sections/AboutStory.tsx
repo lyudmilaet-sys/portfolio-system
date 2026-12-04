@@ -59,9 +59,10 @@ export function AboutStory() {
       {/* Photo first: above the steps on 375 and 768, to the left of them from 1024. */}
       <div className="flex flex-col gap-section-40 lg:flex-row lg:gap-section-96">
         {/* The photo lies on a decorative sheet (`line`) shifted 16 px right and down, like the sheet in the case covers.
-            Width: full on 375, half the content on 768, 320 px from 1024. */}
-        <div className="relative w-full shrink-0 self-start md:w-1/2 lg:sticky lg:top-8 lg:w-photo">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-line" />
+            Width: full on 375, half the content on 768, 320 px from 1024. On 375 the photo is 16 px narrower
+            (pr-4), so the shifted sheet ends at the content edge instead of the screen edge. */}
+        <div className="relative w-full shrink-0 self-start pr-4 md:w-1/2 md:pr-0 lg:sticky lg:top-8 lg:w-photo">
+          <div aria-hidden="true" className="absolute inset-0 right-4 translate-x-4 translate-y-4 rounded-card bg-line md:right-0" />
           <div className="relative aspect-portrait overflow-hidden rounded-card bg-surface">
             <Image
               src={hike}
