@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ContactForm } from "@/app/contact/ContactForm";
+import { ContactForm } from "@/app/(site)/contact/ContactForm";
 import { textLinkClass } from "./links";
 
 // Texts: docs/copy.md, «контакти поруч із формою». Each group is one line of facts separated by «·».

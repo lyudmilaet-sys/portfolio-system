@@ -54,7 +54,7 @@ const description = `
 - Перемикач мов — не пункт меню: передавайте LanguageSwitch через \`extra\`.
 
 ### Як брати в код
-\`'use client'\` стоїть лише у файлі навігації; хедер і \`app/layout.tsx\` лишаються серверними.
+\`'use client'\` стоїть лише у файлі навігації; хедер і \`app/(site)/layout.tsx\` лишаються серверними.
 \`\`\`tsx
 import { Navigation } from "@/components/Navigation/Navigation";
 import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";

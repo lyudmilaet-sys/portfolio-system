@@ -7,7 +7,7 @@ import { Hero } from "@/components/sections/Hero";
 /**
  * Home page: sections from docs/homepage.md, top to bottom. Each section is a component in
  * src/components/sections/. The header, the footer, the background, side margins and content width
- * come from src/app/layout.tsx (docs/layout.md); section spacing comes from layout tokens only (section-*).
+ * come from src/app/(site)/layout.tsx (docs/layout.md); section spacing comes from layout tokens only (section-*).
  */
 export default function Home() {
   return (

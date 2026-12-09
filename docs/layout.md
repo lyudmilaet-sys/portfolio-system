@@ -1,6 +1,6 @@
 # Спільне для всіх сторінок
 
-Рамка, навігація й футер, які є на кожній сторінці сайту. Вони стоять лише в `src/app/layout.tsx`; сторінки (`src/app/**/page.tsx`) їх не повторюють і рендерять тільки свій `<main>`. Секції головної — [homepage.md](homepage.md), тексти — [copy.md](copy.md).
+Рамка, навігація й футер, які є на кожній сторінці сайту. Вони стоять лише в `src/app/(site)/layout.tsx`; сторінки (`src/app/(site)/**/page.tsx`) їх не повторюють і рендерять тільки свій `<main>`. Секції головної — [homepage.md](homepage.md), тексти — [copy.md](copy.md).
 
 ## Рамка сторінки
 
@@ -21,7 +21,7 @@
 - About веде на сторінку `/about` (Dec 3, 2026, [about.md](about.md)); Contact — на сторінку `/contact` (рішення Liudmyla, Dec 4, 2026, [contact.md](contact.md); раніше — на форму `/#contacts`); Works — на секцію головної `/#cases`. Якорі пишемо з `/`, щоб вони працювали з будь-якої сторінки.
 - Німецької версії ще немає: обидві мови ведуть на `/`.
 - Відступ зверху `pt-6`, від `xl` — `pt-section-40`; між пунктами й перемикачем мов 32 px (`gap-8` навігації), від `xl` — 96 px (ще `pl-section-64` у хедері).
-- `'use client'` — лише у файлі Navigation; `SiteHeader` і `app/layout.tsx` серверні.
+- `'use client'` — лише у файлі Navigation; `SiteHeader` і `app/(site)/layout.tsx` серверні.
 
 ## Футер (`#footer`)
 

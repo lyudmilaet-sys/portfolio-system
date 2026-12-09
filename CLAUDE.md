@@ -2,7 +2,7 @@
 
 # portfolio-system
 
-Сайт-портфоліо Liudmyla Khlystun, зібраний на дизайн-системі: спершу токени й компоненти, потім сторінки. Головна — `src/app/page.tsx`: збирає секції з `src/components/sections/` у порядку з [docs/homepage.md](docs/homepage.md).
+Сайт-портфоліо Liudmyla Khlystun, зібраний на дизайн-системі: спершу токени й компоненти, потім сторінки. Головна — `src/app/(site)/page.tsx`: збирає секції з `src/components/sections/` у порядку з [docs/homepage.md](docs/homepage.md).
 
 ## Проєкт і стек
 
@@ -11,6 +11,14 @@
 - Скрипти: `npm run dev` (сайт, localhost:3000), `npm run build` (спершу Storybook у `public/storybook`, потім сайт), `npm run lint`, `npm run storybook` (localhost:6006), `npm run build-storybook`. Storybook публікується разом із сайтом за адресою `/storybook` (редирект на `/storybook/index.html` у `next.config.ts`).
 - Токени — блок `@theme` у [src/app/globals.css](src/app/globals.css); це єдине джерело значень. Стандартні кольори (`--color-*`) і розміри тексту (`--text-*`) Tailwind скинуто.
 - Шрифт — Inter (латиниця й кирилиця) у [src/app/fonts.ts](src/app/fonts.ts), насиченості `font-normal` (400), `font-medium` (500), `font-semibold` (600). Клас `font-sans`.
+
+## CMS (Keystatic)
+
+- Keystatic у локальному режимі (`storage: { kind: "local" }`): записи пишуться просто в репозиторій. GitHub-режим підключимо пізніше.
+- Конфіг — [keystatic.config.ts](keystatic.config.ts) у корені проєкту. Колекція **Work** (кейси): назва, адреса (slug, вписується вручну, лише `a-z`, цифри й дефіс — перевіряє регулярний вираз), роль, рік, порядок (обов'язкове число), теги, короткий опис, обкладинка + alt, картинка для шерингу (OG), чернетка (за замовчуванням вимкнена), текст кейсу (`fields.markdoc`, текст і картинки впереміш). Редактор — `entryLayout: "content"` (документ по центру, поля збоку); у списку — назва, порядок, чернетка.
+- Кейси — `src/content/work/<slug>.mdoc` (поля у frontmatter, текст кейсу — тіло файлу).
+- Картинки кейсів — `public/images/work/<slug>/` (теку зі slug Keystatic додає сам), на сайті — `/images/work/<slug>/…`.
+- Адмінка — http://localhost:3000/keystatic (при `npm run dev`). Після пушу сторінка `/keystatic` з'явиться й на Vercel, але в локальному режимі там нічого не збережеться — редагуємо лише локально, поки не підключено GitHub. Файли: `src/app/(admin)/layout.tsx` (окремий кореневий layout без шапки, футера, фону й `globals.css`), `src/app/(admin)/keystatic/`, API — `src/app/api/keystatic/[...params]/route.ts`.
 
 ## Робота з Git
 
@@ -53,7 +61,7 @@
 ## Відступи, радіуси й пропорції
 
 - **Відступи в компонентах:** кроки 2, 3, 4, 6, 8 у класах = 8, 12, 16, 24, 32 px (`gap-2`, `px-6`, `py-3`, `p-8`).
-- **Розкладка сторінки** (лише в `src/app/*` і секціях `src/components/sections/*`; не в компонентах системи): ширини `max-w-content` (1280), `max-w-headline` (660), `max-w-lead` (640), `w-photo` / `max-w-photo` (320); секційні відступи `section-40`, `section-48`, `section-64`, `section-80`, `section-96`, `section-120` (`pt-section-64`, `gap-section-96`, `px-section-80`). Брейкпоінти — стандартні `md`, `lg`, `xl`.
+- **Розкладка сторінки** (лише в `src/app/(site)/*` і секціях `src/components/sections/*`; не в компонентах системи): ширини `max-w-content` (1280), `max-w-headline` (660), `max-w-lead` (640), `w-photo` / `max-w-photo` (320); секційні відступи `section-40`, `section-48`, `section-64`, `section-80`, `section-96`, `section-120` (`pt-section-64`, `gap-section-96`, `px-section-80`). Брейкпоінти — стандартні `md`, `lg`, `xl`.
 - **Радіуси:** `rounded-control` (пігулка: кнопки, поля, контур фокусу посилань), `rounded-card` (24: картки, фото, панель меню).
 - **Форма кишені** (лише WorkCard): `rounded-sheet` (12, аркуш), `rounded-t-pocket` (48, верх передньої стінки), `inset-x-sheet-inset` (12%), `h-pocket-front` (58%).
 - **Пропорції:** `aspect-cover` (2:1, обкладинка кейсу), `aspect-portrait` (5:6, фото).
@@ -83,14 +91,14 @@
 - **Довільні значення в квадратних дужках заборонені:** `p-[13px]`, `h-[150px]`, `text-[#2B4BDB]`, `rounded-[10px]`. Також без hex і rgb у компонентах та історіях.
 - **Відступи в компонентах — тільки кроки 8, 12, 16, 24, 32 px** (числа 2, 3, 4, 6, 8 у класах). Токени розкладки (`section-*`, `max-w-content`, `max-w-headline`, `max-w-lead`, `w-photo`) — тільки на сторінках і в секціях. Ширина контенту — лише `max-w-content`, відстань між секціями — лише `section-*`; бічні поля на вузьких екранах — кроки системи (`px-4`, `lg:px-8`).
 - **Ширини курсу → префікси Tailwind:** 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
-- **Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.**
+- **Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють.** Сайт і адмінка мають окремі кореневі layout (route groups `(site)` і `(admin)`): сторінки сайту кладемо лише в `src/app/(site)/`, назва групи в адресу не входить.
 - **Секції сторінки** — у `src/components/sections/` (одна секція — один файл, з `id` з [docs/homepage.md](docs/homepage.md)). Це не компоненти системи, історій у Storybook вони не потребують; будуються лише з токенів і компонентів системи. Історія потрібна лише новим або зміненим компонентам системи.
 - **Готові компоненти замість нових.** Якщо потрібного елемента в системі немає — не вигадувати, а перелічити, чого бракує, і запитати.
 - **Стани:** кожен інтерактивний елемент має default, hover, focus і disabled (якщо дію можна вимкнути); поле форми — ще й помилку. Вимкнена кнопка — через `aria-disabled` з поясненням `disabledReason`, не атрибут `disabled`.
 - **Контур фокусу:** `outline-ink` стоїть постійно, при фокусі вмикається лише товщина `outline-2`. Відступ `outline-offset-2` для кнопок і полів, `outline-offset-4` для текстових посилань і карток. Кнопки й посилання — `focus-visible:`, поля — `focus:`.
 - **Межі:** декоративна `border-line` — 1 px; межа контролів `ink-muted` — 2 px (`border-2` або `ring-2 ring-inset`).
 - **Дозволений виняток без токена:** `z-10` для панелі меню.
-- **Картинки** лежать у `src/assets` і імпортуються (`import cover from "@/assets/cover-old-lion.png"`); не з `public`. Перевіряти справжній формат файлу.
+- **Картинки** лежать у `src/assets` і імпортуються (`import cover from "@/assets/cover-old-lion.png"`); не з `public`. Виняток — картинки кейсів з Keystatic: їх кладе сама CMS у `public/images/work/<slug>/`. Перевіряти справжній формат файлу.
 - **Посилання на сторінки, яких ще немає,** — якорі на секції (`#cases`), без 404.
 - **Після змін у компоненті** в тому ж кроці оновлювати його історію (`argTypes`, `args`) і Docs; після змін `@theme` — сторінку `Foundations/Tokens`. Якщо Storybook не бачить нових класів — повторно зберегти `src/app/globals.css`.
 
@@ -104,6 +112,6 @@
 - Спільне для всіх сторінок (рамка, навігація, футер): [docs/layout.md](docs/layout.md)
 - Сторінка About (`/about`): [docs/about.md](docs/about.md)
 - Сторінка Contact (`/contact`): [docs/contact.md](docs/contact.md)
-- Форма заявки: `src/app/contact/` — тексти й перевірки `validation.ts` (спільні для браузера й сервера), Server Action `actions.ts` (лист через `src/app/lib/mail.ts` і Resend на lyudmila.et@gmail.com, Reply-To — пошта відвідувача; ключ `RESEND_API_KEY` лише у Vercel і `.env.local`, не в коді), `ContactForm.tsx`
+- Форма заявки: `src/app/(site)/contact/` — тексти й перевірки `validation.ts` (спільні для браузера й сервера), Server Action `actions.ts` (лист через `src/app/lib/mail.ts` і Resend на lyudmila.et@gmail.com, Reply-To — пошта відвідувача; ключ `RESEND_API_KEY` лише у Vercel і `.env.local`, не в коді), `ContactForm.tsx`
 - Storybook: https://portfolio-system-psi.vercel.app/storybook (локально — `npm run storybook` → http://localhost:6006)
 - Живий сайт: https://portfolio-system-psi.vercel.app

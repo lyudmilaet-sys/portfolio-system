@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 /**
  * Contact page (/contact). Sections: docs/contact.md.
- * The header, the footer and the page frame come from src/app/layout.tsx (docs/layout.md);
+ * The header, the footer and the page frame come from src/app/(site)/layout.tsx (docs/layout.md);
  * spacing of <main> is the same as on the home page.
  */
 export default function ContactPage() {

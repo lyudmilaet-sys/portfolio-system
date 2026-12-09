@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
-import { inter } from "./fonts";
-import "./globals.css";
+import { inter } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Liudmyla Khlystun | UX/UI Designer",

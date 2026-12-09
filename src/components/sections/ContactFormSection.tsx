@@ -1,4 +1,4 @@
-import { ContactForm } from "@/app/contact/ContactForm";
+import { ContactForm } from "@/app/(site)/contact/ContactForm";
 
 /**
  * Contact page (/contact), #contact-form: the same contact form as on the home page (#contacts), in the
