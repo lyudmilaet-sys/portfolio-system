@@ -30,15 +30,16 @@ export default config({
       // Shown in the list of cases (the slug is always the first column).
       columns: ["title", "order", "draft"],
       schema: {
+        // Order of the form: what is filled in for every case, then images, then position and draft.
         title: fields.text({
           label: "Title",
-          description: "The name of the case. Shown on its card and as the heading of its page.",
+          description: "The case name, shown on its card and as the page heading. Keep it short, for example: Fluentia: Learn by Live Practice.",
           validation: { isRequired: true },
         }),
         slug: fields.text({
           label: "Page address",
           description:
-            "The last part of the case's web address: /work/your-text. Use only lowercase English letters, numbers and hyphens instead of spaces, for example food-delivery-redesign. Changing it later breaks links that were already shared.",
+            "The end of the case's web address: /work/your-text. Lowercase English letters, numbers and hyphens only, for example: food-delivery-redesign. Don't change it after you share the link.",
           validation: {
             isRequired: true,
             pattern: {
@@ -48,20 +49,20 @@ export default config({
             },
           },
         }),
+        summary: fields.text({
+          label: "Short description",
+          description:
+            "One or two sentences about the product and its result, up to about 160 characters. Shown on the card, in search results and in link previews. For example: An iOS app for language practice with native speakers.",
+          multiline: true,
+        }),
         role: fields.text({
           label: "Your role",
-          description: "What you did in this project, for example Product designer.",
+          description: "What you did in the project, in a few words. For example: UX/UI Designer.",
         }),
         year: fields.integer({
           label: "Year",
-          description: "The year the project was done, for example 2026.",
+          description: "The year you finished the project, four digits. For example: 2026.",
           validation: { min: 1990, max: 2100 },
-        }),
-        order: fields.integer({
-          label: "Position in the list",
-          description:
-            "Where this case appears among your work: 1 comes first, then 2, and so on. Give every case a different number.",
-          validation: { isRequired: true, min: 1 },
         }),
         tags: fields.array(
           fields.text({
@@ -70,43 +71,45 @@ export default config({
           }),
           {
             label: "Tags",
-            description: "Platform and industry, one tag per item, for example Mobile and E-commerce. Shown on the card.",
+            description: "Platform and industry, one short word per tag. Shown on the card. For example: Mobile, EdTech.",
             itemLabel: (props) => props.value || "New tag",
           },
         ),
-        summary: fields.text({
-          label: "Short description",
+        content: fields.markdoc({
+          label: "Case text",
           description:
-            "One or two sentences about the result. Shown on the card and in search results, for example: Cut checkout from five steps to three.",
-          multiline: true,
+            "The story of the case: task, process, solution, result. Mix text and images. Images in WebP, about 1400 px wide. For example: a heading «Research», a paragraph, then a screen.",
+          options: {
+            image: workImages,
+          },
         }),
         cover: fields.image({
           label: "Cover image",
-          description: "The picture on the case's card. Without one, the card shows an empty sheet.",
+          description:
+            "The picture on the case card. WebP, at least 1600 px wide; the card shows its top part. For example: cover.webp. Without one, the card shows an empty sheet.",
           ...workImages,
         }),
         coverAlt: fields.text({
-          label: "Cover description (alt text)",
+          label: "Cover alt text",
           description:
-            "Fill this in whenever there is a cover. Describe what it shows, for example: Cart screen of a delivery app. Screen readers read it aloud, and it appears if the image doesn't load.",
+            "What the cover shows, in one sentence. Screen readers read it aloud. For example: Home screen of a language app with a lesson plan.",
         }),
         ogImage: fields.image({
           label: "Sharing image",
           description:
-            "The picture people see in messengers and social networks when you share a link to this case. Best size: 1200 × 630 px.",
+            "The picture in link previews on LinkedIn, Telegram and other apps. JPG or PNG, 1200 × 630 px, under 300 KB. For example: fluentia-share.jpg. Leave empty to use the shared site image.",
           ...workImages,
+        }),
+        order: fields.integer({
+          label: "Position in the list",
+          description:
+            "Where the case appears among your work: a whole number, 1 comes first. Give every case a different number. For example: 2.",
+          validation: { isRequired: true, min: 1 },
         }),
         draft: fields.checkbox({
           label: "Draft",
-          description: "While this is ticked, the case is hidden from the site.",
+          description: "Tick to hide the case from the site while you work on it. Untick to publish.",
           defaultValue: false,
-        }),
-        content: fields.markdoc({
-          label: "Case text",
-          description: "The task, the process, the solution and the result. Mix text and images freely.",
-          options: {
-            image: workImages,
-          },
         }),
       },
     }),
