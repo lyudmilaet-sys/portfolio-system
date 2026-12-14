@@ -2,9 +2,16 @@ import { collection, config, fields } from "@keystatic/core";
 
 /**
  * Keystatic CMS: the admin is at /keystatic (src/app/(admin)/keystatic).
- * Local mode for now: entries are written straight into this repository.
- * GitHub mode comes later (storage: { kind: "github", repo: "lyudmilaet-sys/portfolio-system" }).
+ *
+ * Storage:
+ * - live site (production build): GitHub mode — every save is a commit to main of
+ *   lyudmilaet-sys/portfolio-system, and Vercel publishes it like any other push;
+ * - `npm run dev`: local mode — entries are written straight into this folder;
+ * - dev with NEXT_PUBLIC_KEYSTATIC_GITHUB=1: GitHub mode locally, used once to create the GitHub App
+ *   from the admin's setup screen (http://127.0.0.1:3000/keystatic).
+ * The site itself always reads the entries from the files in this repository (src/app/lib/work.ts).
  */
+const useGitHub = process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
 // Case images live in public/images/work/. Keystatic adds a folder named after the entry's
 // slug itself, so the files end up in public/images/work/<slug>/ and are served at
@@ -15,7 +22,9 @@ const workImages = {
 } as const;
 
 export default config({
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: { owner: "lyudmilaet-sys", name: "portfolio-system" } }
+    : { kind: "local" },
   ui: {
     brand: { name: "Liudmyla Khlystun — Portfolio" },
   },
