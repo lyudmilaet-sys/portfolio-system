@@ -38,6 +38,9 @@ export default config({
       entryLayout: "content",
       // Shown in the list of cases (the slug is always the first column).
       columns: ["title", "order", "draft"],
+      // «Preview» in the editor: turns on draft preview for the signed-in editor and opens the case
+      // (src/app/api/preview/route.ts). Shows drafts and the latest saves before a deploy.
+      previewUrl: "/api/preview?slug={slug}",
       schema: {
         // Order of the form: what is filled in for every case, then images, then position and draft.
         title: fields.text({

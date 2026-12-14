@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { defaultShareImage, siteName } from "@/app/lib/seo";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { inter } from "../fonts";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="bg-canvas text-ink">
         <div id="top" className="bg-canvas px-4 font-sans text-ink lg:px-8 xl:px-section-80">
           <div className="mx-auto max-w-content">
+            <PreviewBanner />
             <SiteHeader />
             {children}
             <SiteFooter />

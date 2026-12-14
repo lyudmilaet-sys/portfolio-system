@@ -2,11 +2,13 @@ import "server-only";
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import Markdoc, { type Config, type RenderableTreeNode } from "@markdoc/markdoc";
+import Markdoc, { type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
+import { createGitHubReader } from "@keystatic/core/reader/github";
 import { imageSize } from "image-size";
 import { cacheLife } from "next/cache";
 import keystaticConfig from "../../../keystatic.config";
+import { githubRepo, latestCommit, type PreviewSource } from "./preview";
 
 /**
  * Work cases from Keystatic (keystatic.config.ts → collection «work», files in src/content/work).
@@ -16,6 +18,9 @@ import keystaticConfig from "../../../keystatic.config";
  * The reader works with files, which Cache Components treats as uncached data, so each read is
  * wrapped in "use cache". Content changes with a deploy; in `next dev` the cache refreshes a second
  * after a read, so an entry saved in the admin shows up after a reload (sometimes the second one).
+ *
+ * Draft preview (src/app/lib/preview.ts) uses getPreviewCase instead: no cache, drafts included, and on the
+ * live site the entry and its images come straight from GitHub (main), so changes show before a deploy.
  */
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -49,18 +54,66 @@ function applyContentCacheLife() {
   else cacheLife("max");
 }
 
-/** Width and height of a file in public/, from a site path such as /images/work/old-lion-book-app/hero.webp. */
-function readImage(src: string | null | undefined): WorkImage | null {
-  if (!src) return null;
-  const file = path.join(process.cwd(), "public", ...src.split("/").filter(Boolean));
-  const { width, height } = imageSize(readFileSync(file));
+/** Finds an image by its site path (such as /images/work/old-lion-book-app/hero.webp) and reads its size. */
+type ImageSource = (src: string) => Promise<WorkImage>;
+
+function sizeOf(src: string, bytes: Uint8Array): { width: number; height: number } {
+  const { width, height } = imageSize(bytes);
   if (!width || !height) throw new Error(`Can't read the size of ${src}`);
-  return { src, width, height };
+  return { width, height };
+}
+
+/** Published site: the file in public/. */
+const localImage: ImageSource = async (src) => {
+  const file = path.join(process.cwd(), "public", ...src.split("/").filter(Boolean));
+  return { src, ...sizeOf(src, readFileSync(file)) };
+};
+
+/**
+ * Preview on the live site: the file in the repository at one commit of main, new uploads included.
+ * Its size is read through the GitHub API with the editor's token; the browser shows the file from
+ * raw.githubusercontent.com as is (unoptimized, see CaseContent.tsx) — the repository is public.
+ */
+function githubImage(commit: string, token: string): ImageSource {
+  return async (src) => {
+    const { owner, name } = githubRepo;
+    const api = `https://api.github.com/repos/${owner}/${name}/contents/public${src}?ref=${commit}`;
+    const bytes = await fetchBytes(api, { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw" });
+    return { src: `https://raw.githubusercontent.com/${owner}/${name}/${commit}/public${src}`, ...sizeOf(src, bytes) };
+  };
+}
+
+/**
+ * Runs a GitHub request again after a dropped connection (up to 4 tries, with a short pause): some networks
+ * silently close idle connections, and the first request after a pause then fails with ECONNRESET.
+ */
+async function withRetry<T>(read: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await read();
+    } catch (error) {
+      if (attempt === 4) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 200 * attempt));
+    }
+  }
+}
+
+/** A file from GitHub as bytes. */
+function fetchBytes(url: string, headers: Record<string, string>): Promise<Uint8Array> {
+  return withRetry(async () => {
+    const response = await fetch(url, { headers, cache: "no-store" });
+    if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${url}`);
+    return new Uint8Array(await response.arrayBuffer());
+  });
+}
+
+async function optionalImage(src: string | null | undefined, source: ImageSource) {
+  return src ? source(src) : null;
 }
 
 type Entry = NonNullable<Awaited<ReturnType<typeof reader.collections.work.read>>>;
 
-function toSummary(slug: string, entry: Entry): WorkSummary {
+async function toSummary(slug: string, entry: Entry, images: ImageSource): Promise<WorkSummary> {
   return {
     slug,
     title: entry.title,
@@ -69,7 +122,7 @@ function toSummary(slug: string, entry: Entry): WorkSummary {
     order: entry.order,
     tags: [...entry.tags],
     summary: entry.summary,
-    cover: readImage(entry.cover),
+    cover: await optionalImage(entry.cover, images),
     coverAlt: entry.coverAlt,
   };
 }
@@ -79,10 +132,10 @@ export async function getPublishedWork(): Promise<WorkSummary[]> {
   "use cache";
   applyContentCacheLife();
   const entries = await reader.collections.work.all();
-  return entries
-    .filter(({ entry }) => !entry.draft)
-    .map(({ slug, entry }) => toSummary(slug, entry))
-    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  const cases = await Promise.all(
+    entries.filter(({ entry }) => !entry.draft).map(({ slug, entry }) => toSummary(slug, entry, localImage)),
+  );
+  return cases.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
 
 /**
@@ -90,14 +143,15 @@ export async function getPublishedWork(): Promise<WorkSummary[]> {
  * them, and the page reserves the right space for any proportion). An image alone in a paragraph
  * becomes a figure instead of sitting inside <p>.
  */
-const markdocConfig: Config = {
+function markdocConfig(images: Map<string, WorkImage>): Config {
+  return {
   nodes: {
     image: {
       render: "CaseImage",
       attributes: { src: { type: String, required: true }, alt: { type: String }, title: { type: String } },
       transform(node, config) {
         const { src, alt, title } = node.transformAttributes(config) as { src: string; alt?: string; title?: string };
-        const image = readImage(src);
+        const image = images.get(src);
         return new Markdoc.Tag("CaseImage", { ...image, alt: alt ?? "", title });
       },
     },
@@ -116,7 +170,33 @@ const markdocConfig: Config = {
     strong: { render: "CaseStrong" },
     link: { render: "CaseLink", attributes: { href: { type: String, required: true }, title: { type: String } } },
   },
-};
+  };
+}
+
+/** Every image in the case text, with its size, before the (synchronous) Markdoc transform. */
+async function contentImages(node: Node, source: ImageSource): Promise<Map<string, WorkImage>> {
+  const srcs = new Set<string>();
+  for (const child of node.walk()) {
+    if (child.type === "image" && typeof child.attributes.src === "string") srcs.add(child.attributes.src);
+  }
+  // One by one, not all at once: from GitHub that keeps a single connection open (see withRetry).
+  const images = new Map<string, WorkImage>();
+  for (const src of srcs) images.set(src, await source(src));
+  return images;
+}
+
+async function toCase(slug: string, entry: Entry, images: ImageSource): Promise<WorkCase> {
+  // The reader returns the text as a function to call (or, with resolveLinkedFiles, already read).
+  const { node } = typeof entry.content === "function" ? await entry.content() : entry.content;
+  const tree = Markdoc.transform(node, markdocConfig(await contentImages(node, images)));
+  return {
+    ...(await toSummary(slug, entry, images)),
+    ogImage: await optionalImage(entry.ogImage, images),
+    // Markdoc returns Tag class instances; the cache only stores plain data, and the React renderer
+    // reads plain objects marked with $mdtype just as well.
+    content: JSON.parse(JSON.stringify(tree)),
+  };
+}
 
 /** One published case with its text, or null for a draft or an unknown address. */
 export async function getPublishedCase(slug: string): Promise<WorkCase | null> {
@@ -124,13 +204,27 @@ export async function getPublishedCase(slug: string): Promise<WorkCase | null> {
   applyContentCacheLife();
   const entry = await reader.collections.work.read(slug);
   if (!entry || entry.draft) return null;
-  const { node } = await entry.content();
-  const tree = Markdoc.transform(node, markdocConfig);
-  return {
-    ...toSummary(slug, entry),
-    ogImage: readImage(entry.ogImage),
-    // Markdoc returns Tag class instances; the cache only stores plain data, and the React renderer
-    // reads plain objects marked with $$mdtype just as well.
-    content: JSON.parse(JSON.stringify(tree)),
-  };
+  return toCase(slug, entry, localImage);
+}
+
+/**
+ * One case for draft preview, drafts included, read on every request (no cache).
+ * GitHub source: the entry and its images at the latest commit of main, with the editor's token.
+ * Local source (plain `npm run dev`): the files in this folder.
+ */
+export async function getPreviewCase(slug: string, source: PreviewSource): Promise<WorkCase | null> {
+  if (source.kind === "local") {
+    const entry = await reader.collections.work.read(slug);
+    return entry ? toCase(slug, entry, localImage) : null;
+  }
+  const { token } = source;
+  const commit = await withRetry(() => latestCommit(token));
+  const github = createGitHubReader(keystaticConfig, {
+    repo: `${githubRepo.owner}/${githubRepo.name}`,
+    ref: commit,
+    token,
+  });
+  // Keystatic reads the entry file itself (from raw.githubusercontent.com), so its read gets the retry too.
+  const entry = await withRetry(() => github.collections.work.read(slug));
+  return entry ? toCase(slug, entry as Entry, githubImage(commit, token)) : null;
 }

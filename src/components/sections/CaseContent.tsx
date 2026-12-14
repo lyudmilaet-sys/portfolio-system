@@ -39,9 +39,11 @@ function CaseLink({ href, title, children }: { href: string; title?: string; chi
 function CaseImage({ src, alt, title, width, height }: { src: string; alt: string; title?: string; width: number; height: number }) {
   return (
     <figure className="flex flex-col gap-3">
-      {/* Natural size, never wider than the content: small images are not stretched, wide ones scale down. */}
+      {/* Natural size, never wider than the content: small images are not stretched, wide ones scale down.
+          In draft preview the image comes straight from GitHub (a full https address) and loads as is. */}
       <Image
         src={src}
+        unoptimized={src.startsWith("https://")}
         alt={alt}
         width={width}
         height={height}

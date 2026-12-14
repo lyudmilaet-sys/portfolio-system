@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
+import { getPreviewSource } from "@/app/lib/preview";
 import { pageMetadata } from "@/app/lib/seo";
-import { getPublishedCase, getPublishedWork } from "@/app/lib/work";
+import { getPreviewCase, getPublishedCase, getPublishedWork } from "@/app/lib/work";
 import { CaseContent } from "@/components/sections/CaseContent";
 import { CaseHeader } from "@/components/sections/CaseHeader";
 import { MoreWork } from "@/components/sections/MoreWork";
@@ -10,7 +12,16 @@ import { MoreWork } from "@/components/sections/MoreWork";
  * Case page (/work/[slug]) from Keystatic. Only published cases are prerendered; a draft or an unknown
  * address shows «not found» even when opened directly, because getPublishedCase returns null for it.
  * With Cache Components this list must not be empty: at least one case has to be published.
+ *
+ * In draft preview (src/app/lib/preview.ts, opened from the admin) the page is rendered on request for the
+ * editor only and shows any case, drafts included, as saved in the admin (from GitHub on the live site).
  */
+// cache(): the metadata and the page share one read per request (in preview that is one trip to GitHub).
+const getCase = cache(async (slug: string) => {
+  const preview = await getPreviewSource();
+  return preview ? getPreviewCase(slug, preview) : getPublishedCase(slug);
+});
+
 export async function generateStaticParams() {
   const cases = await getPublishedWork();
   return cases.map(({ slug }) => ({ slug }));
@@ -18,7 +29,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const item = await getPublishedCase(slug);
+  const item = await getCase(slug);
   if (!item) return {};
   // Title — the case name, description — its short description, og:image — the «Sharing image» field in the admin;
   // without one, the shared public/og-default.jpg (pageMetadata default).
@@ -47,7 +58,7 @@ export const instant = false;
  */
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const item = await getPublishedCase(slug);
+  const item = await getCase(slug);
   if (!item) notFound();
   const others = (await getPublishedWork()).filter((other) => other.slug !== slug);
 
