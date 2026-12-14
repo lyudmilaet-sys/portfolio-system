@@ -36,7 +36,7 @@
 - Заголовок секції: About me
 - Абзац 1: Hi! I'm Liudmyla, a UX/UI Designer and AI UX/UI Engineer. I create digital products where design, technology and artificial intelligence come together. I design user-centred interfaces, build user flows, create wireframes and prototypes, and use AI tools to speed up research, explore ideas and improve the design process.
 - ~~Абзац 2~~ — прибрано з головної (рішення Liudmyla, Dec 3, 2026): про викладання розповідає сторінка About (див. нижче).
-- Цифри: **20** — years of teaching English; **2026** — in UX/UI design since March; **4** — case studies.
+- Цифри: **20** — years of teaching English; **2026** — in UX/UI design since March; **3** — case studies.
 
 **DE** (переклад попередньої версії EN, застарів — перекласти заново перед німецькою версією сайту)
 
@@ -51,7 +51,7 @@
 - Более 20 лет я преподавала английский язык, и этот опыт помогает мне создавать удобные и понятные цифровые продукты. Он научил меня понимать потребности людей, анализировать их поведение и объяснять сложные вещи простым языком.
 
 Примітки:
-- Третя цифра — «4 case studies»: лише те, що є на сайті (лендинг ресторану не показано).
+- Третя цифра — «3 case studies»: лише те, що є на сайті (лендинг ресторану не показано; Hotel Nostalgia прибрано з сайту, рішення Liudmyla, Dec 14, 2026).
 - «Ускорение исследований, генерация идей» в інтерв'ю не звучали; при корекції звірити з фактами (docs/facts.md, «Як працюю з AI»).
 - Dec 3, 2026: на сайті лишився тільки абзац 1. DE і RU вище ще з другим абзацом — для довідки.
 

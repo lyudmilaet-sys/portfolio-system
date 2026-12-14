@@ -5,7 +5,7 @@ import { textLinkClass } from "./links";
 const aboutStats = [
   { value: "20", label: "years of teaching English" },
   { value: "2026", label: "in UX/UI design since March" },
-  { value: "4", label: "case studies" },
+  { value: "3", label: "case studies" },
 ];
 
 /**
