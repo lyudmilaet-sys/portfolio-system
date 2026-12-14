@@ -3,7 +3,7 @@ import cover from "@/assets/work-cover-sample.png";
 import { WorkCard } from "./WorkCard";
 
 const description = `
-Картка роботи — вхід у кейс: обкладинка-«кишеня», назва й короткий опис. На головній три картки стоять у ряд одразу під першим екраном.
+Картка роботи — вхід у кейс: обкладинка-«кишеня», назва, роль і рік, теги й короткий опис. На головній чотири картки стоять у ряд одразу під першим екраном (там лише назва й опис), у списку робіт \`/work\` — з усіма полями з Keystatic.
 Уся картка — одне посилання на сторінку кейсу.
 
 Обкладинка — «кишеня» з трьох шарів: задня стінка, аркуш із мокапом кейсу і передня стінка поверх аркуша. При наведенні аркуш трохи висувається з кишені.
@@ -12,14 +12,16 @@ const description = `
 | Проп | Тип | За замовчуванням | Що робить |
 | --- | --- | --- | --- |
 | \`title\` | текст | — (обов'язковий) | назва роботи; це й текст посилання |
-| \`description\` | текст | — (обов'язковий) | короткий опис: тип продукту · період |
+| \`description\` | текст | — (обов'язковий) | короткий опис: на головній «тип продукту · період», у \`/work\` — опис результату з Keystatic |
 | \`href\` | текст | — (обов'язковий) | адреса сторінки кейсу |
-| \`image\` | імпортована картинка | — | мокап кейсу з \`src/assets\` на аркуші в кишені; видно верхню частину. Без нього аркуш порожній (\`canvas\`), як у макеті |
+| \`image\` | імпортована картинка або \`{ src, width, height }\` | — | мокап кейсу на аркуші в кишені: з \`src/assets\` або з \`public\` (обкладинка з Keystatic) зі справжніми розмірами файлу; видно верхню частину, тож пропорція може бути будь-яка. Без нього аркуш порожній (\`canvas\`), як у макеті |
+| \`details\` | текст | — | рядок під назвою: роль і рік («UX/UI Designer · 2026»); без нього рядка немає |
+| \`tags\` | список текстів | \`[]\` | теги (платформа, індустрія) одним рядком через «·»; скрінрідер чує «Tags:» |
 | \`imageAlt\` | текст | \`""\` | опис мокапу; порожній — обкладинка декоративна |
 | \`sizes\` | текст | \`(min-width: 1024px) 33vw, 100vw\` | яку ширину займає картка, щоб браузер обрав розмір картинки |
 
 ### Варіанти
-Один варіант: обкладинка зверху, під нею назва й опис. Ширину задає контейнер (сітка на сторінці).
+Обкладинка зверху, під нею назва, далі (якщо передано) роль і рік, теги, а внизу опис. На головній — лише назва й опис; у \`/work\` і в блоці «More work» — усі рядки. Ширину задає контейнер (сітка на сторінці).
 
 ### Стани
 - **default** — назва \`ink\` (14:1 до \`canvas\`), опис \`ink-muted\` (5,84:1); аркуш із мокапом сидить у кишені.
@@ -29,31 +31,33 @@ const description = `
 
 ### Токени
 - Кишеня: \`aspect-cover\`, \`rounded-card\`; задня стінка \`line\`; аркуш \`canvas\`, \`rounded-sheet\`, відступи \`sheet-inset\` з боків і крок 4 зверху й знизу; передня стінка \`surface\`, \`rounded-pocket\` зверху, висота \`pocket-front\`.
-- Текст: \`text-lead\` + \`font-semibold\` (назва, \`ink\`, при наведенні \`accent\`), \`text-caption\` (опис, \`ink-muted\`).
+- Текст: \`text-lead\` + \`font-semibold\` (назва, \`ink\`, при наведенні \`accent\`); \`text-caption\` + \`font-medium\` (роль і рік, \`ink-muted\`); \`text-caption\` (теги й опис, \`ink-muted\`).
 - Контур фокусу: \`ink\`. Відступи кроками 2 і 6.
 
 ### Коли використовувати
-- Список робіт: на головній (блок «Вибрані роботи») і в майбутньому розділі Works.
+- Список робіт: на головній (блок «Вибрані роботи»), на сторінці \`/work\` і в блоці «More work» під кейсом.
 - Одна картка — один кейс, з власною сторінкою.
 
 ### Коли не використовувати
 - Для робіт без сторінки кейсу: картка завжди посилання.
 - Не кладіть у картку кнопки чи інші посилання: уся картка вже одне посилання.
-- Не пишіть в описі довгий текст: один рядок «тип продукту · період».
+- Не пишіть в описі довгий текст: одне-два речення.
 
 ### Як брати в код
 \`\`\`tsx
 import { WorkCard } from "@/components/WorkCard/WorkCard";
-import oldLionCover from "@/assets/old-lion-cover.png";
+import oldLionCover from "@/assets/cover-old-lion.png";
 
 <WorkCard
   title="Old Lion: One App for Every Book"
-  description="Mobile app · IT School Go IT internship for Old Lion Publishing House · Oct–Nov 2026"
-  href="/works/old-lion"
+  description="A mobile app that brings the store, e-reader, audiobook player and a bonus program into one space."
+  href="/work/old-lion-book-app"
   image={oldLionCover}
+  details="UX/UI Designer · 2026"
+  tags={["Mobile", "E-commerce"]}
 />
 \`\`\`
-Картинку кладіть у \`src/assets\` і імпортуйте; з теки \`public\` у Storybook її не видно.
+У Storybook картинку кладіть у \`src/assets\` і імпортуйте. На сайті обкладинки кейсів з Keystatic лежать у \`public/images/work/<slug>/\`; їхні \`width\` і \`height\` читає \`src/app/lib/work.ts\` з файлу.
 `;
 
 const meta = {
@@ -68,6 +72,8 @@ const meta = {
     description: { control: "text" },
     href: { control: "text" },
     imageAlt: { control: "text" },
+    details: { control: "text" },
+    tags: { control: "object" },
     image: {
       description: "Мокап на аркуші; без нього аркуш порожній",
       control: { type: "select", labels: { mockup: "мокап-приклад", none: "без картинки" } },
@@ -79,7 +85,9 @@ const meta = {
   args: {
     title: "Old Lion: One App for Every Book",
     description: "Mobile app · IT School Go IT internship for Old Lion Publishing House · Oct–Nov 2026",
-    href: "/works/old-lion",
+    href: "/work/old-lion-book-app",
+    details: "UX/UI Designer · 2026",
+    tags: ["Mobile", "E-commerce"],
     image: "mockup" as unknown as typeof cover,
     imageAlt: "",
   },

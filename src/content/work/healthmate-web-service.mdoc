@@ -1,0 +1,117 @@
+---
+title: 'HealthMate: Simple Health Tracking'
+role: UX/UI Designer
+year: 2026
+order: 3
+tags:
+  - Web
+  - Mobile
+  - Health
+summary: >-
+  A health management web service and mobile app that answers one question —
+  how am I today? — with six trackers, personal tips and gentle reminders.
+cover: /images/work/healthmate-web-service/cover-v2.webp
+coverAlt: >-
+  HealthMate dashboard «How am I today?» with the day score and today's
+  metrics on a laptop, next to the mobile app on a phone.
+draft: false
+---
+![HealthMate dashboard on a laptop and the mobile app on a phone](/images/work/healthmate-web-service/hero.webp)
+
+## Overview
+
+A calm daily health companion for busy people. Health data is scattered across apps and hard to read. People don't need more charts — they need clarity.
+
+**Solution: one screen that answers «how am I today?», one-tap logging and one small tip for today.**
+
+I mapped every function from the brief to at least one screen: trackers, personal tips, reminders, flexible setup and progress. The process went from the brief and competitors to a persona and jobs to be done, then a user flow and wireframes, and finally a design system and 25 screens.
+
+## Competitive analysis
+
+I compared MapMyFitness, MyHealthMate.ai and Lifesum to decide what HealthMate should borrow and where it should be different. HealthMate sits between a workout tracker and a diet app: a balanced daily overview of six metrics that ends in one small, personal action — with no calorie counting and no medical jargon.
+
+![Comparison table of MapMyFitness, MyHealthMate.ai and Lifesum: focus, what each does well, gaps and what I took for HealthMate](/images/work/healthmate-web-service/competitive-analysis.webp)
+
+## Persona
+
+Sergii Koval, 34, a middle manager from Lviv who recently became a father: «I want energy for my family, not just to survive the day.» Health info is buried in complex charts, he has no time to analyse data, and an unpredictable schedule breaks his habits. He needs a short daily overview, advice that fits his rhythm and logging in seconds on the phone.
+
+![Persona Sergii Koval with his quote, pain points and needs](/images/work/healthmate-web-service/persona.webp)
+
+## User flow
+
+One entry, two loops, full control. New and returning users split at the start, a daily loop takes about a minute, and a weekly loop feeds back into daily reminders.
+
+![User flow: entry, onboarding, daily loop, weekly loop and settings](/images/work/healthmate-web-service/user-flow.webp)
+
+## Wireframes
+
+Structure first, colour second: I wireframed all 25 screens in greyscale to fix hierarchy, grid and spacing before colour.
+
+![The dashboard as a greyscale wireframe and as the final UI](/images/work/healthmate-web-service/wireframes-to-ui.webp)
+
+## Design system
+
+Tokens first, then components: 3 variable collections, 12 text styles, 8 components with variants and 17 icons. Every screen is built from them.
+
+![HealthMate colours and the Roboto type scale](/images/work/healthmate-web-service/design-system.webp)
+
+![Buttons with states, inputs, chips, badges and metric cards for six trackers](/images/work/healthmate-web-service/components.webp)
+
+## Solution
+
+### Dashboard: the whole day in ten seconds
+
+I recomposed the dashboard around one question, «how am I today?»: a day score with a reason, one focus for today and six metrics in one grid.
+
+![The HealthMate dashboard on a laptop](/images/work/healthmate-web-service/dashboard.webp)
+
+I designed three states of the same screen: on day one the empty state becomes a checklist of first logs, in the morning it shows the score and today's focus, and in the evening a day summary and a wind-down reminder.
+
+![Three states of the dashboard: first login, morning and evening](/images/work/healthmate-web-service/dashboard-states.webp)
+
+### Trackers and analytics
+
+One-tap logging for six metrics, and a weekly summary that turns data into patterns.
+
+![Trackers page with a quick log for each metric, and the weekly analytics summary](/images/work/healthmate-web-service/trackers-analytics.webp)
+
+### Onboarding
+
+Five short, skippable steps: goals, your routine, trackers, reminders, done. Each step explains why we ask.
+
+![Onboarding: welcome, goals, about you, trackers, reminders and done](/images/work/healthmate-web-service/onboarding.webp)
+
+### Account and settings
+
+GDPR-friendly consent with a separate checkbox for health data, export or deletion of data in Profile, and calm reminder settings with quiet hours.
+
+![Sign-up with separate health-data consent, profile with privacy settings, and reminders with quiet hours](/images/work/healthmate-web-service/account-settings.webp)
+
+### Mobile
+
+The daily loop fits in one hand: I adapted it to 390 px with a tab bar, a «+» quick-log sheet and 44 px tap targets.
+
+![Mobile screens: notifications, log sleep, onboarding goals, analytics and reminders](/images/work/healthmate-web-service/mobile.webp)
+
+### Landing page
+
+One promise, one action: I rebuilt the landing page on the new design system for desktop and mobile.
+
+![HealthMate landing page at 1440 px on a laptop and at 390 px on a phone](/images/work/healthmate-web-service/landing.webp)
+
+## Accessibility
+
+I checked every screen against WCAG 2.2 AA and fixed issues in the tokens.
+
+- Contrast fixed at token level: every text pair passes 4.5:1 across all screens.
+- Not colour alone: status always pairs colour with an icon and a label, such as «Below goal» or «On track».
+- 44 px tap targets: all mobile controls are at least 44 × 44 px.
+
+## Outcome
+
+What this project taught me:
+
+- Clarity beats data: one question — «how am I today?» — shaped the whole dashboard.
+- Structure before style: greyscale wireframes and tokens first, colour last.
+- Accessibility lives in tokens: one contrast fix in the tokens made every screen pass AA.

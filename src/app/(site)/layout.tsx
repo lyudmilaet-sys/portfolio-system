@@ -5,6 +5,8 @@ import { inter } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
+  // Absolute addresses for sharing images (the OG image of a case page).
+  metadataBase: new URL("https://portfolio-system-psi.vercel.app"),
   title: "Liudmyla Khlystun | UX/UI Designer",
   description: "Portfolio of Liudmyla Khlystun, UX/UI Designer and AI UX/UI Engineer.",
 };

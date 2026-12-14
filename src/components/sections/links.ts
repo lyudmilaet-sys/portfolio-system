@@ -1,8 +1,7 @@
-// Menu items after the name (docs/layout.md). About and Contact are pages, Works is a section of
-// the home page (no /works page yet). The anchor starts with «/» so it works from any page.
+// Menu items after the name (docs/layout.md): all three are pages. Works is the list of cases from Keystatic.
 export const pageLinks = [
   { label: "About", href: "/about" },
-  { label: "Works", href: "/#cases" },
+  { label: "Works", href: "/work" },
   { label: "Contact", href: "/contact" },
 ];
 

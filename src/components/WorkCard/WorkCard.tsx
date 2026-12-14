@@ -1,30 +1,38 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
+/** Картинка з `public` (наприклад, обкладинка з Keystatic) зі справжніми розмірами файлу. */
+export type WorkCardImage = { src: string; width: number; height: number };
+
 export type WorkCardProps = {
   /** Назва роботи, наприклад «Old Lion: One App for Every Book». Це й текст посилання. */
   title: string;
-  /** Короткий опис одним рядком: тип продукту · період. */
+  /** Короткий опис: на головній — «тип продукту · період», у списку робіт — опис результату. */
   description: string;
   /** Куди веде картка: сторінка кейсу. */
   href: string;
   /**
    * Мокап кейсу, що лежить на аркуші в «кишені»: картинка, імпортована з `src/assets`
-   * (`import cover from "@/assets/…"`). Показується верхня частина, обрізана по ширині аркуша.
+   * (`import cover from "@/assets/…"`), або картинка з `public` із `src`, `width` і `height` файлу.
+   * Показується верхня частина, обрізана по ширині аркуша, тож підходить будь-яка пропорція.
    * Без картинки аркуш порожній (`canvas`), як у макеті, поки мокапу ще немає.
    */
-  image?: StaticImageData;
+  image?: StaticImageData | WorkCardImage;
   /**
    * Опис обкладинки для скрінрідера. За замовчуванням порожній: назва вже стоїть під картинкою,
    * тож обкладинку вважаємо декоративною. Заповнюйте, лише якщо на ній є важлива інформація.
    */
   imageAlt?: string;
+  /** Рядок під назвою: роль і рік, наприклад «UX/UI Designer · 2026». Без нього рядка немає. */
+  details?: string;
+  /** Теги: платформа й індустрія. Показуються рядком через «·»; без них рядка немає. */
+  tags?: string[];
   /** Підказка браузеру, яку ширину займає картка, щоб він обрав розмір картинки. */
   sizes?: string;
 };
 
 /**
- * Картка роботи: обкладинка-«кишеня» (`aspect-cover`, `rounded-card`), назва й короткий опис.
+ * Картка роботи: обкладинка-«кишеня» (`aspect-cover`, `rounded-card`), назва, роль і рік, теги, короткий опис.
  * Кишеня: задня стінка `line`, аркуш `canvas` з мокапом (`rounded-sheet`, відступи `sheet-inset`),
  * передня стінка `surface` (`rounded-pocket` зверху, висота `pocket-front`). При наведенні аркуш висувається.
  * Уся картка — одне посилання на сторінку кейсу.
@@ -35,6 +43,8 @@ export function WorkCard({
   href,
   image,
   imageAlt = "",
+  details,
+  tags = [],
   sizes = "(min-width: 1024px) 33vw, 100vw",
 }: WorkCardProps) {
   return (
@@ -45,7 +55,17 @@ export function WorkCard({
       {/* Pocket: back wall → sheet with the mockup → front wall on top. */}
       <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
         <div className="absolute inset-x-sheet-inset top-4 bottom-4 overflow-hidden rounded-sheet bg-canvas transition-transform motion-safe:group-hover:-translate-y-3 motion-safe:group-focus-visible:-translate-y-3">
-          {image && <Image src={image} alt={imageAlt} fill sizes={sizes} className="object-cover object-top" />}
+          {/* Real width and height from the file; the sheet crops any proportion to its top part. */}
+          {image && (
+            <Image
+              src={image}
+              alt={imageAlt}
+              width={image.width}
+              height={image.height}
+              sizes={sizes}
+              className="size-full object-cover object-top"
+            />
+          )}
         </div>
         <div className="absolute inset-x-0 bottom-0 h-pocket-front rounded-t-pocket rounded-b-card bg-surface" />
       </div>
@@ -53,6 +73,13 @@ export function WorkCard({
         <span className="text-lead font-semibold text-ink transition-colors group-hover:text-accent group-hover:underline">
           {title}
         </span>
+        {details && <span className="text-caption font-medium text-ink-muted">{details}</span>}
+        {tags.length > 0 && (
+          <span className="text-caption text-ink-muted">
+            <span className="sr-only">Tags: </span>
+            {tags.join(" · ")}
+          </span>
+        )}
         <span className="text-caption text-ink-muted">{description}</span>
       </div>
     </Link>
