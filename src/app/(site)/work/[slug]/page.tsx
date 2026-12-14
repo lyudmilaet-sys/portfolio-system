@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/lib/seo";
 import { getPublishedCase, getPublishedWork } from "@/app/lib/work";
 import { CaseContent } from "@/components/sections/CaseContent";
 import { CaseHeader } from "@/components/sections/CaseHeader";
@@ -19,14 +20,17 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const item = await getPublishedCase(slug);
   if (!item) return {};
-  const shareImage = item.ogImage ?? item.cover;
-  return {
+  // Title — the case name, description — its short description, og:image — the «Sharing image» field in the admin;
+  // without one, the shared public/og-default.jpg (pageMetadata default).
+  return pageMetadata({
     title: `${item.title} | Liudmyla Khlystun`,
     description: item.summary,
-    openGraph: shareImage
-      ? { images: [{ url: shareImage.src, width: shareImage.width, height: shareImage.height }] }
+    path: `/work/${slug}`,
+    type: "article",
+    image: item.ogImage
+      ? { url: item.ogImage.src, width: item.ogImage.width, height: item.ogImage.height, alt: item.title }
       : undefined,
-  };
+  });
 }
 
 /**

@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/lib/seo";
 import { ContactChannels } from "@/components/sections/ContactChannels";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { ContactIntro } from "@/components/sections/ContactIntro";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact | Liudmyla Khlystun",
-};
+  description:
+    "Get in touch with Liudmyla Khlystun, UX/UI Designer and AI UX/UI Engineer, open to full-time roles: send a message or find her on LinkedIn and Behance.",
+  path: "/contact",
+});
 
 /**
  * Contact page (/contact). Sections: docs/contact.md.

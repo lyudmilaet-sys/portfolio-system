@@ -1,8 +1,16 @@
+import { pageMetadata } from "@/app/lib/seo";
 import { About } from "@/components/sections/About";
 import { Areas } from "@/components/sections/Areas";
 import { Cases } from "@/components/sections/Cases";
 import { Contacts } from "@/components/sections/Contacts";
 import { Hero } from "@/components/sections/Hero";
+
+export const metadata = pageMetadata({
+  title: "Liudmyla Khlystun | UX/UI Designer",
+  description:
+    "Portfolio of Liudmyla Khlystun, UX/UI Designer and AI UX/UI Engineer: case studies of mobile apps and web services, from research to UI.",
+  path: "/",
+});
 
 /**
  * Home page: sections from docs/homepage.md, top to bottom. Each section is a component in

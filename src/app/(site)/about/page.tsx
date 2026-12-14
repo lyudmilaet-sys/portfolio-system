@@ -1,6 +1,14 @@
+import { pageMetadata } from "@/app/lib/seo";
 import { AboutAI } from "@/components/sections/AboutAI";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutStory } from "@/components/sections/AboutStory";
+
+export const metadata = pageMetadata({
+  title: "About | Liudmyla Khlystun",
+  description:
+    "From 20 years of teaching English to UX/UI design and AI tools: how Liudmyla Khlystun works and what she brings to a product team.",
+  path: "/about",
+});
 
 /**
  * About page (/about), opened by «Read more» in About me on the home page. Sections: docs/about.md.

@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/lib/seo";
 import { getPublishedWork } from "@/app/lib/work";
 import { WorkList } from "@/components/sections/WorkList";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Works | Liudmyla Khlystun",
   description: "Case studies by Liudmyla Khlystun, UX/UI Designer: research, user flows, UI and design systems.",
-};
+  path: "/work",
+});
 
 /**
  * Works page (/work): every published case from Keystatic, sorted by order (src/app/lib/work.ts).
