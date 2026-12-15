@@ -50,7 +50,7 @@ import oldLionCover from "@/assets/cover-old-lion.png";
 
 <WorkCard
   title="Old Lion: One App for Every Book"
-  description="A mobile app that brings the store, e-reader, audiobook player and a bonus program into one space."
+  description="A mobile app that brings the store, e-reader, audiobook player and a bonus programme into one space."
   href="/work/old-lion-book-app"
   image={oldLionCover}
   details="UX/UI Designer · 2026"
