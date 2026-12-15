@@ -95,6 +95,12 @@ export default config({
             image: workImages,
           },
         }),
+        imagesAboveHeadings: fields.checkbox({
+          label: "Images open sections",
+          description:
+            "Tick when every section starts with its image above the heading: image, heading, text. The section gap then goes above the image. Untick when an image closes its section: heading, text, image.",
+          defaultValue: false,
+        }),
         cover: fields.image({
           label: "Cover image",
           description:

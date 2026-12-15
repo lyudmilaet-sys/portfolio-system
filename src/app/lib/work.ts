@@ -42,6 +42,8 @@ export type WorkSummary = {
 
 export type WorkCase = WorkSummary & {
   ogImage: WorkImage | null;
+  /** Each section opens with its image above the heading (see CaseContent.tsx). */
+  imagesAboveHeadings: boolean;
   /** The case text as a plain, serialisable Markdoc tree; render it with Markdoc.renderers.react. */
   content: RenderableTreeNode;
 };
@@ -192,6 +194,7 @@ async function toCase(slug: string, entry: Entry, images: ImageSource): Promise<
   return {
     ...(await toSummary(slug, entry, images)),
     ogImage: await optionalImage(entry.ogImage, images),
+    imagesAboveHeadings: entry.imagesAboveHeadings ?? false,
     // Markdoc returns Tag class instances; the cache only stores plain data, and the React renderer
     // reads plain objects marked with $mdtype just as well.
     content: JSON.parse(JSON.stringify(tree)),

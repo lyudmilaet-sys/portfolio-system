@@ -65,7 +65,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   return (
     <main className="flex flex-col gap-section-48 pt-8 pb-section-64 xl:pt-section-64 xl:pb-section-120">
       <CaseHeader item={item} />
-      <CaseContent content={item.content} />
+      <CaseContent content={item.content} imagesAboveHeadings={item.imagesAboveHeadings} />
       <MoreWork cases={others} />
     </main>
   );
