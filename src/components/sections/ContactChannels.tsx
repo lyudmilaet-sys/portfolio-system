@@ -17,8 +17,9 @@ type CopyState = "idle" | "copied" | "failed";
 
 /**
  * Contact page (/contact), #contact-channels: the email as a mailto link with a «Copy email» button,
- * LinkedIn, Behance and the resume. From 1024 the channels stand in one row; on 768 and 375 one under
- * another. The button always stands next to the address, at its own width. Layout: docs/contact.md; texts: docs/copy.md, «Сторінка Contact».
+ * LinkedIn, Behance and the resume, one under another. Stands in the left column next to the form, under
+ * «Or write to me here» (ContactFormSection). The button always stands next to the address, at its own width.
+ * Layout: docs/contact.md; texts: docs/copy.md, «Сторінка Contact».
  */
 export function ContactChannels() {
   const [copyState, setCopyState] = useState<CopyState>("idle");
@@ -43,12 +44,13 @@ export function ContactChannels() {
 
   return (
     <section id="contact-channels" aria-labelledby="contact-channels-title">
-      <h2 id="contact-channels-title" className="sr-only">
+      {/* h3: the channels sit inside the «Or write to me here» section. */}
+      <h3 id="contact-channels-title" className="sr-only">
         Ways to reach me
-      </h2>
-      <ul className="flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-section-48 lg:gap-y-6">
+      </h3>
+      <ul className="flex flex-col gap-6">
         {/* The button stays next to the address at its own width; it only moves under it if a line is too narrow. */}
-        <li className="flex flex-wrap items-center gap-2 md:gap-3 lg:gap-6">
+        <li className="flex flex-wrap items-center gap-2 md:gap-3">
           <a href={`mailto:${email}`} className={channelLinkClass}>
             {email}
           </a>

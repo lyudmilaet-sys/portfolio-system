@@ -1,5 +1,4 @@
 import { pageMetadata } from "@/app/lib/seo";
-import { ContactChannels } from "@/components/sections/ContactChannels";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { ContactIntro } from "@/components/sections/ContactIntro";
 
@@ -19,7 +18,7 @@ export default function ContactPage() {
   return (
     <main className="flex flex-col gap-section-48 pt-8 pb-section-64 xl:pt-section-64 xl:pb-section-120">
       <ContactIntro />
-      <ContactChannels />
+      {/* The contact channels stand next to the form, inside ContactFormSection. */}
       <ContactFormSection />
     </main>
   );
