@@ -12,26 +12,24 @@ const contactGroups = [
 ];
 
 /**
- * Contacts (#contacts), variant C: from 1024 two columns aligned at the top, like the form on /contact — on the
- * left (2/5) the call to action in large type (the roles in `highlight`, like the hero) with work preferences
- * and languages as two short lines; on the right (3/5) the wider form in a light card, then a line leading to
- * the Contact page (/contact). Below 1024 one column. A small «Get in touch» label above the call to action
- * names the section (menu item: «Contact»). Layout: docs/homepage.md.
+ * Contacts (#contacts), variant B: the call to action in large type (the roles in `highlight`, like the
+ * hero) with work preferences and languages as two short lines on the left; the form in a light card
+ * on the right, with a line under it leading to the Contact page (/contact). A small «Get in touch» label above the call to action names the section (menu item:
+ * «Contact»). Layout: docs/homepage.md.
  */
 export function Contacts() {
   return (
     <section id="contacts" aria-labelledby="contacts-title" className="pt-section-48">
-      <div className="grid gap-section-48 lg:grid-cols-5 lg:items-start lg:gap-section-64">
-        <div className="flex flex-col gap-8 lg:col-span-2">
+      <div className="grid gap-section-48 lg:grid-cols-2 lg:gap-section-96">
+        <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             {/* Label that names the section for recruiters (text-lead, semibold); the call to action below is the large title. */}
             <h2 id="contacts-title" className="text-lead font-semibold">
               Get in touch
             </h2>
             <h3 className="text-heading xl:text-display-tablet">
-              {/* Each role stays on one line in the narrow centred column. */}
-              Open to full-time roles as a <span className="whitespace-nowrap text-highlight">UX/UI Designer</span> or{" "}
-              <span className="whitespace-nowrap text-highlight">AI UX/UI Engineer</span>
+              Open to full-time roles as a <span className="text-highlight">UX/UI Designer</span> or{" "}
+              <span className="text-highlight">AI UX/UI Engineer</span>
             </h3>
             <p className="text-body md:text-lead">From startups to large tech companies.</p>
           </div>
@@ -59,7 +57,7 @@ export function Contacts() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 lg:col-span-3">
+        <div className="flex flex-col gap-6 self-start">
           <div className="rounded-card bg-surface p-6 md:p-8">
             <ContactForm />
           </div>
