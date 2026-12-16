@@ -80,7 +80,7 @@ export function ContactForm() {
       </div>
 
       {state.status !== "success" && (
-        <form action={formAction} onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
+        <form action={formAction} onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
           {hasErrors && (
             <div
               ref={summaryRef}
@@ -107,7 +107,7 @@ export function ContactForm() {
             </div>
           )}
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
             <FormField
               id={fieldIds.name}
               name="name"
@@ -131,7 +131,7 @@ export function ContactForm() {
               id={fieldIds.message}
               name="message"
               multiline
-              rows={6}
+              rows={4}
               label={contactText.labels.message}
               hint={contactText.messageHint}
               defaultValue={state.values.message}

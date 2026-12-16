@@ -17,7 +17,7 @@ export function ContactFormSection() {
           </h2>
           <ContactChannels />
         </div>
-        <div className="self-start rounded-card bg-surface p-6 md:p-8">
+        <div className="self-start rounded-card bg-surface p-6">
           <ContactForm />
         </div>
       </div>

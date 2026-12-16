@@ -58,7 +58,7 @@ export function Contacts() {
         </div>
 
         <div className="flex flex-col gap-6 self-start">
-          <div className="rounded-card bg-surface p-6 md:p-8">
+          <div className="rounded-card bg-surface p-6">
             <ContactForm />
           </div>
           {/* Same text link as «Read more» in About me: ink, accent and underline on hover, accent arrow. */}

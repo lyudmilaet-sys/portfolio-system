@@ -14,10 +14,10 @@
 
 1. Зведення помилок — лише після натискання кнопки, якщо є помилки: рамка `border-2 border-danger`, `rounded-card`, `p-6`; заголовок `text-body font-medium`; список посилань на поля `text-danger`, `link-underline`. Фокус переходить на зведення.
 2. Name, Email — одне під одним на всіх ширинах (`gap-6`), як і Message (зміна Liudmyla, Nov 30, 2026).
-3. Message — на всю ширину колонки, 6 рядків; під полем підказка «Up to 1000 characters» (`text-caption text-ink-muted`), поки є помилка — замість неї текст помилки.
+3. Message — на всю ширину колонки, 4 рядки (раніше 6; Dec 16, 2026, рішення Liudmyla — щоб форма була нижчою); під полем підказка «Up to 1000 characters» (`text-caption text-ink-muted`), поки є помилка — замість неї текст помилки.
 4. Кнопка «Send message» — Button `primary` `md`; під нею з відступом 12 px (`gap-3`) рядок «I reply within one business day.» (`text-caption text-ink-muted`).
 
-Між полями — `gap-6`, від полів до кнопки — `gap-8`.
+Між полями — `gap-4`, від полів до кнопки — `gap-6` (раніше `gap-6` і `gap-8`; Dec 16, 2026). Форма в картці `p-6` на всіх ширинах (раніше від `md` — `p-8`). Разом картка стала нижчою з 641 до 547 px.
 
 **Після надсилання.** Форма зникає; повідомлення про успіх (`text-lead`) з'являється в контейнері `role="status"`, який є на сторінці завжди.
 
@@ -53,7 +53,7 @@
 
 Рішення Liudmyla: заклик великим шрифтом ліворуч, форма в картці праворуч. Замінює попередній опис розкладки форми й правої колонки вище (тексти й поведінка форми — без змін).
 
-- **1024 і 1440:** дві рівні колонки (`lg:grid-cols-2`, між ними `gap-section-96`). Ліворуч заклик «Open to full-time roles…» (`text-heading`, від 1280 — `text-display-tablet`), під ним «From startups to large tech companies.» (`text-lead`), далі Work preferences і Languages одна під одною. Праворуч форма в картці `bg-surface` з `rounded-card` і `p-8`, висота — за вмістом (`self-start`).
+- **1024 і 1440:** дві рівні колонки (`lg:grid-cols-2`, між ними `gap-section-96`). Ліворуч заклик «Open to full-time roles…» (`text-heading`, від 1280 — `text-display-tablet`), під ним «From startups to large tech companies.» (`text-lead`), далі Work preferences і Languages одна під одною. Праворуч форма в картці `bg-surface` з `rounded-card` і `p-6` (до Dec 16, 2026 — `p-8`), висота — за вмістом (`self-start`).
 - **768:** заклик на всю ширину, Work preferences і Languages одна під одною (кожна одним рядком фактів, див. «Оновлення» нижче; раніше — у дві колонки, виправлено Dec 4, 2026), під ними картка з формою на всю ширину.
 - **375:** усе одне під одним; картка з `p-6`, кнопка на всю ширину.
 - На `surface` читаються всі стани форми: підказки `ink-muted` 4,87:1, помилки `danger` ≈ 5,3:1; поля лишаються `canvas`.
