@@ -23,6 +23,26 @@ const linkClass =
   "hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 lg:text-heading";
 
 /**
+ * Лише знак-«кишеня» з «LK», без імені й без посилання — для футера, поруч зі звичайним текстом імені.
+ * Декоративний (`aria-hidden`). Розмір задає `className` (наприклад `size-8`). Аркуш висувається лише
+ * всередині батька з класом `group` (як у Logo); у футері знак нерухомий.
+ */
+export function LogoMark({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className={`shrink-0 ${className}`}>
+      <rect width="64" height="64" rx="14" className="fill-ink" />
+      <g className="transition-transform motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:-translate-y-2">
+        <rect x="12" y="12" width="40" height="45" rx="5" className="fill-canvas" />
+        <rect x="18" y="17" width="18" height="3" rx="1.5" className="fill-accent" />
+        <rect x="18" y="22" width="26" height="3" rx="1.5" className="fill-line" />
+      </g>
+      <path d="M0 42Q0 26 16 26H48Q64 26 64 42V50Q64 64 50 64H14Q0 64 0 50Z" className="fill-accent" />
+      <path d={monogramPath} className="fill-canvas" />
+    </svg>
+  );
+}
+
+/**
  * Логотип сайту — знак-«кишеня» і ім'я «Liudmyla Khlystun».
  * Знак повторює обкладинку кейсу (WorkCard), але в темних кольорах: задня стінка `ink`, аркуш `canvas`
  * з рядками `accent` і `line`, передня стінка `accent` (мокко) зі світлими літерами «LK» (`canvas`). При наведенні й фокусі аркуш висувається, як у картці.
@@ -32,16 +52,7 @@ const linkClass =
 export function Logo({ href = "/", current = false, onClick }: LogoProps) {
   return (
     <Link href={href} aria-current={current ? "page" : undefined} onClick={onClick} className={linkClass}>
-      <svg viewBox="0 0 64 64" aria-hidden="true" className="size-10 shrink-0 lg:size-12">
-        <rect width="64" height="64" rx="14" className="fill-ink" />
-        <g className="transition-transform motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:-translate-y-2">
-          <rect x="12" y="12" width="40" height="45" rx="5" className="fill-canvas" />
-          <rect x="18" y="17" width="18" height="3" rx="1.5" className="fill-accent" />
-          <rect x="18" y="22" width="26" height="3" rx="1.5" className="fill-line" />
-        </g>
-        <path d="M0 42Q0 26 16 26H48Q64 26 64 42V50Q64 64 50 64H14Q0 64 0 50Z" className="fill-accent" />
-        <path d={monogramPath} className="fill-canvas" />
-      </svg>
+      <LogoMark className="size-10 lg:size-12" />
       <span className={current ? "link-underline decoration-accent" : "group-hover:link-underline"}>Liudmyla Khlystun</span>
     </Link>
   );

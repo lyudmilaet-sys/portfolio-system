@@ -27,6 +27,7 @@
 
 Затверджено Liudmyla, Nov 30, 2026. Компонент — `src/components/sections/SiteFooter.tsx`.
 
+- Знак логотипа (`LogoMark` з `src/components/Logo/Logo.tsx`, 32 px, `size-8`, декоративний, не посилання) перед ім'ям з відступом 12 px (`gap-3`), по центру рядка; додано Dec 16, 2026 на прохання Liudmyla.
 - Ім'я, рік; посилання About (`/about`) і Contact (`/contact`) — ті самі сторінки, що в меню, через `next/link`; LinkedIn і Behance (у новій вкладці, з прихованим для очей «(opens in a new tab)»). Посилання — спільні з `src/components/sections/links.ts`.
 - Кожне посилання — `inline-block`, тож поле натискання дорівнює висоті рядка `text-body`: 27 px (не менше 24 px).
 - Межа зверху `border-line`, `py-8`, `text-body`.

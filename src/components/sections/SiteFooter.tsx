@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { LogoMark } from "@/components/Logo/Logo";
 import { contactLinks, pageLinks, textLinkClass } from "./links";
 
 // The year is read when the page is cached and refreshed daily: Cache Components don't allow
@@ -14,7 +15,7 @@ async function CopyrightYear() {
 const footerLinkClass = `inline-block ${textLinkClass}`;
 
 /**
- * Footer (#footer): name, year, the pages from the menu (About, Contact), LinkedIn and Behance.
+ * Footer (#footer): the logo mark (32 px), name, year, the pages from the menu (About, Contact), LinkedIn and Behance.
  * Stacked on a phone, one row from md.
  */
 export function SiteFooter() {
@@ -23,8 +24,12 @@ export function SiteFooter() {
       id="footer"
       className="flex flex-col gap-3 border-t border-line py-8 text-body md:flex-row md:items-center md:justify-between"
     >
-      <p>
-        Liudmyla Khlystun · <CopyrightYear />
+      {/* The logo mark (decorative) before the name, as in the header but smaller and not a link. */}
+      <p className="flex items-center gap-3">
+        <LogoMark className="size-8" />
+        <span>
+          Liudmyla Khlystun · <CopyrightYear />
+        </span>
       </p>
       <ul className="flex flex-col gap-3 md:flex-row md:gap-8">
         {pageLinks
