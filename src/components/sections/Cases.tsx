@@ -23,8 +23,8 @@ const cases: { title: string; description: string; image: StaticImageData; slug?
 ];
 
 /**
- * Selected works (#cases): right under the hero, titles visible without scrolling on 1440×900.
- * Under the cards, «All works →» leads to the Works page (/work).
+ * Selected works (#cases): right under the hero. One column on a phone, two from 768, three across
+ * the full width from 1024. Under the cards, «All works →» leads to the Works page (/work).
  */
 export async function Cases() {
   const published = new Set((await getPublishedWork()).map(({ slug }) => slug));
@@ -33,7 +33,7 @@ export async function Cases() {
       <h2 id="cases-title" className="sr-only">
         Selected works
       </h2>
-      <ul className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {cases.map((item) => (
           <li key={item.title}>
             <WorkCard
@@ -41,7 +41,7 @@ export async function Cases() {
               description={item.description}
               href={item.slug && published.has(item.slug) ? `/work/${item.slug}` : "#cases"}
               image={item.image}
-              sizes="(min-width: 1280px) 296px, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             />
           </li>
         ))}
