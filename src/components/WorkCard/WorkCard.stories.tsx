@@ -84,7 +84,7 @@ const meta = {
   },
   args: {
     title: "Old Lion: One App for Every Book",
-    description: "Mobile app · IT School Go IT internship for Old Lion Publishing House · Oct–Nov 2026",
+    description: "Mobile app · GoIT School internship for Old Lion Publishing House · Oct–Nov 2026",
     href: "/work/old-lion-book-app",
     details: "UX/UI Designer · 2026",
     tags: ["Mobile", "E-commerce"],
