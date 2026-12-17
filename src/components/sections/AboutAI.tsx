@@ -15,8 +15,8 @@ const stages = [
 /**
  * About page (/about), #ai: how Liudmyla uses AI tools, on the Old Lion example. A section title and a short
  * intro, then one card per stage: the stage as a small pill, the tool in large type, and what it was used for.
- * Cards have a decorative `line` border on `canvas` (no fill), so they differ from the filled call-to-action
- * card below. One column on a phone, two from 768, five in a row from 1280. Layout: docs/about.md.
+ * Cards are filled with `surface` (Dec 17, 2026); the bordered testimonials sit between them and the filled
+ * call-to-action card below. One column on a phone, two from 768, five in a row from 1280. Layout: docs/about.md.
  */
 export function AboutAI() {
   return (
@@ -33,9 +33,9 @@ export function AboutAI() {
 
       <ol className="grid gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-5">
         {stages.map((item) => (
-          <li key={item.stage} className="flex flex-col gap-3 rounded-card border border-line p-6">
-            {/* Stage as a small pill in `surface`, the same shape as the buttons. */}
-            <p className="self-start rounded-control bg-surface px-3 py-2 text-caption font-medium">{item.stage}</p>
+          <li key={item.stage} className="flex flex-col gap-3 rounded-card bg-surface p-6">
+            {/* Stage as a small pill in `canvas` on the `surface` card, the same shape as the buttons. */}
+            <p className="self-start rounded-control bg-canvas px-3 py-2 text-caption font-medium">{item.stage}</p>
             <h3 className="text-heading">{item.tool}</h3>
             <p className="text-body">{item.text}</p>
           </li>
