@@ -23,8 +23,9 @@ const bandLinkClass =
  * card and a line leading to the Contact page (/contact). Layout: docs/homepage.md.
  */
 export function Contacts() {
+  // mt-section-48 + the gap of main = 96 px above the band, as before the band.
   return (
-    <section id="contacts" aria-labelledby="contacts-title" className="relative text-canvas">
+    <section id="contacts" aria-labelledby="contacts-title" className="relative mt-section-48 text-canvas">
       {/* The band: as wide as the window, behind the content, which stays on the page grid.
           The part under the scrollbar is cut off by overflow-x-clip in the site layout. */}
       <div aria-hidden="true" className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 bg-accent" />
