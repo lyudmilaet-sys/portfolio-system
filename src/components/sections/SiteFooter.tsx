@@ -16,8 +16,9 @@ const footerLinkClass = `inline-block ${bandLinkClass}`;
 
 /**
  * Footer (#footer): the logo mark (32 px), name, year, the pages from the menu (About, Contact), LinkedIn and Behance.
- * Stacked on a phone, one row from md. Sits on the accent band (dark mocha) as wide as the window, on every page:
- * canvas text, band links, the light logo mark (Dec 17, 2026). On the home page it follows the Contacts band.
+ * Stacked on a phone, one row from md. Sits on an ink band (the darkest mocha) as wide as the window, on every page:
+ * canvas text, band links, the light logo mark (Dec 17, 2026). On the home page it follows the accent Contacts band;
+ * the change of shade separates them, so there is no line.
  */
 export function SiteFooter() {
   return (
@@ -25,9 +26,9 @@ export function SiteFooter() {
       id="footer"
       className="relative flex flex-col gap-3 py-8 text-body text-canvas md:flex-row md:items-center md:justify-between"
     >
-      {/* The band: as wide as the window, behind the content (like #contacts). The line on top separates it from
-          the Contacts band on the home page; -bottom-2 covers the sub-pixel seam above the body (also accent). The part under the scrollbar is cut off by overflow-x-clip in the layout. */}
-      <div aria-hidden="true" className="absolute top-0 -bottom-2 left-1/2 w-screen -translate-x-1/2 border-t border-line bg-accent" />
+      {/* The band: as wide as the window, behind the content (like #contacts). -bottom-2 covers the sub-pixel seam
+          above the body (also ink). The part under the scrollbar is cut off by overflow-x-clip in the layout. */}
+      <div aria-hidden="true" className="absolute top-0 -bottom-2 left-1/2 w-screen -translate-x-1/2 bg-ink" />
       {/* The logo mark (decorative) before the name, as in the header but smaller and not a link. */}
       <p className="relative flex items-center gap-3">
         <LogoMark className="size-8" tone="light" />

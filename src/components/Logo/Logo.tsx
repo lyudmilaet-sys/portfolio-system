@@ -27,7 +27,8 @@ export type LogoMarkProps = {
   className: string;
   /**
    * Тон знака. `dark` (за замовчуванням) — для фону `canvas`: передня стінка `accent`, «LK» `canvas`.
-   * `light` — для темної смуги `accent` (футер): передня стінка `surface`, «LK» `accent`, інакше кишеня зливається з фоном.
+   * `light` — для темного фону `ink` (футер): задня стінка `accent`, передня `surface`, «LK» `accent`,
+   * інакше кишеня зливається з фоном.
    */
   tone?: "dark" | "light";
 };
@@ -41,7 +42,7 @@ export function LogoMark({ className, tone = "dark" }: LogoMarkProps) {
   const light = tone === "light";
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={`shrink-0 ${className}`}>
-      <rect width="64" height="64" rx="14" className="fill-ink" />
+      <rect width="64" height="64" rx="14" className={light ? "fill-accent" : "fill-ink"} />
       <g className="transition-transform motion-safe:group-hover:-translate-y-2 motion-safe:group-focus-visible:-translate-y-2">
         <rect x="12" y="12" width="40" height="45" rx="5" className="fill-canvas" />
         <rect x="18" y="17" width="18" height="3" rx="1.5" className="fill-accent" />

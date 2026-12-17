@@ -18,7 +18,7 @@ const description = `
 
 У \`LogoMark\` два тони (\`tone\`):
 - \`dark\` (за замовчуванням) — для фону \`canvas\`, як у логотипі: передня стінка \`accent\`, «LK» \`canvas\`.
-- \`light\` — для темної смуги \`accent\` (футер, з Dec 17, 2026): передня стінка \`surface\`, «LK» \`accent\` (4,86:1 до \`surface\`). Задня стінка \`ink\` і аркуш \`canvas\` — як у \`dark\`. Без цього тону передня стінка зливається з фоном смуги.
+- \`light\` — для темного фону \`ink\` (футер, з Dec 17, 2026): задня стінка \`accent\`, передня \`surface\`, «LK» \`accent\` (4,86:1 до \`surface\`); аркуш \`canvas\` — як у \`dark\`. Без цього тону задня стінка зливається з фоном футера.
 
 Для місць поза сайтом є готові файли з контурами: \`src/app/icon.svg\` (favicon), \`docs/logo/logo-monogram.svg\` (знак) і \`docs/logo/logo-wordmark.svg\` (знак з ім'ям). На сайті беріть компонент, а не картинку.
 
@@ -40,7 +40,7 @@ const description = `
 
 ### Коли не використовувати
 - Як заголовок сторінки чи розділу.
-- \`Logo\` на темному фоні (\`ink\`, \`accent\`): кишеня зіллється з фоном. Логотип — для фону \`canvas\`. На смузі \`accent\` беріть лише \`LogoMark tone="light"\`.
+- \`Logo\` на темному фоні (\`ink\`, \`accent\`): кишеня зіллється з фоном. Логотип — для фону \`canvas\`. У футері на \`ink\` беріть лише \`LogoMark tone="light"\`.
 - Не перефарбовуйте знак і не розділяйте знак та ім'я на два посилання.
 
 ### Як брати в код
@@ -50,7 +50,7 @@ import { Logo, LogoMark } from "@/components/Logo/Logo";
 <Logo />
 <Logo current />
 <LogoMark className="size-8" /> // лише знак, на фоні canvas
-<LogoMark className="size-8" tone="light" /> // лише знак на смузі accent, як у футері
+<LogoMark className="size-8" tone="light" /> // лише знак на фоні ink, як у футері
 \`\`\`
 `;
 
