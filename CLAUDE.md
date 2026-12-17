@@ -44,7 +44,7 @@
 | `ink` | основний текст; наведення на головну кнопку; контур фокусу; фон футера й під сторінкою (`body`) | `text-ink`, `bg-ink`, `outline-ink` |
 | `ink-muted` | другорядний текст, підказка в полі; межа поля й кнопки без заливки | `text-ink-muted`, `border-ink-muted`, `ring-ink-muted` |
 | `danger` | помилка в полі форми: текст, іконка й межа | `text-danger`, `border-danger` |
-| `highlight` | мідний (copper): лише виділені фрази, без підкреслення — на першому екрані (результат «people like», «work for business»; відмінність «teaching background», «clear digital products») і в тезі сторінки About («teaching», «clear digital products»). Лише текст на `canvas` (5,03:1), не на `surface` і не на `accent` | `text-highlight` |
+| `highlight` | мідний (copper): лише виділені фрази, без підкреслення — на першому екрані (результат «people like», «work for business»; відмінність «teaching background», «clear digital products»), у тезі сторінки About («teaching», «clear digital products») і в заголовку біля форми на сторінці Contact («write to me»). Лише текст на `canvas` (5,03:1), не на `surface` і не на `accent` | `text-highlight` |
 
 **Смуга `accent`** (лише остання секція головної `#contacts`, Dec 17, 2026): фон `bg-accent` на всю ширину вікна. На ній текст `canvas` (5,83:1), другорядний текст і крапки `surface` (4,86:1), без `highlight`, `ink`, `ink-muted` і `accent`; посилання — `bandLinkClass` з `src/components/sections/links.ts`: `canvas` з підкресленням `decoration-canvas` при наведенні й контуром фокусу `outline-canvas`; картка з формою — `bg-surface` зі звичайними кольорами сторінки всередині. Подробиці — [docs/homepage.md](docs/homepage.md), «Смуга `accent`».
 

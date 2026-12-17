@@ -12,8 +12,9 @@ export function ContactFormSection() {
     <section id="contact-form" aria-labelledby="contact-form-title">
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-section-96">
         <div className="flex flex-col gap-8">
+          {/* «write to me» in copper (highlight), like the key phrases in the hero and the About thesis (Dec 17, 2026). */}
           <h2 id="contact-form-title" className="text-heading xl:text-display-tablet">
-            Or write to me here
+            Or <span className="text-highlight">write to me</span> here
           </h2>
           <ContactChannels />
         </div>

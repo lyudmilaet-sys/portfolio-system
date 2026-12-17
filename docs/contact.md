@@ -23,7 +23,7 @@
 ## `#contact-form` — форма
 
 - Зміст: та сама форма заявки, що на головній (`#contacts`), без змін — компонент `ContactForm` у тій самій картці `bg-surface`, `rounded-card`, `p-6` на всіх ширинах (до Dec 16, 2026 від `md` — `p-8`), висота за вмістом (`self-start`).
-- Заголовок «Or write to me here» (`h2`, `text-heading`, від `xl` — `text-display-tablet`).
+- Заголовок «Or write to me here» (`h2`, `text-heading`, від `xl` — `text-display-tablet`); «write to me» — мідний `text-highlight` (Dec 17, 2026, рішення Liudmyla).
 - Над секцією — лише проміжок `main` (`gap-section-48`, 48 від підзаголовка).
 - **1440 і 1024:** ліворуч заголовок і під ним канали (`#contact-channels`), праворуч форма — дві рівні колонки (`lg:grid-cols-2`, `gap-section-96`), як у Contacts на головній.
 - **768 і 375:** одна колонка: заголовок, канали, картка з формою (`gap-8`).
