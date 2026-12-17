@@ -131,7 +131,7 @@ export function ContactForm() {
               id={fieldIds.message}
               name="message"
               multiline
-              rows={4}
+              rows={3}
               label={contactText.labels.message}
               hint={contactText.messageHint}
               defaultValue={state.values.message}
