@@ -44,7 +44,9 @@
 | `ink` | основний текст; наведення на головну кнопку; контур фокусу | `text-ink`, `bg-ink`, `outline-ink` |
 | `ink-muted` | другорядний текст, підказка в полі; межа поля й кнопки без заливки | `text-ink-muted`, `border-ink-muted`, `ring-ink-muted` |
 | `danger` | помилка в полі форми: текст, іконка й межа | `text-danger`, `border-danger` |
-| `highlight` | мідний (copper): лише виділені фрази, без підкреслення — на першому екрані (результат «people like», «work for business»; відмінність «teaching background», «clear digital products») , у фінальному заклику Contacts (ролі «UX/UI Designer», «AI UX/UI Engineer») і в тезі сторінки About («teaching», «clear digital products»). Лише текст на `canvas` (5,03:1), не на `surface` | `text-highlight` |
+| `highlight` | мідний (copper): лише виділені фрази, без підкреслення — на першому екрані (результат «people like», «work for business»; відмінність «teaching background», «clear digital products») і в тезі сторінки About («teaching», «clear digital products»). Лише текст на `canvas` (5,03:1), не на `surface` і не на `accent` | `text-highlight` |
+
+**Смуга `accent`** (лише остання секція головної, `#contacts`, Dec 17, 2026): фон `bg-accent` на всю ширину вікна. На ній текст `canvas` (5,83:1), другорядний текст і крапки `surface` (4,86:1), без `highlight`, `ink`, `ink-muted` і `accent`; посилання — `canvas` з підкресленням `decoration-canvas` при наведенні й контуром фокусу `outline-canvas`; картка з формою — `bg-surface` зі звичайними кольорами сторінки всередині. Подробиці — [docs/homepage.md](docs/homepage.md), «Смуга `accent`».
 
 У Figma `ink` і `ink-muted` поки звуться `color/text` і `color/text-muted`.
 
@@ -100,7 +102,7 @@
 - **Секції сторінки** — у `src/components/sections/` (одна секція — один файл, з `id` з [docs/homepage.md](docs/homepage.md)). Це не компоненти системи, історій у Storybook вони не потребують; будуються лише з токенів і компонентів системи. Історія потрібна лише новим або зміненим компонентам системи.
 - **Готові компоненти замість нових.** Якщо потрібного елемента в системі немає — не вигадувати, а перелічити, чого бракує, і запитати.
 - **Стани:** кожен інтерактивний елемент має default, hover, focus і disabled (якщо дію можна вимкнути); поле форми — ще й помилку. Вимкнена кнопка — через `aria-disabled` з поясненням `disabledReason`, не атрибут `disabled`.
-- **Контур фокусу:** `outline-ink` стоїть постійно, при фокусі вмикається лише товщина `outline-2`. Відступ `outline-offset-2` для кнопок і полів, `outline-offset-4` для текстових посилань і карток. Кнопки й посилання — `focus-visible:`, поля — `focus:`.
+- **Контур фокусу:** `outline-ink` стоїть постійно (на смузі `accent` — `outline-canvas`), при фокусі вмикається лише товщина `outline-2`. Відступ `outline-offset-2` для кнопок і полів, `outline-offset-4` для текстових посилань і карток. Кнопки й посилання — `focus-visible:`, поля — `focus:`.
 - **Межі:** декоративна `border-line` — 1 px; межа контролів `ink-muted` — 2 px (`border-2` або `ring-2 ring-inset`).
 - **Дозволений виняток без токена:** `z-10` для панелі меню.
 - **Картинки** лежать у `src/assets` і імпортуються (`import cover from "@/assets/cover-old-lion.png"`); не з `public`. Виняток — картинки кейсів з Keystatic: їх кладе сама CMS у `public/images/work/<slug>/`. Перевіряти справжній формат файлу.

@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="bg-canvas text-ink">
-        <div id="top" className="bg-canvas px-4 font-sans text-ink lg:px-8 xl:px-section-80">
+        <div id="top" className="overflow-x-clip bg-canvas px-4 font-sans text-ink lg:px-8 xl:px-section-80">
           <div className="mx-auto max-w-content">
             <PreviewBanner />
             <SiteHeader />

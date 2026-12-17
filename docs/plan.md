@@ -50,7 +50,7 @@ Nov 5, 2026 · @Liudmyla · оновлено Dec 4, 2026 під фактичну
 6. ~~Що я вмію~~ — прибрано за рішенням Liudmyla (Nov 30, 2026): пігулки повторювали біжучий рядок і текст «Коротко про мене».
 7. ~~Як я працюю з AI~~ — прибрано з головної за рішенням Liudmyla (Nov 30, 2026).
 8. ~~Відгуки~~ — прибрано за рішенням Liudmyla (Nov 30, 2026): окремої секції не буде. Відгуки — текстом там, де доречно (наприклад, у кейсі), або посиланням на рекомендації в LinkedIn.
-9. **Contacts** (`#contacts`). Ліворуч: підпис «Get in touch», заклик «Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer» (ролі — `highlight`; без «Junior»), під ним «From startups to large tech companies.»; Work preferences одним рядком: Full-time · Remote or hybrid · Open to international opportunities · From January 2027 (без contract / freelance); Languages: English C1 · German C1 · Ukrainian and Russian native. Праворуч — форма заявки в картці `surface` (Name, Email, Message, «Send message»; лист приходить на пошту Liudmyla, «Reply-To» — пошта відвідувача). Під формою — рядок «Other ways to reach me are on the Contact page →» з посиланням на `/contact` (Dec 4, 2026). Email на головній не показано — він на `/contact`.
+9. **Contacts** (`#contacts`). Ліворуч: підпис «Get in touch», заклик «Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer» (без «Junior»; з Dec 17, 2026 секція на темній смузі `accent`, ролі без мідного — [homepage.md](homepage.md)), під ним «From startups to large tech companies.»; Work preferences одним рядком: Full-time · Remote or hybrid · Open to international opportunities · From January 2027 (без contract / freelance); Languages: English C1 · German C1 · Ukrainian and Russian native. Праворуч — форма заявки в картці `surface` (Name, Email, Message, «Send message»; лист приходить на пошту Liudmyla, «Reply-To» — пошта відвідувача). Під формою — рядок «Other ways to reach me are on the Contact page →» з посиланням на `/contact` (Dec 4, 2026). Email на головній не показано — він на `/contact`.
 10. **Футер** (`#footer`, спільний для всіх сторінок). Ім’я, рік, посилання About і Contact, LinkedIn і Behance (у новій вкладці): [linkedin.com/in/liudmyla-khlystun-72532641b](https://www.linkedin.com/in/liudmyla-khlystun-72532641b/), [behance.net/531cddc8](https://www.behance.net/531cddc8).
 
 **Картки блоку 5 — ваші дані:**
@@ -79,7 +79,7 @@ Nov 5, 2026 · @Liudmyla · оновлено Dec 4, 2026 під фактичну
 | `color/text` | `#2B211C` | основний текст; наведення на головну кнопку; контур фокусу (14:1 до фону) |
 | `color/text-muted` | `#6B5A50` | другорядний текст; межа кнопок і полів без заливки (5.8:1 до фону) |
 | `color/danger` | `#A8174B` | помилки у формах (відтінок 338° проти 20° в акценту, 6.5:1 до фону) |
-| `color/highlight` | `#A3501E` | мідний: лише виділені фрази на першому екрані, у заклику Contacts і в тезі сторінки About; лише текст на `canvas` (5.03:1), не на `surface` |
+| `color/highlight` | `#A3501E` | мідний: лише виділені фрази на першому екрані і в тезі сторінки About; лише текст на `canvas` (5.03:1), не на `surface` і не на `accent` (з Dec 17, 2026 ролі в заклику Contacts — без мідного, бо секція на смузі `accent`) |
 
 У коді `color/text` і `color/text-muted` звуться `ink` і `ink-muted` (класи `text-ink`, `text-ink-muted`, `border-ink-muted`): з `text` вийшли б класи на кшталт `text-text`. У Figma змінні варто перейменувати так само.
 

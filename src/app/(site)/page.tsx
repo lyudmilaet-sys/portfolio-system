@@ -16,10 +16,11 @@ export const metadata = pageMetadata({
  * Home page: sections from docs/homepage.md, top to bottom. Each section is a component in
  * src/components/sections/. The header, the footer, the background, side margins and content width
  * come from src/app/(site)/layout.tsx (docs/layout.md); section spacing comes from layout tokens only (section-*).
+ * No bottom padding: the Contacts band runs down to the footer.
  */
 export default function Home() {
   return (
-    <main className="flex flex-col gap-section-48 pt-8 pb-section-64 xl:pt-section-64 xl:pb-section-120">
+    <main className="flex flex-col gap-section-48 pt-8 xl:pt-section-64">
       <Hero />
       <Cases />
       <Areas />
