@@ -26,7 +26,8 @@ export function Hero() {
           <Button href="#cases" fullWidth="mobile">
             View case studies
           </Button>
-          <Button variant="secondary" fullWidth="mobile" disabled disabledReason="CV coming soon">
+          {/* The site is in English, so the button gives the English CV; the German one is on /contact. */}
+          <Button variant="secondary" fullWidth="mobile" href="/cv/CV_Liudmyla_Khlystun.pdf" download>
             Download CV
           </Button>
         </div>

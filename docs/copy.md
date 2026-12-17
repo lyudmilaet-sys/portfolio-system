@@ -110,6 +110,7 @@
 | Кнопка після копіювання | Copied (скрінрідер: «Email copied») | — |
 | Якщо не скопіювалося | Couldn't copy the email. The address is lyudmila.et@gmail.com. | — |
 | Посилання на резюме | Resume (PDF) | Резюме (PDF) |
+| Посилання на німецьке резюме | Lebenslauf (PDF, Deutsch) | — |
 | Заголовок біля форми | Or write to me here | Або напишіть тут |
 
 ## Головна — форма заявки (`#contacts`)

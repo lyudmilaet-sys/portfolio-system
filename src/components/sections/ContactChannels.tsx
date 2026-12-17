@@ -6,8 +6,11 @@ import { contactLinks, textLinkClass } from "./links";
 
 const email = "lyudmila.et@gmail.com";
 
-// Resume file: not in the project yet (src/assets). Until it is, the link is not shown.
-const resumeHref: string | null = null;
+// Resume files in public/cv: English and German. The German link is marked lang="de" for screen readers.
+const resumes = [
+  { href: "/cv/CV_Liudmyla_Khlystun.pdf", label: "Resume (PDF)", lang: undefined },
+  { href: "/cv/Lebenslauf_Liudmyla_Khlystun.pdf", label: "Lebenslauf (PDF, Deutsch)", lang: "de" },
+];
 
 // text-body on a phone, so the address and the «Copy email» button fit on one 375 px line.
 // inline-block: the link box takes the line height (27 px on a phone, 30 from md), so each target is at least 24 px tall.
@@ -17,7 +20,7 @@ type CopyState = "idle" | "copied" | "failed";
 
 /**
  * Contact page (/contact), #contact-channels: the email as a mailto link with a «Copy email» button,
- * LinkedIn, Behance and the resume, one under another. Stands in the left column next to the form, under
+ * LinkedIn, Behance and the resume (English and German), one under another. Stands in the left column next to the form, under
  * «Or write to me here» (ContactFormSection). The button always stands next to the address, at its own width.
  * Layout: docs/contact.md; texts: docs/copy.md, «Сторінка Contact».
  */
@@ -66,14 +69,14 @@ export function ContactChannels() {
             </a>
           </li>
         ))}
-        {resumeHref && (
-          <li>
-            <a href={resumeHref} target="_blank" rel="noopener noreferrer" className={channelLinkClass}>
-              Resume (PDF)
+        {resumes.map((resume) => (
+          <li key={resume.href}>
+            <a href={resume.href} target="_blank" rel="noopener noreferrer" className={channelLinkClass}>
+              <span lang={resume.lang}>{resume.label}</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
-        )}
+        ))}
       </ul>
       {/* Read out after the copy; a failed copy is shown, so the address can be copied by hand. */}
       <p role="status" className={copyState === "failed" ? "pt-3 text-caption text-ink-muted" : "sr-only"}>
