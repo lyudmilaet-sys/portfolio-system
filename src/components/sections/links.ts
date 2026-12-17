@@ -15,3 +15,10 @@ export const contactLinks = [
 /** Text link style shared by the page sections (same as the menu): ink, accent and underline on hover. */
 export const textLinkClass =
   "rounded-control outline-ink transition-colors hover:text-accent hover:link-underline focus-visible:outline-2 focus-visible:outline-offset-4";
+
+/**
+ * Text link on the accent band (home #contacts and the footer): canvas text, canvas underline on hover and a
+ * canvas focus outline — ink and accent don't show on accent (2.4:1 and 1:1). CLAUDE.md, «Смуга accent».
+ */
+export const bandLinkClass =
+  "rounded-control outline-canvas decoration-canvas hover:link-underline focus-visible:outline-2 focus-visible:outline-offset-4";

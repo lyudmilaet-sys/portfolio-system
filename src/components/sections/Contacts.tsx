@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactForm } from "@/app/(site)/contact/ContactForm";
+import { bandLinkClass } from "./links";
 
 // Texts: docs/copy.md, «контакти поруч із формою». Each group is one line of facts separated by «·».
 const contactGroups = [
@@ -9,11 +10,6 @@ const contactGroups = [
   },
   { title: "Languages", items: ["English C1", "German C1", "Ukrainian and Russian native"] },
 ];
-
-// Text link on the accent band: canvas text, canvas underline on hover and a canvas focus outline
-// (ink and accent don't show on accent: 2.4:1 and 1:1). CLAUDE.md, «Смуга accent».
-const bandLinkClass =
-  "rounded-control outline-canvas decoration-canvas hover:link-underline focus-visible:outline-2 focus-visible:outline-offset-4";
 
 /**
  * Contacts (#contacts), the last section of the home page, on a full-width accent (dark mocha) band that

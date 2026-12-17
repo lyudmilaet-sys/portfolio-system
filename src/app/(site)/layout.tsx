@@ -24,7 +24,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="bg-canvas text-ink">
+      {/* bg-accent under the page: on a screen taller than a short page, the space below the footer stays dark mocha. */}
+      <body className="bg-accent text-ink">
         <div id="top" className="overflow-x-clip bg-canvas px-4 font-sans text-ink lg:px-8 xl:px-section-80">
           <div className="mx-auto max-w-content">
             <PreviewBanner />

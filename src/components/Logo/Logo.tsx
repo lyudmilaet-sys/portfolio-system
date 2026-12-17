@@ -22,12 +22,23 @@ const linkClass =
   "group inline-flex items-center gap-3 rounded-control font-sans text-nav text-ink outline-ink transition-colors " +
   "hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 lg:text-heading";
 
+export type LogoMarkProps = {
+  /** Розмір знака, наприклад `size-8`. */
+  className: string;
+  /**
+   * Тон знака. `dark` (за замовчуванням) — для фону `canvas`: передня стінка `accent`, «LK» `canvas`.
+   * `light` — для темної смуги `accent` (футер): передня стінка `surface`, «LK» `accent`, інакше кишеня зливається з фоном.
+   */
+  tone?: "dark" | "light";
+};
+
 /**
  * Лише знак-«кишеня» з «LK», без імені й без посилання — для футера, поруч зі звичайним текстом імені.
  * Декоративний (`aria-hidden`). Розмір задає `className` (наприклад `size-8`). Аркуш висувається лише
  * всередині батька з класом `group` (як у Logo); у футері знак нерухомий.
  */
-export function LogoMark({ className }: { className: string }) {
+export function LogoMark({ className, tone = "dark" }: LogoMarkProps) {
+  const light = tone === "light";
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={`shrink-0 ${className}`}>
       <rect width="64" height="64" rx="14" className="fill-ink" />
@@ -36,8 +47,8 @@ export function LogoMark({ className }: { className: string }) {
         <rect x="18" y="17" width="18" height="3" rx="1.5" className="fill-accent" />
         <rect x="18" y="22" width="26" height="3" rx="1.5" className="fill-line" />
       </g>
-      <path d="M0 42Q0 26 16 26H48Q64 26 64 42V50Q64 64 50 64H14Q0 64 0 50Z" className="fill-accent" />
-      <path d={monogramPath} className="fill-canvas" />
+      <path d="M0 42Q0 26 16 26H48Q64 26 64 42V50Q64 64 50 64H14Q0 64 0 50Z" className={light ? "fill-surface" : "fill-accent"} />
+      <path d={monogramPath} className={light ? "fill-accent" : "fill-canvas"} />
     </svg>
   );
 }
