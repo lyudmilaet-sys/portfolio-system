@@ -25,7 +25,7 @@ export function Contacts() {
       {/* The band: as wide as the window, behind the content, which stays on the page grid.
           The part under the scrollbar is cut off by overflow-x-clip in the site layout. */}
       <div aria-hidden="true" className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 bg-accent" />
-      <div className="relative grid gap-section-48 py-section-64 lg:grid-cols-2 lg:gap-section-96 xl:py-section-96">
+      <div className="relative grid gap-section-48 py-section-48 lg:grid-cols-2 lg:gap-section-96 xl:py-section-64">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             {/* Label that names the section for recruiters (text-lead, semibold); the call to action below is the large title. */}
