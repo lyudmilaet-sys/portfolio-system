@@ -4,7 +4,7 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 
 Звертання — Sie. Роль у жіночому роді: «UX/UI Designerin»; «AI UX/UI Engineer» — як у CV, без змін. У звичайному тексті «AI» перекладено як «KI». Виділення мідним (`highlight`) — **жирним** у колонці DE.
 
-Як вичитувати: правте прямо в колонці DE або пишіть мені номер рядка й свій варіант. Сумнівні місця — у розділі «Питання» внизу.
+Як вичитувати: правте прямо в колонці DE або пишіть мені номер рядка й свій варіант. Ухвалені рішення й відкриті питання — у розділах внизу.
 
 ## Спільне: шапка, меню, футер
 
@@ -22,7 +22,7 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 
 | Місце | EN | DE |
 | --- | --- | --- |
-| Заголовок | I design intuitive products that **people like** and that **work for business**. | Ich gestalte intuitive Produkte, die **Menschen mögen** und die **für Unternehmen funktionieren**. |
+| Заголовок | I design intuitive products that **people like** and that **work for business**. | Ich gestalte intuitive Produkte, die **Menschen mögen** und die **sich für Unternehmen auszahlen**. |
 | Підзаголовок | UX/UI Designer & AI UX/UI Engineer with a **teaching background**, turning complex information into **clear digital products** for startups and tech companies. | UX/UI Designerin & AI UX/UI Engineer mit **Lehrerfahrung**. Ich verwandle komplexe Informationen in **klare digitale Produkte** für Start-ups und Tech-Unternehmen. |
 | Кнопка | View case studies | Case Studies ansehen |
 | Кнопка (на `/de` — німецьке резюме) | Download CV | Lebenslauf herunterladen |
@@ -166,11 +166,13 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 | Works, description | Case studies by Liudmyla Khlystun, UX/UI Designer: research, user flows, UI and design systems. | Case Studies von Liudmyla Khlystun, UX/UI Designerin: Recherche, User Flows, UI und Designsysteme. |
 | Спільний опис сайту | Portfolio of Liudmyla Khlystun, UX/UI Designer and AI UX/UI Engineer. | Portfolio von Liudmyla Khlystun, UX/UI Designerin und AI UX/UI Engineer. |
 
-## Питання до вас
+## Рішення (Liudmyla, Dec 18, 2026)
 
-1. **«AI» чи «KI» у тексті?** Я поставила «KI» (KI-Tools, mit KI), бо так пишуть німецькі тексти; у назві ролі лишила «AI UX/UI Engineer», як у CV. Якщо в Lebenslauf скрізь «AI» — зробимо однаково.
-2. **«Projekte» чи «Arbeiten»** для Works? «Projekte» звучить природніше в меню; «Arbeiten» — ближче до «works».
-3. **«Case Studies» чи «Fallstudien»?** У німецькому UX-середовищі зазвичай «Case Studies»; «Fallstudien» звучить академічніше.
-4. **Заголовок першого екрана:** «die für Unternehmen funktionieren» — дослівно. Варіант живіше: «…die Menschen mögen und die sich für Unternehmen auszahlen» («окупаються для бізнесу»). Який вам ближчий?
-5. **Теза About** без дієслова («Vom Unterrichten zum Gestalten klarer digitaler Produkte.») — так коротше й звучить як заголовок. Дослівний варіант: «Ich bin vom Unterrichten zum Gestalten klarer digitaler Produkte gekommen.»
-6. **Порядок резюме на `/de/contact`:** німецьке першим — згодні?
+Тексти вище вже відповідають цим рішенням.
+
+1. **«KI»** у звичайному тексті (KI-Tools, mit KI, Wie ich mit KI arbeite). У назві ролі — «AI UX/UI Engineer», як у CV.
+2. **«Projekte»** для Works: меню, сторінка `/de/work`, «Alle Projekte →», «Weitere Projekte».
+3. **«Case Studies»**, не «Fallstudien».
+4. **Заголовок першого екрана** — живіший варіант: «Ich gestalte intuitive Produkte, die **Menschen mögen** und die **sich für Unternehmen auszahlen**.» Мідним — «Menschen mögen» і «sich für Unternehmen auszahlen».
+5. **Теза About** без дієслова: «Vom **Unterrichten** zum Gestalten **klarer digitaler Produkte**.»
+6. **На `/de/contact`** німецьке резюме першим, англійське другим.
