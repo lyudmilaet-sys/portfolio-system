@@ -1,5 +1,9 @@
+import { getDictionary } from "@/app/lib/dictionaries";
+import type { Locale } from "@/app/lib/i18n";
+
 // TEMPORARY PLACEHOLDERS (Dec 17, 2026): layout preview only. Replace with the authors' original words,
-// names and roles once they agree to publish (docs/about.md, «Відгуки»). Do not push with placeholders.
+// names and roles once they agree to publish (docs/about.md, «Відгуки»). Published with placeholders on
+// Liudmyla's decision (Dec 18, 2026). The quotes stay in the authors' own language on both /about and /de/about.
 const testimonials = [
   {
     quote:
@@ -27,12 +31,13 @@ const testimonials = [
  * with a large accent quote mark so the two sections differ. One column up to 1024, then one row (two or three
  * cards, by the number of quotes). Layout: docs/about.md, «Відгуки».
  */
-export function AboutTestimonials() {
+export function AboutTestimonials({ locale }: { locale: Locale }) {
+  const { testimonials: text } = getDictionary(locale).about;
   const columns = testimonials.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
   return (
     <section id="testimonials" aria-labelledby="testimonials-title" className="flex flex-col gap-8 pt-section-48">
       <h2 id="testimonials-title" className="text-heading">
-        What people say
+        {text.title}
       </h2>
       <ul className={`grid gap-3 md:gap-6 ${columns}`}>
         {testimonials.map((item, index) => (

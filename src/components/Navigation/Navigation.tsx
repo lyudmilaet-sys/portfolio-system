@@ -24,6 +24,8 @@ export type NavigationProps = {
   menuLabel?: string;
   /** Назва навігації для скрінрідера (`aria-label`). */
   ariaLabel?: string;
+  /** Куди веде ім'я (логотип): головна сторінка мовою сайту, `/` або `/de`. */
+  homeHref?: string;
 };
 
 export const defaultNavigationItems: NavigationItem[] = [
@@ -65,6 +67,7 @@ export function Navigation({
   extra,
   menuLabel = "Menu",
   ariaLabel = "Main",
+  homeHref = "/",
 }: NavigationProps) {
   const pathname = usePathname();
   // The menu remembers the address it was opened on, so it is closed as soon as the address changes.
@@ -100,7 +103,7 @@ export function Navigation({
 
   return (
     <nav ref={rootRef} aria-label={ariaLabel} className="relative flex items-center justify-between gap-6 font-sans">
-      <Logo href="/" current={pathname === "/"} onClick={close} />
+      <Logo href={homeHref} current={pathname === homeHref} onClick={close} />
 
       <button
         ref={toggleRef}

@@ -15,6 +15,7 @@ const meta = {
 - \`items\` — пункти рядка (обов'язковий). Між пунктами — крапка \`·\`.
 - \`label\` — назва списку для скрінрідера, за замовчуванням «Areas of work».
 - \`defaultPaused\` — рядок стоїть одразу після завантаження, за замовчуванням \`false\`.
+- \`pauseLabel\` / \`playLabel\` — тексти кнопки мовою сторінки, за замовчуванням «Pause» / «Play»; на \`/de\` — «Pause» / «Abspielen».
 
 **Стани**
 - **рух** — один повний оберт за час токена \`animate-marquee\`;
@@ -42,6 +43,8 @@ import { Marquee } from "@/components/Marquee/Marquee";
     items: { control: "object" },
     label: { control: "text" },
     defaultPaused: { control: "boolean" },
+    pauseLabel: { control: "text" },
+    playLabel: { control: "text" },
   },
   args: {
     items: [
@@ -61,6 +64,8 @@ import { Marquee } from "@/components/Marquee/Marquee";
     ],
     label: "Areas of work",
     defaultPaused: false,
+    pauseLabel: "Pause",
+    playLabel: "Play",
   },
 } satisfies Meta<typeof Marquee>;
 

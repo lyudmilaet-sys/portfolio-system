@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
 import Link from "next/link";
+import { getDictionary } from "@/app/lib/dictionaries";
+import { localePath, type Locale } from "@/app/lib/i18n";
 import { getPublishedWork } from "@/app/lib/work";
 import coverFluentia from "@/assets/cover-fluentia.png";
 import coverHealthMate from "@/assets/cover-healthmate.png";
@@ -7,47 +9,45 @@ import coverOldLion from "@/assets/cover-old-lion.png";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 import { textLinkClass } from "./links";
 
-// Order and texts: docs/plan.md, block 5. Covers from the case files in Figma (src/assets/cover-*.png).
-// `slug` is the case's address in Keystatic: while that case
-// is published the card opens /work/<slug>; cases without a published page point to #cases.
-const cases: { title: string; description: string; image: StaticImageData; slug?: string }[] = [
-  {
-    title: "Old Lion: One App for Every Book",
-    slug: "old-lion-book-app",
-    // Word joiners and no-break spaces (here and below) keep the period on one line when the text wraps.
-    description: "Mobile app · GoIT School internship for Old Lion Publishing House · Oct⁠–⁠Nov 2026",
-    image: coverOldLion,
-  },
-  { title: "Fluentia: Learn by Live Practice", slug: "fluentia-language-learning-app", description: "Mobile app · GoIT School course project · Aug⁠–⁠Sep 2026", image: coverFluentia },
-  { title: "HealthMate: Simple Health Tracking", slug: "healthmate-web-service", description: "Web service · GoIT School course project · Jun⁠–⁠Jul 2026", image: coverHealthMate },
+// Order: docs/plan.md, block 5. Covers from the case files in Figma (src/assets/cover-*.png).
+// `slug` is the case's address in Keystatic: while that case is published in the page's language the card
+// opens /work/<slug> (/de/work/<slug>); otherwise it points to #cases. Titles and descriptions: the dictionaries.
+const cases: { slug: string; image: StaticImageData }[] = [
+  { slug: "old-lion-book-app", image: coverOldLion },
+  { slug: "fluentia-language-learning-app", image: coverFluentia },
+  { slug: "healthmate-web-service", image: coverHealthMate },
 ];
 
 /**
  * Selected works (#cases): right under the hero. One column on a phone, two from 768, three across
  * the full width from 1024. Under the cards, «All works →» leads to the Works page (/work).
  */
-export async function Cases() {
-  const published = new Set((await getPublishedWork()).map(({ slug }) => slug));
+export async function Cases({ locale }: { locale: Locale }) {
+  const { home, common } = getDictionary(locale);
+  const published = new Set((await getPublishedWork(locale)).map(({ slug }) => slug));
   return (
     <section id="cases" aria-labelledby="cases-title" className="flex flex-col gap-8">
       <h2 id="cases-title" className="sr-only">
-        Selected works
+        {home.cases.title}
       </h2>
       <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {cases.map((item) => (
-          <li key={item.title}>
-            <WorkCard
-              title={item.title}
-              description={item.description}
-              href={item.slug && published.has(item.slug) ? `/work/${item.slug}` : "#cases"}
-              image={item.image}
-              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            />
-          </li>
-        ))}
+        {cases.map((item) => {
+          const text = home.cases.items[item.slug];
+          return (
+            <li key={item.slug}>
+              <WorkCard
+                title={text.title}
+                description={text.description}
+                href={published.has(item.slug) ? localePath(locale, `/work/${item.slug}`) : "#cases"}
+                image={item.image}
+                sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              />
+            </li>
+          );
+        })}
       </ul>
-      <Link href="/work" className={`self-start font-medium ${textLinkClass}`}>
-        All works{" "}
+      <Link href={localePath(locale, "/work")} className={`self-start font-medium ${textLinkClass}`}>
+        {common.allWorks}{" "}
         <span aria-hidden="true" className="text-accent">
           →
         </span>

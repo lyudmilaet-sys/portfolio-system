@@ -131,5 +131,69 @@ export default config({
         }),
       },
     }),
+    // German texts of the cases (docs/i18n.md): one entry per English case, with the same page address.
+    // Only the words are here; images, year, order, «Draft» and the other settings come from the English case.
+    // An English case without a German entry is not shown on /de.
+    workDe: collection({
+      label: "Work (Deutsch)",
+      path: "src/content/work-de/*",
+      slugField: "slug",
+      format: { contentField: "content" },
+      entryLayout: "content",
+      columns: ["title"],
+      previewUrl: "/api/preview?slug={slug}&lang=de",
+      schema: {
+        title: fields.text({
+          label: "Title (German)",
+          description: "The case name in German, for the card and the page heading. For example: Fluentia: Sprachen lernen im echten Gespräch.",
+          validation: { isRequired: true },
+        }),
+        slug: fields.text({
+          label: "Page address",
+          description:
+            "Exactly the same as the English case's address, so the two are linked: /de/work/your-text. For example: fluentia-language-learning-app.",
+          validation: {
+            isRequired: true,
+            pattern: {
+              regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+              message:
+                "Use only lowercase English letters (a–z), numbers and single hyphens, with no spaces and no hyphen at the start or end. Copy it from the English case.",
+            },
+          },
+        }),
+        summary: fields.text({
+          label: "Short description (German)",
+          description: "One or two sentences in German, up to about 160 characters. Shown on the card, in search results and in link previews.",
+          multiline: true,
+        }),
+        role: fields.text({
+          label: "Your role (German)",
+          description: "For example: UX/UI Designerin.",
+        }),
+        tags: fields.array(
+          fields.text({
+            label: "Tag",
+            validation: { isRequired: true },
+          }),
+          {
+            label: "Tags (German)",
+            description: "The same tags as in the English case, in German where it differs. For example: Mobile, Gesundheit.",
+            itemLabel: (props) => props.value || "New tag",
+          },
+        ),
+        content: fields.markdoc({
+          label: "Case text (German)",
+          description:
+            "The English case text, translated: the same sections and the same images in the same order. Image descriptions (alt) in German.",
+          options: {
+            image: workImages,
+          },
+        }),
+        coverAlt: fields.text({
+          label: "Cover alt text (German)",
+          description: "What the cover shows, in one German sentence. Screen readers read it aloud.",
+        }),
+      },
+    }),
   },
 });

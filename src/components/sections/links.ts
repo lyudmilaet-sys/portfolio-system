@@ -1,9 +1,10 @@
-// Menu items after the name (docs/layout.md): all three are pages. Works is the list of cases from Keystatic.
-export const pageLinks = [
-  { label: "About", href: "/about" },
-  { label: "Works", href: "/work" },
-  { label: "Contact", href: "/contact" },
-];
+import { getDictionary } from "@/app/lib/dictionaries";
+import { localePath, type Locale } from "@/app/lib/i18n";
+
+/** Menu items after the name (docs/layout.md), in the page's language: About, Works, Contact. */
+export function pageLinks(locale: Locale) {
+  return getDictionary(locale).nav.items.map((item) => ({ label: item.label, href: localePath(locale, item.path) }));
+}
 
 // Links shared by the contact section and the footer: docs/plan.md, block 9.
 export const contactLinks = [

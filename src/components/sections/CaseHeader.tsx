@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getDictionary } from "@/app/lib/dictionaries";
+import { localePath, type Locale } from "@/app/lib/i18n";
 import type { WorkSummary } from "@/app/lib/work";
 import { textLinkClass } from "./links";
 
@@ -7,20 +9,21 @@ import { textLinkClass } from "./links";
  * the facts from Keystatic (role, year, tags) as a list of terms. Facts stack on a phone, sit in a row from 768,
  * and from 1024 stand in a column to the right of the title and description (3/5 and 2/5, a line between).
  */
-export function CaseHeader({ item }: { item: WorkSummary }) {
+export function CaseHeader({ item, locale }: { item: WorkSummary; locale: Locale }) {
+  const { work, common } = getDictionary(locale);
   const facts = [
-    { term: "Role", value: item.role },
-    { term: "Year", value: item.year ? String(item.year) : "" },
-    { term: "Tags", value: item.tags.join(" · ") },
+    { term: work.case.role, value: item.role },
+    { term: work.case.year, value: item.year ? String(item.year) : "" },
+    { term: work.case.tags, value: item.tags.join(" · ") },
   ].filter((fact) => fact.value);
 
   return (
     <section id="case" aria-labelledby="case-title" className="flex flex-col gap-6">
-      <Link href="/work" className={`self-start font-medium ${textLinkClass}`}>
+      <Link href={localePath(locale, "/work")} className={`self-start font-medium ${textLinkClass}`}>
         <span aria-hidden="true" className="text-accent">
           ←
         </span>{" "}
-        All works
+        {common.allWorks}
       </Link>
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-5 lg:items-end lg:gap-section-48">
         <div className="flex flex-col gap-3 lg:col-span-3">

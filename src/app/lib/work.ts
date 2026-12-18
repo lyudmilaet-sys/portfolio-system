@@ -8,10 +8,12 @@ import { createGitHubReader } from "@keystatic/core/reader/github";
 import { imageSize } from "image-size";
 import { cacheLife } from "next/cache";
 import keystaticConfig from "../../../keystatic.config";
+import type { Locale } from "./i18n";
 import { githubRepo, latestCommit, type PreviewSource } from "./preview";
 
 /**
- * Work cases from Keystatic (keystatic.config.ts → collection «work», files in src/content/work).
+ * Work cases from Keystatic (keystatic.config.ts → collection «work», files in src/content/work; German words
+ * of each case in collection «workDe», src/content/work-de, with the same address).
  * Only published cases reach the site: every function here drops entries with «Draft» ticked,
  * so drafts are missing from /work, from generateStaticParams and from /work/[slug].
  *
@@ -115,28 +117,42 @@ async function optionalImage(src: string | null | undefined, source: ImageSource
 
 type Entry = NonNullable<Awaited<ReturnType<typeof reader.collections.work.read>>>;
 
-async function toSummary(slug: string, entry: Entry, images: ImageSource): Promise<WorkSummary> {
+/** German words of a case (collection «workDe», src/content/work-de): the rest comes from the English entry. */
+type GermanEntry = NonNullable<Awaited<ReturnType<typeof reader.collections.workDe.read>>>;
+
+/** The case in the page's language: the English entry, with the words of the German one on /de. */
+type Localized = { entry: Entry; german: GermanEntry | null };
+
+async function toSummary(slug: string, { entry, german }: Localized, images: ImageSource): Promise<WorkSummary> {
   return {
     slug,
-    title: entry.title,
-    role: entry.role,
+    title: german?.title ?? entry.title,
+    role: german?.role || entry.role,
     year: entry.year,
     order: entry.order,
-    tags: [...entry.tags],
-    summary: entry.summary,
+    tags: [...(german && german.tags.length > 0 ? german.tags : entry.tags)],
+    summary: german?.summary ?? entry.summary,
     cover: await optionalImage(entry.cover, images),
-    coverAlt: entry.coverAlt,
+    coverAlt: german?.coverAlt ?? entry.coverAlt,
   };
 }
 
-/** Published cases, sorted by «Position in the list» (order), then by title. */
-export async function getPublishedWork(): Promise<WorkSummary[]> {
+/**
+ * Published cases in a language, sorted by «Position in the list» (order), then by title.
+ * German: only cases with a German entry (an English case without one is not shown on /de).
+ */
+export async function getPublishedWork(locale: Locale): Promise<WorkSummary[]> {
   "use cache";
   applyContentCacheLife();
-  const entries = await reader.collections.work.all();
-  const cases = await Promise.all(
-    entries.filter(({ entry }) => !entry.draft).map(({ slug, entry }) => toSummary(slug, entry, localImage)),
-  );
+  const entries = (await reader.collections.work.all()).filter(({ entry }) => !entry.draft);
+  const german =
+    locale === "de" ? new Map((await reader.collections.workDe.all()).map(({ slug, entry }) => [slug, entry])) : null;
+  const localized = entries.flatMap(({ slug, entry }): (Localized & { slug: string })[] => {
+    if (!german) return [{ slug, entry, german: null }];
+    const words = german.get(slug);
+    return words ? [{ slug, entry, german: words }] : [];
+  });
+  const cases = await Promise.all(localized.map(({ slug, ...item }) => toSummary(slug, item, localImage)));
   return cases.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
 
@@ -187,12 +203,14 @@ async function contentImages(node: Node, source: ImageSource): Promise<Map<strin
   return images;
 }
 
-async function toCase(slug: string, entry: Entry, images: ImageSource): Promise<WorkCase> {
-  // The reader returns the text as a function to call (or, with resolveLinkedFiles, already read).
-  const { node } = typeof entry.content === "function" ? await entry.content() : entry.content;
+async function toCase(slug: string, item: Localized, images: ImageSource): Promise<WorkCase> {
+  const { entry, german } = item;
+  // The text in the page's language. The reader returns it as a function to call (or, with resolveLinkedFiles, already read).
+  const content = german ? german.content : entry.content;
+  const { node } = typeof content === "function" ? await content() : content;
   const tree = Markdoc.transform(node, markdocConfig(await contentImages(node, images)));
   return {
-    ...(await toSummary(slug, entry, images)),
+    ...(await toSummary(slug, item, images)),
     ogImage: await optionalImage(entry.ogImage, images),
     imagesAboveHeadings: entry.imagesAboveHeadings ?? false,
     // Markdoc returns Tag class instances; the cache only stores plain data, and the React renderer
@@ -201,24 +219,29 @@ async function toCase(slug: string, entry: Entry, images: ImageSource): Promise<
   };
 }
 
-/** One published case with its text, or null for a draft or an unknown address. */
-export async function getPublishedCase(slug: string): Promise<WorkCase | null> {
+/** One published case with its text in a language, or null for a draft, an unknown address or a missing German entry. */
+export async function getPublishedCase(slug: string, locale: Locale): Promise<WorkCase | null> {
   "use cache";
   applyContentCacheLife();
   const entry = await reader.collections.work.read(slug);
   if (!entry || entry.draft) return null;
-  return toCase(slug, entry, localImage);
+  if (locale === "en") return toCase(slug, { entry, german: null }, localImage);
+  const german = await reader.collections.workDe.read(slug);
+  return german ? toCase(slug, { entry, german }, localImage) : null;
 }
 
 /**
  * One case for draft preview, drafts included, read on every request (no cache).
- * GitHub source: the entry and its images at the latest commit of main, with the editor's token.
+ * GitHub source: the entries and their images at the latest commit of main, with the editor's token.
  * Local source (plain `npm run dev`): the files in this folder.
  */
-export async function getPreviewCase(slug: string, source: PreviewSource): Promise<WorkCase | null> {
+export async function getPreviewCase(slug: string, source: PreviewSource, locale: Locale): Promise<WorkCase | null> {
   if (source.kind === "local") {
     const entry = await reader.collections.work.read(slug);
-    return entry ? toCase(slug, entry, localImage) : null;
+    if (!entry) return null;
+    const german = locale === "de" ? await reader.collections.workDe.read(slug) : null;
+    if (locale === "de" && !german) return null;
+    return toCase(slug, { entry, german }, localImage);
   }
   const { token } = source;
   const commit = await withRetry(() => latestCommit(token));
@@ -227,7 +250,11 @@ export async function getPreviewCase(slug: string, source: PreviewSource): Promi
     ref: commit,
     token,
   });
-  // Keystatic reads the entry file itself (from raw.githubusercontent.com), so its read gets the retry too.
-  const entry = await withRetry(() => github.collections.work.read(slug));
-  return entry ? toCase(slug, entry as Entry, githubImage(commit, token)) : null;
+  // Keystatic reads the entry files itself (from raw.githubusercontent.com), so its reads get the retry too.
+  const entry = (await withRetry(() => github.collections.work.read(slug))) as Entry | null;
+  if (!entry) return null;
+  const german =
+    locale === "de" ? ((await withRetry(() => github.collections.workDe.read(slug))) as GermanEntry | null) : null;
+  if (locale === "de" && !german) return null;
+  return toCase(slug, { entry, german }, githubImage(commit, token));
 }

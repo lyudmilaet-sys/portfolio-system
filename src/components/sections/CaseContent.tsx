@@ -128,13 +128,16 @@ function sectionsOf(blocks: RenderableTreeNode[]): RenderableTreeNode[][] {
 export function CaseContent({
   content,
   imagesAboveHeadings = false,
+  label,
 }: {
   content: RenderableTreeNode;
   imagesAboveHeadings?: boolean;
+  /** Name of the case text for screen readers, in the page's language: «Case study». */
+  label: string;
 }) {
   if (!imagesAboveHeadings) {
     return (
-      <section id="case-content" aria-label="Case study" className="flex flex-col gap-6">
+      <section id="case-content" aria-label={label} className="flex flex-col gap-6">
         {Markdoc.renderers.react(blocksOf(content, false), React, { components })}
       </section>
     );
@@ -142,7 +145,7 @@ export function CaseContent({
   // One block per section, sections apart (section-80). Up to `lg` the image sits above its heading and text;
   // from `lg` they stand side by side (image 3/5, text 2/5, centred), the sides taking turns: a zigzag.
   return (
-    <section id="case-content" aria-label="Case study" className="flex flex-col gap-section-80">
+    <section id="case-content" aria-label={label} className="flex flex-col gap-section-80">
       {sectionsOf(blocksOf(content, true)).map((section, i) => {
         const [first, ...rest] = section;
         const hasImage = Markdoc.Tag.isTag(first) && first.name === "CaseImage";

@@ -1,3 +1,4 @@
+import { localePath, type Locale } from "@/app/lib/i18n";
 import type { WorkSummary } from "@/app/lib/work";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 
@@ -11,7 +12,7 @@ function details(item: WorkSummary) {
  * One column on a phone, two from 768, three from 1280. Each card shows the cover, title, role and year,
  * tags and the short description.
  */
-export function WorkGrid({ cases }: { cases: WorkSummary[] }) {
+export function WorkGrid({ cases, locale }: { cases: WorkSummary[]; locale: Locale }) {
   return (
     <ul className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
       {cases.map((item) => (
@@ -19,7 +20,7 @@ export function WorkGrid({ cases }: { cases: WorkSummary[] }) {
           <WorkCard
             title={item.title}
             description={item.summary}
-            href={`/work/${item.slug}`}
+            href={localePath(locale, `/work/${item.slug}`)}
             image={item.cover ?? undefined}
             imageAlt={item.coverAlt}
             details={details(item)}

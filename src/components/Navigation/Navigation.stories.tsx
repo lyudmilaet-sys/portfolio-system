@@ -13,8 +13,11 @@ const description = `
 | \`extra\` | елемент | — | блок після пунктів, наприклад перемикач мов LanguageSwitch |
 | \`menuLabel\` | текст | \`Menu\` | доступна назва кнопки меню (на кнопці лише іконка) |
 | \`ariaLabel\` | текст | \`Main\` | назва навігації для скрінрідера |
+| \`homeHref\` | текст | \`/\` | куди веде ім'я: головна мовою сайту (\`/\` або \`/de\`); на цій адресі ім'я активне |
 
-Ім'я — компонент Logo з \`href="/"\`. Пункти — посилання \`next/link\`. Works веде на секцію головної \`/#cases\`, бо окремої сторінки робіт ще немає; якір починається з \`/\`, щоб працювати з будь-якої сторінки.
+Німецька версія сайту передає пункти, \`menuLabel\` («Menü»), \`ariaLabel\` і \`homeHref="/de"\` зі словника (\`src/app/lib/dictionaries\`), див. історію «German (/de/about)».
+
+Ім'я — компонент Logo з \`href={homeHref}\`. Пункти — посилання \`next/link\`. Works веде на секцію головної \`/#cases\`, бо окремої сторінки робіт ще немає; якір починається з \`/\`, щоб працювати з будь-якої сторінки.
 
 ### Активний пункт
 Поточна сторінка визначається через \`usePathname\` з \`next/navigation\`: пункт, чий \`href\` збігається з адресою, отримує \`aria-current="page"\` і постійне підкреслення \`accent\`. На головній (\`/\`) активне ім'я, на \`/about\` — About, на \`/contact\` — Contact. Якір Works активним не буває.
@@ -85,9 +88,11 @@ const meta = {
     extra: { control: false },
     menuLabel: { control: "text" },
     ariaLabel: { control: false },
+    homeHref: { control: "text" },
   },
   args: {
     menuLabel: "Menu",
+    homeHref: "/",
     extra: <LanguageSwitch current="en" languages={[
       { code: "en", label: "EN", name: "English", href: "/" },
       { code: "de", label: "DE", name: "Deutsch", href: "/" },
@@ -125,6 +130,32 @@ export const ActiveAbout: Story = {
 export const ActiveContact: Story = {
   name: "Active: Contact (/contact)",
   parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/contact" } } },
+};
+
+/** Німецька версія: пункти й кнопка меню німецькою, ім'я веде на /de, активний пункт «Über mich». */
+export const German: Story = {
+  name: "German (/de/about)",
+  parameters: { nextjs: { appDirectory: true, navigation: { pathname: "/de/about" } } },
+  args: {
+    items: [
+      { label: "Über mich", href: "/de/about" },
+      { label: "Projekte", href: "/de/work" },
+      { label: "Kontakt", href: "/de/contact" },
+    ],
+    homeHref: "/de",
+    menuLabel: "Menü",
+    ariaLabel: "Hauptnavigation",
+    extra: (
+      <LanguageSwitch
+        current="de"
+        ariaLabel="Sprache"
+        languages={[
+          { code: "en", label: "EN", name: "English", href: "/about" },
+          { code: "de", label: "DE", name: "Deutsch", href: "/de/about" },
+        ]}
+      />
+    ),
+  },
 };
 
 /** Телефон 375: ім'я і кнопка меню, меню закрите. */

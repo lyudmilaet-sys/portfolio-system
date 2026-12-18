@@ -1,24 +1,19 @@
 import Link from "next/link";
 import { ContactForm } from "@/app/(site)/contact/ContactForm";
+import { getDictionary } from "@/app/lib/dictionaries";
+import { localePath, type Locale } from "@/app/lib/i18n";
 import { bandLinkClass } from "./links";
-
-// Texts: docs/copy.md, «контакти поруч із формою». Each group is one line of facts separated by «·».
-const contactGroups = [
-  {
-    title: "Work preferences",
-    items: ["Full-time", "Remote or hybrid", "Open to international opportunities", "From January 2027"],
-  },
-  { title: "Languages", items: ["English C1", "German C1", "Ukrainian and Russian native"] },
-];
 
 /**
  * Contacts (#contacts), the last section of the home page, on a full-width accent (dark mocha) band that
  * runs down to the footer (decision of Liudmyla, Dec 17, 2026). On the band: text `canvas`, labels and dots
  * `surface`; the roles are not copper here (highlight doesn't show on accent). Left: «Get in touch», the call
  * to action and two short lines of work preferences and languages; right: the form in a light `surface`
- * card and a line leading to the Contact page (/contact). Layout: docs/homepage.md.
+ * card and a line leading to the Contact page (/contact). Layout: docs/homepage.md; texts: docs/copy.md,
+ * «контакти поруч із формою» (each group is one line of facts separated by «·»).
  */
-export function Contacts() {
+export function Contacts({ locale }: { locale: Locale }) {
+  const { contacts } = getDictionary(locale).home;
   // mt-section-48 + the gap of main = 96 px above the band, as before the band.
   return (
     <section id="contacts" aria-labelledby="contacts-title" className="relative mt-section-48 text-canvas">
@@ -30,15 +25,13 @@ export function Contacts() {
           <div className="flex flex-col gap-3">
             {/* Label that names the section for recruiters (text-lead, semibold); the call to action below is the large title. */}
             <h2 id="contacts-title" className="text-lead font-semibold">
-              Get in touch
+              {contacts.label}
             </h2>
-            <h3 className="text-heading xl:text-display-tablet">
-              Open to full-time roles as a UX/UI Designer or AI UX/UI Engineer
-            </h3>
-            <p className="text-body md:text-lead">From startups to large tech companies.</p>
+            <h3 className="text-heading xl:text-display-tablet">{contacts.title}</h3>
+            <p className="text-body md:text-lead">{contacts.lead}</p>
           </div>
           <div className="flex flex-col gap-6">
-            {contactGroups.map((group) => (
+            {contacts.groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-2">
                 <h4 className="text-caption font-medium text-surface">{group.title}</h4>
                 {/* Inline items: the dot sticks to the item before it (no-break space), so a line never starts with «·». */}
@@ -64,12 +57,12 @@ export function Contacts() {
         <div className="flex flex-col gap-6 self-start">
           {/* The card keeps the page colours inside (ink text, accent button). */}
           <div className="rounded-card bg-surface p-6 text-ink">
-            <ContactForm />
+            <ContactForm locale={locale} />
           </div>
           <p className="text-body">
-            Other ways to reach me are on the{" "}
-            <Link href="/contact" className={`font-medium ${bandLinkClass}`}>
-              Contact page <span aria-hidden="true">→</span>
+            {contacts.moreBefore}
+            <Link href={localePath(locale, "/contact")} className={`font-medium ${bandLinkClass}`}>
+              {contacts.moreLink} <span aria-hidden="true">→</span>
             </Link>
           </p>
         </div>

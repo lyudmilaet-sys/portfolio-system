@@ -3,11 +3,13 @@
 import { useActionState, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { Button } from "@/components/Button/Button";
 import { FormField } from "@/components/FormField/FormField";
+import type { Locale } from "@/app/lib/i18n";
 import { sendContact } from "./actions";
 import {
   HONEYPOT_FIELD,
+  LOCALE_FIELD,
   contactFields,
-  contactText,
+  contactTexts,
   initialContactState,
   readContactValues,
   validateContact,
@@ -25,7 +27,8 @@ const fieldIds: Record<ContactField, string> = {
  * Contact form (layout: docs/homepage.md). Checks run in the browser on submit and again in the
  * Server Action; errors appear only after the button is pressed, never while typing.
  */
-export function ContactForm() {
+export function ContactForm({ locale }: { locale: Locale }) {
+  const contactText = contactTexts[locale];
   const [state, formAction, pending] = useActionState(sendContact, initialContactState);
   // Errors from the browser check; null = show what the server returned.
   const [clientErrors, setClientErrors] = useState<ContactErrors | null>(null);
@@ -53,7 +56,7 @@ export function ContactForm() {
       event.preventDefault();
       return;
     }
-    const found = validateContact(readContactValues(new FormData(event.currentTarget)));
+    const found = validateContact(readContactValues(new FormData(event.currentTarget)), locale);
     if (Object.keys(found).length > 0) {
       event.preventDefault();
       setClientErrors(found);
@@ -116,6 +119,7 @@ export function ContactForm() {
               defaultValue={state.values.name}
               error={Boolean(errors.name)}
               errorMessage={errors.name}
+              errorPrefix={contactText.errorPrefix}
             />
             <FormField
               id={fieldIds.email}
@@ -126,6 +130,7 @@ export function ContactForm() {
               defaultValue={state.values.email}
               error={Boolean(errors.email)}
               errorMessage={errors.email}
+              errorPrefix={contactText.errorPrefix}
             />
             <FormField
               id={fieldIds.message}
@@ -137,6 +142,7 @@ export function ContactForm() {
               defaultValue={state.values.message}
               error={Boolean(errors.message)}
               errorMessage={errors.message}
+              errorPrefix={contactText.errorPrefix}
             />
           </div>
 
@@ -145,6 +151,9 @@ export function ContactForm() {
             <label htmlFor="contact-nectar">{contactText.honeypotLabel}</label>
             <input id="contact-nectar" name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
           </div>
+
+          {/* The page's language: the Server Action checks and answers in it. */}
+          <input type="hidden" name={LOCALE_FIELD} value={locale} />
 
           <div className="flex flex-col items-start gap-3">
             <Button type="submit" fullWidth="mobile" disabled={pending}>

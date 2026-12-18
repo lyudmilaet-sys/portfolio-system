@@ -13,6 +13,8 @@ export type FormFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id"> &
   error?: boolean;
   /** Текст помилки під полем, з іконкою і прихованим префіксом «Error:». Показується лише коли `error`; зв'язаний через `aria-describedby`. */
   errorMessage?: string;
+  /** Прихований префікс перед текстом помилки для скрінрідера, мовою сторінки: «Error:» чи «Fehler:». */
+  errorPrefix?: string;
   /** Вимикає поле (атрибут `disabled`): не редагується, не фокусується, значення не відправляється з формою. */
   disabled?: boolean;
   /** Власний `id` поля. Якщо не задано, створюється автоматично. */
@@ -42,6 +44,7 @@ export function FormField({
   hint,
   error = false,
   errorMessage,
+  errorPrefix = "Error:",
   disabled = false,
   id,
   className,
@@ -85,7 +88,7 @@ export function FormField({
             <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 3a.9.9 0 0 1 .9.9v3.6a.9.9 0 0 1-1.8 0V4.9A.9.9 0 0 1 8 4Zm0 8.2a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1Z" />
           </svg>
           <span>
-            <span className="sr-only">Error: </span>
+            <span className="sr-only">{errorPrefix} </span>
             {errorMessage}
           </span>
         </p>

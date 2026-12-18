@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { getDictionary } from "@/app/lib/dictionaries";
+import type { Locale } from "@/app/lib/i18n";
 import { LogoMark } from "@/components/Logo/Logo";
 import { bandLinkClass, contactLinks, pageLinks } from "./links";
 
@@ -15,12 +17,13 @@ async function CopyrightYear() {
 const footerLinkClass = `inline-block ${bandLinkClass}`;
 
 /**
- * Footer (#footer): the logo mark (32 px), name, year, the pages from the menu (About, Contact), LinkedIn and Behance.
+ * Footer (#footer): the logo mark (32 px), name, year, the pages from the menu (About, Works, Contact), LinkedIn and Behance.
  * Stacked on a phone, one row from md. Sits on an ink band (the darkest mocha) as wide as the window, on every page:
  * canvas text, band links, the light logo mark (Dec 17, 2026). On the home page it follows the accent Contacts band;
  * the change of shade separates them, so there is no line.
  */
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const { common } = getDictionary(locale);
   return (
     <footer
       id="footer"
@@ -37,22 +40,20 @@ export function SiteFooter() {
         </span>
       </p>
       <ul className="relative flex flex-col gap-3 md:flex-row md:gap-8">
-        {pageLinks
-          .filter((link) => !link.href.includes("#"))
-          .map((link) => (
-            <li key={link.href}>
-              <Link href={link.href} className={footerLinkClass}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
+        {pageLinks(locale).map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className={footerLinkClass}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
         {contactLinks
           .filter((link) => link.external)
           .map((link) => (
             <li key={link.href}>
               <a href={link.href} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
                 {link.label}
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only">{common.newTab}</span>
               </a>
             </li>
           ))}

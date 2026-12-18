@@ -1,5 +1,6 @@
 import { cookies, draftMode } from "next/headers";
 import { redirect } from "next/navigation";
+import { localePath } from "@/app/lib/i18n";
 import { canEditRepository, githubTokenCookie, isLocalAdmin } from "@/app/lib/preview";
 
 /**
@@ -9,7 +10,10 @@ import { canEditRepository, githubTokenCookie, isLocalAdmin } from "@/app/lib/pr
  * there is no GitHub sign-in, so preview opens without the check.
  */
 export async function GET(request: Request) {
-  const slug = new URL(request.url).searchParams.get("slug") ?? "";
+  const params = new URL(request.url).searchParams;
+  const slug = params.get("slug") ?? "";
+  // «Work (Deutsch)» entries open the German page (previewUrl with &lang=de).
+  const locale = params.get("lang") === "de" ? "de" : "en";
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     return new Response("Preview needs the address of a case.", { status: 400 });
   }
@@ -26,5 +30,5 @@ export async function GET(request: Request) {
 
   (await draftMode()).enable();
   // The address is built from the checked slug, never taken from the link as is.
-  redirect(`/work/${slug}`);
+  redirect(localePath(locale, `/work/${slug}`));
 }

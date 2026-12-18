@@ -1,24 +1,8 @@
 import Image from "next/image";
+import { getDictionary } from "@/app/lib/dictionaries";
+import type { Locale } from "@/app/lib/i18n";
 import hike from "@/assets/about-hike.jpg";
-
-const steps = [
-  {
-    label: "Teaching",
-    text: "I have over 20 years of experience teaching English. Throughout this journey, I have learned to understand people’s needs, analyse information, and explain complex ideas in a simple and accessible way.",
-  },
-  {
-    label: "UX/UI",
-    text: "Today, I apply these skills to UX/UI design, creating intuitive digital products that are clear, useful, and enjoyable to use.",
-  },
-  {
-    label: "Growth",
-    text: "I am committed to continuous growth, exploring emerging technologies, artificial intelligence, and new languages.",
-  },
-  {
-    label: "Life",
-    text: "In my free time, I enjoy running and an active lifestyle — it keeps me energised, open to new ideas, and helps me balance work, growth, and rest.",
-  },
-];
+import { Rich } from "./Rich";
 
 /**
  * About page (/about), #story, variant B: a small «About me» label with a large thesis and the path line
@@ -27,17 +11,19 @@ const steps = [
  * staying in view while they scroll.
  * Layout: docs/about.md; texts: docs/copy.md, «Сторінка About».
  */
-export function AboutStory() {
+export function AboutStory({ locale }: { locale: Locale }) {
+  const { about, common } = getDictionary(locale);
+  const { story } = about;
+  const steps = story.steps;
   return (
     <section id="story" aria-labelledby="story-title" className="flex flex-col gap-section-48">
       <div className="flex flex-col gap-3">
         {/* Label that names the page, like «Get in touch» in Contacts; the thesis below is the large title. */}
         <h1 id="story-title" className="text-lead font-semibold">
-          About me
+          {story.label}
         </h1>
         <p className="max-w-headline text-heading md:text-display-tablet xl:text-display">
-          I came from <span className="text-highlight">teaching</span> to designing{" "}
-          <span className="text-highlight">clear digital products</span>.
+          <Rich text={story.thesis} />
         </p>
         <p className="flex flex-wrap items-center gap-2 pt-3 md:gap-3 text-body font-medium">
           {steps.map((step, index) => (
@@ -47,7 +33,7 @@ export function AboutStory() {
                   <span aria-hidden="true" className="text-accent">
                     →
                   </span>
-                  <span className="sr-only">, then </span>
+                  <span className="sr-only">{common.then}</span>
                 </>
               )}
               <span>{step.label}</span>
@@ -66,7 +52,7 @@ export function AboutStory() {
           <div className="relative aspect-portrait overflow-hidden rounded-card bg-surface">
             <Image
               src={hike}
-              alt="Liudmyla at a viewpoint above a forest and sandstone rocks"
+              alt={story.photoAlt}
               fill
               sizes="(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw"
               placeholder="blur"

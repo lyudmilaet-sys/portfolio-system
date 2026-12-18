@@ -1,3 +1,5 @@
+import { getDictionary } from "@/app/lib/dictionaries";
+import { localePath, type Locale } from "@/app/lib/i18n";
 import { Button } from "@/components/Button/Button";
 
 /**
@@ -6,18 +8,19 @@ import { Button } from "@/components/Button/Button";
  * full-width button; from 1024 the button stands to the right of the text.
  * Texts: docs/copy.md, «Сторінка About»; layout: docs/about.md.
  */
-export function AboutCta() {
+export function AboutCta({ locale }: { locale: Locale }) {
+  const { cta } = getDictionary(locale).about;
   return (
     <section id="next" aria-labelledby="next-title" className="pt-section-48">
       <div className="flex flex-col items-start gap-6 rounded-card bg-surface p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         <div className="flex flex-col gap-3">
           <h2 id="next-title" className="text-heading">
-            Open to full-time roles from January 2027
+            {cta.title}
           </h2>
-          <p className="text-body md:text-lead">Remote or hybrid, open to international opportunities.</p>
+          <p className="text-body md:text-lead">{cta.text}</p>
         </div>
-        <Button href="/contact" size="lg" fullWidth="mobile" className="shrink-0">
-          Get in touch
+        <Button href={localePath(locale, "/contact")} size="lg" fullWidth="mobile" className="shrink-0">
+          {cta.button}
         </Button>
       </div>
     </section>

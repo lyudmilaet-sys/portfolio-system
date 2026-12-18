@@ -10,6 +10,10 @@ export type MarqueeProps = {
   label?: string;
   /** Чи рядок стоїть одразу після завантаження. Відвідувач перемикає це кнопкою Pause / Play. */
   defaultPaused?: boolean;
+  /** Текст кнопки, поки рядок рухається, мовою сторінки. */
+  pauseLabel?: string;
+  /** Текст кнопки, поки рядок стоїть, мовою сторінки. */
+  playLabel?: string;
 };
 
 /**
@@ -17,7 +21,13 @@ export type MarqueeProps = {
  * Зупиняється кнопкою Pause, наведенням миші й фокусом клавіатури. Для тих, хто вимкнув рух
  * у системі, рядок не рухається: пункти стоять кількома рядками, кнопки немає.
  */
-export function Marquee({ items, label = "Areas of work", defaultPaused = false }: MarqueeProps) {
+export function Marquee({
+  items,
+  label = "Areas of work",
+  defaultPaused = false,
+  pauseLabel = "Pause",
+  playLabel = "Play",
+}: MarqueeProps) {
   const [paused, setPaused] = useState(defaultPaused);
 
   // Two identical copies: the track moves by half its width, so the loop has no seam.
@@ -56,7 +66,7 @@ export function Marquee({ items, label = "Areas of work", defaultPaused = false 
         </div>
       </div>
       <Button variant="secondary" className="shrink-0 motion-reduce:hidden" onClick={() => setPaused(!paused)}>
-        {paused ? "Play" : "Pause"}
+        {paused ? playLabel : pauseLabel}
       </Button>
     </div>
   );

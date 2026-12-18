@@ -14,7 +14,8 @@ const description = `
 | \`hint\` | текст | — | підказка під полем (\`text-caption\`, \`ink-muted\`), зв'язана через \`aria-describedby\`; поки є помилка, замість неї текст помилки |
 | \`placeholder\` | текст | — | підказка всередині порожнього поля (не замінює підпис) |
 | \`error\` | boolean | \`false\` | стан помилки, \`aria-invalid\` |
-| \`errorMessage\` | текст | — | текст помилки під полем, з іконкою й прихованим префіксом «Error:» для скрінрідера; зв'язаний через \`aria-describedby\` |
+| \`errorMessage\` | текст | — | текст помилки під полем, з іконкою й прихованим префіксом \`errorPrefix\` для скрінрідера; зв'язаний через \`aria-describedby\` |
+| \`errorPrefix\` | текст | \`Error:\` | прихований префікс помилки мовою сторінки: на \`/de\` — «Fehler:» |
 | \`disabled\` | boolean | \`false\` | вимикає поле |
 | \`type\` | \`text\` \\| \`email\` \\| \`tel\` … | \`text\` | тип поля |
 | \`id\` | текст | автоматично | власний \`id\` поля |
@@ -81,6 +82,7 @@ const meta = {
     placeholder: { control: "text" },
     error: { control: "boolean" },
     errorMessage: { control: "text" },
+    errorPrefix: { control: "text" },
     disabled: { control: "boolean" },
   },
   args: {
@@ -92,6 +94,7 @@ const meta = {
     placeholder: "name@example.com",
     error: false,
     errorMessage: "Enter an email like name@example.com",
+    errorPrefix: "Error:",
     disabled: false,
   },
   // key makes the field re-render when the value changes in Controls.
