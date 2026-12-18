@@ -16,7 +16,7 @@
 
 ## Проєкт і стек
 
-- Next.js (App Router), TypeScript, Tailwind CSS v4, Storybook 10 (`@storybook/nextjs-vite`, аддони docs і a11y).
+- Next.js (App Router), TypeScript, Tailwind CSS v4, Storybook 10 (`@storybook/nextjs-vite`, аддони docs і a11y), GSAP для анімацій (див. «Анімації»).
 - Публікація: Vercel, проєкт `portfolio-system`, підключений до GitHub-репозиторію `lyudmilaet-sys/portfolio-system`.
 - Скрипти: `npm run dev` (сайт, localhost:3000), `npm run build` (спершу Storybook у `public/storybook`, потім сайт), `npm run lint`, `npm run storybook` (localhost:6006), `npm run build-storybook`. Storybook публікується разом із сайтом за адресою `/storybook` (редирект на `/storybook/index.html` у `next.config.ts`).
 - Токени — блок `@theme` у [src/app/globals.css](src/app/globals.css); це єдине джерело значень. Стандартні кольори (`--color-*`) і розміри тексту (`--text-*`) Tailwind скинуто.
@@ -103,6 +103,17 @@
 | **Marquee** | біжучий рядок напрямів (`items`), друга копія для безшовного кола; кнопка Pause / Play (Button `secondary`, підписи `pauseLabel` / `playLabel`) | рух, пауза (кнопка, наведення, фокус), без руху для «зменшити рух» (пункти в кілька рядків, без кнопки) |
 
 Сторінка токенів у Storybook: `Foundations/Tokens` ([src/foundations/Tokens.mdx](src/foundations/Tokens.mdx)).
+
+## Анімації (GSAP)
+
+Анімації сайту робимо на **GSAP** (пакети `gsap` і `@gsap/react`, плагін ScrollTrigger), не на інших бібліотеках. Підказки — скіли `gsap-react`, `gsap-scrolltrigger`, `gsap-core`, `gsap-timeline`, `gsap-performance` (`.claude/skills/`). Простий рух при наведенні й фокусі (колір, висування аркуша) лишається на класах Tailwind (`transition-*`, `motion-safe:`).
+
+- **Підключення — лише `src/app/lib/gsap.ts`:** реєструє `useGSAP` і `ScrollTrigger`, експортує `gsap`, `ScrollTrigger`, `useGSAP` і `motionAllowed`. Імпортувати звідти, не з `"gsap"` напряму.
+- **Код анімацій — клієнтські компоненти в `src/components/motion/`** (`"use client"`, одна анімація — один файл, наприклад обгортка «поява при скролі» чи «картки по черзі»). Секції лишаються серверними: вони лише обгортають свій вміст таким компонентом. GSAP не викликати в секціях, видах сторінок і компонентах системи напряму.
+- **Як писати:** лише в `useGSAP` зі `scope` (ref контейнера), без `useEffect` і без селекторів поза scope; прибирання — автоматичне.
+- **«Зменшити рух»:** кожна анімація — всередині `gsap.matchMedia().add(motionAllowed, …)`; з увімкненим «зменшити рух» усе видно одразу, без руху.
+- **Без JavaScript усе видно:** у розмітці блоки не приховані; ховає й показує їх лише анімація (`gsap.from`), тож якщо скрипт не завантажився, сторінка повна.
+- **Тривалість і плавність** — однакові для всього сайту; задати їх у `src/app/lib/gsap.ts`, коли робитимемо першу анімацію, а не числами в кожному компоненті. Рух довше 5 с — з кнопкою паузи.
 
 ## Правила
 
