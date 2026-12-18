@@ -117,6 +117,7 @@
 - Чернетка токенів з макета першого екрана: [docs/tokens.md](docs/tokens.md)
 - Факти для текстів головної (з відповідей Liudmyla): [docs/facts.md](docs/facts.md)
 - Затверджені тексти сайту: [docs/copy.md](docs/copy.md)
+- Німецька версія сайту (рішення й план): [docs/i18n.md](docs/i18n.md); німецькі тексти — [docs/copy-de.md](docs/copy-de.md)
 - Розкладка блоків головної поза макетом (форма заявки): [docs/homepage.md](docs/homepage.md)
 - Спільне для всіх сторінок (рамка, навігація, футер): [docs/layout.md](docs/layout.md)
 - Сторінка About (`/about`): [docs/about.md](docs/about.md)
