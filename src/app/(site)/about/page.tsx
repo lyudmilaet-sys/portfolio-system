@@ -2,6 +2,7 @@ import { pageMetadata } from "@/app/lib/seo";
 import { AboutAI } from "@/components/sections/AboutAI";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutStory } from "@/components/sections/AboutStory";
+import { AboutTestimonials } from "@/components/sections/AboutTestimonials";
 
 export const metadata = pageMetadata({
   title: "About | Liudmyla Khlystun",
@@ -20,6 +21,7 @@ export default function AboutPage() {
     <main className="flex flex-col gap-section-48 pt-8 pb-section-64 xl:pt-section-64 xl:pb-section-120">
       <AboutStory />
       <AboutAI />
+      <AboutTestimonials />
       <AboutCta />
     </main>
   );
