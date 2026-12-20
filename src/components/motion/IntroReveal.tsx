@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, motion, motionAllowed, SplitText, useGSAP } from "@/app/lib/gsap";
-import { openedTo, revealed } from "./shared";
+import { openedTo } from "./shared";
 
 /**
  * First screen of a page appears in order when the page opens (CLAUDE.md, «Анімації»):
@@ -36,20 +36,11 @@ export function IntroReveal({ children }: { children: ReactNode }) {
       // Already shown (reduced motion or the CSS fallback): leave the page as it is.
       if (getComputedStyle(parts[0]).visibility === "visible") return;
 
-      // Appears once: back on a page seen before (Next.js kept it in memory), the first screen just stands there.
-      if (revealed.has(parts[0])) {
-        gsap.set(parts, { visibility: "visible" });
-        return;
-      }
-
       const mm = gsap.matchMedia();
       mm.add(motionAllowed, () => {
         const find = (role: string) => parts.filter((part) => part.dataset.intro === role);
-        const tl = gsap.timeline({
-          defaults: { duration: motion.duration, ease: motion.ease },
-          // Counted as seen once it starts moving (not at setup: in development React sets effects up twice).
-          onStart: () => revealed.add(parts[0]),
-        });
+        // Plays on every visit, also on return to a page Next.js kept in memory: together with the page crossfade.
+        const tl = gsap.timeline({ defaults: { duration: motion.duration, ease: motion.ease } });
 
         // The wrappers become visible at once; what is inside starts transparent, so nothing flashes.
         gsap.set(parts, { visibility: "visible" });
