@@ -41,6 +41,8 @@ export const reveal = {
   ease: "power3.out",
   shift: 48,
   stagger: 0.12,
+  // Case cards of a grid, one after another (data-reveal="sequence"): a clearly visible step between cards.
+  sequence: 0.2,
   start: "top 88%",
   parallax: 5,
 } as const;
