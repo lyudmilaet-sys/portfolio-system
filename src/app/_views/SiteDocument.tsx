@@ -1,5 +1,6 @@
-import { ViewTransition, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Locale } from "@/app/lib/i18n";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
@@ -20,9 +21,9 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
           <div className="mx-auto max-w-content">
             <PreviewBanner />
             <SiteHeader locale={locale} />
-            {/* Page change: the old page fades out while the new one fades in (crossfade, globals.css, «Перехід між
-                сторінками»). Browsers without view transitions just switch pages. Only the site; not the admin. */}
-            <ViewTransition default="page">{children}</ViewTransition>
+            {children}
+            {/* Page change: the whole screen crossfades (globals.css, «Перехід між сторінками»). Only the site. */}
+            <PageTransition />
             <SiteFooter locale={locale} />
           </div>
         </div>
