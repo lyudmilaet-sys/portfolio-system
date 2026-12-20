@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, motion, motionAllowed, SplitText, useGSAP } from "@/app/lib/gsap";
-import { openedTo } from "./shared";
+import { openedTo, shown, withoutCssTransitions } from "./shared";
 
 /**
  * First screen of a page appears in order when the page opens (CLAUDE.md, «Анімації»):
@@ -46,20 +46,32 @@ export function IntroReveal({ children }: { children: ReactNode }) {
         gsap.set(parts, { visibility: "visible" });
 
         const labels = find("label");
-        if (labels.length) tl.from(labels, { opacity: 0, y: motion.shift / 2 }, at.label);
+        if (labels.length) tl.fromTo(labels, { opacity: 0, y: motion.shift / 2 }, shown, at.label);
 
         find("title").forEach((title) => {
           // Words keep the copper highlight spans; screen readers get the whole title (aria-label) meanwhile.
           const split = SplitText.create(title, { type: "words" });
-          tl.from(split.words, { opacity: 0, y: motion.shift, stagger: { amount: wordsSpread } }, at.title);
+          tl.fromTo(
+            split.words,
+            { opacity: 0, y: motion.shift },
+            { ...shown, stagger: { amount: wordsSpread } },
+            at.title,
+          );
           tl.call(() => split.revert(), undefined, ">");
         });
 
         const texts = find("text");
-        if (texts.length) tl.from(texts, { opacity: 0, y: motion.shift / 2 }, at.text);
+        if (texts.length) tl.fromTo(texts, { opacity: 0, y: motion.shift / 2 }, shown, at.text);
 
         find("actions").forEach((group) => {
-          tl.from(group.children, { opacity: 0, y: motion.shift / 2, stagger: actionsGap }, at.actions);
+          const buttons = Array.from(group.children);
+          const restore = withoutCssTransitions(buttons);
+          tl.fromTo(
+            buttons,
+            { opacity: 0, y: motion.shift / 2 },
+            { ...shown, stagger: actionsGap, onComplete: restore },
+            at.actions,
+          );
         });
 
         const media = find("media");

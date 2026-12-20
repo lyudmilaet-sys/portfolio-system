@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, motionAllowed, reveal, ScrollTrigger, SplitText, useGSAP } from "@/app/lib/gsap";
-import { openedTo } from "./shared";
+import { openedTo, shown, withoutCssTransitions } from "./shared";
 
 /**
  * Everything below the first screen appears as it scrolls into view, element by element, not section by section
@@ -46,13 +46,11 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
         const prepare = (el: HTMLElement, role: string): Play => {
           if (role === "title") {
             const split = SplitText.create(el, { type: "words" });
-            const tween = gsap.from(split.words, {
-              ...defaults,
-              opacity: 0,
-              y: reveal.shift,
-              stagger: { amount: 0.3 },
-              onComplete: () => split.revert(),
-            });
+            const tween = gsap.fromTo(
+              split.words,
+              { opacity: 0, y: reveal.shift },
+              { ...defaults, ...shown, stagger: { amount: 0.3 }, onComplete: () => split.revert() },
+            );
             return (delay) => tween.delay(delay).restart(true);
           }
           if (role === "line") {
@@ -78,7 +76,12 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
             return (delay) => tween.delay(delay).restart(true);
           }
           // text, block, and each row / card of «items».
-          const tween = gsap.from(el, { ...defaults, opacity: 0, y: reveal.shift });
+          const restore = withoutCssTransitions([el]);
+          const tween = gsap.fromTo(
+            el,
+            { opacity: 0, y: reveal.shift },
+            { ...defaults, ...shown, onComplete: restore },
+          );
           return (delay) => tween.delay(delay).restart(true);
         };
 

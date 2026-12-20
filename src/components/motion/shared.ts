@@ -1,6 +1,22 @@
+import { gsap } from "@/app/lib/gsap";
+
 /**
  * Shared by the animation components (IntroReveal, ScrollReveal).
  */
+
+/** Where every entrance ends: fully visible, in place. Given explicitly, never read from the page. */
+export const shown = { opacity: 1, y: 0 };
+
+/**
+ * Buttons and cards have CSS transitions for hover and press (Tailwind `transition`). While GSAP brings an element
+ * in, such a transition would smooth each of its steps, and an entrance could read a half-way value and stop there
+ * (the CTA buttons stayed invisible). So the CSS transition is off while the element enters; the returned function
+ * puts it back.
+ */
+export function withoutCssTransitions(targets: Element[]) {
+  gsap.set(targets, { transition: "none" });
+  return () => void gsap.set(targets, { clearProps: "transition" });
+}
 
 /** The card corner radius (rounded-card token), so a photo opening with clip-path keeps its rounded corners. */
 export function cardRadius() {
