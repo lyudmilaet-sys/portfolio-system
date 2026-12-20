@@ -152,9 +152,11 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
     { scope: root },
   );
 
-  // display: contents — the wrapper adds no box, so the page's layout is unchanged.
+  // A plain block (its parent in SiteDocument is a plain block too, so the layout is unchanged). Not
+  // display: contents: Next.js scrolls a newly opened page to its first element, and a wrapper without a box
+  // looks «already on screen», so a page opened from the bottom of another (More work) stayed at the bottom.
   return (
-    <div ref={root} className="contents">
+    <div ref={root}>
       {children}
     </div>
   );
