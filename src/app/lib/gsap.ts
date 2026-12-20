@@ -15,10 +15,20 @@ if (typeof window !== "undefined") {
 }
 
 /**
- * Motion only for visitors who have not asked their system to reduce it. Every animation goes inside
- * gsap.matchMedia().add(motionAllowed, …), so with «reduce motion» on, the page shows everything at once.
+ * Two ways the site moves, by the visitor’s system setting (CLAUDE.md, «Зменшити рух»). Every animation goes inside
+ * gsap.matchMedia().add(motionModes, (context) => …) and reads context.conditions.calm:
+ * - full — «reduce motion» is off: elements rise into place, titles come word by word, lines draw, photos open
+ *   and drift;
+ * - calm — «reduce motion» is on: nothing moves, shifts or scales; each element only fades in where it already is,
+ *   in the same order and timing.
  */
-export const motionAllowed = "(prefers-reduced-motion: no-preference)";
+export const motionModes = {
+  full: "(prefers-reduced-motion: no-preference)",
+  calm: "(prefers-reduced-motion: reduce)",
+};
+
+/** context.conditions of gsap.matchMedia().add(motionModes, …). */
+export type MotionMode = { full?: boolean; calm?: boolean };
 
 /**
  * The site's motion, shared by every animation: restrained, short, easing out at the end.

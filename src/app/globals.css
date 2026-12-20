@@ -96,11 +96,11 @@
 
 /*
  * First-screen entrance (src/components/motion/IntroReveal.tsx): its parts stay hidden from the very first
- * paint, so they don't flash before the animation shows them. Only when scripts run and motion is allowed;
- * a browser that can't tell («scripting» unknown) shows everything at once. If the script never arrives,
- * the parts appear on their own after 3 s.
+ * paint, so they don't flash before the animation shows them — also with «reduce motion», where they fade in
+ * without moving. Only when scripts run; a browser that can't tell («scripting» unknown) shows everything at
+ * once. If the script never arrives, the parts appear on their own after 3 s.
  */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (scripting: enabled) {
   [data-intro],
   [data-reveal] {
     visibility: hidden;
@@ -133,7 +133,8 @@
  * Page change (src/components/motion/PageTransition.tsx): the whole screen crossfades at once, 250 ms. The
  * browser takes one picture of what was on screen and fades it out over the new page; no part of the page is
  * moved or resized on its own, so nothing jumps. The marker that starts it is not shown.
- * With «reduce motion» the page simply switches.
+ * A crossfade only changes opacity, so it stays with «reduce motion» too; just the root group, which could
+ * resize or move the picture, is held still there.
  */
 ::view-transition-group(.page-marker) {
   display: none;
@@ -146,9 +147,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  ::view-transition-group(*) {
     animation: none;
   }
 }

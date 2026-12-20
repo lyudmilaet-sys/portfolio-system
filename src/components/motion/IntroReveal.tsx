@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, motion, motionAllowed, SplitText, useGSAP } from "@/app/lib/gsap";
+import { gsap, motion, motionModes, SplitText, useGSAP, type MotionMode } from "@/app/lib/gsap";
 import { openedTo, shown, withoutCssTransitions } from "./shared";
 
 /**
@@ -12,9 +12,12 @@ import { openedTo, shown, withoutCssTransitions } from "./shared";
  * The section stays a server component: it wraps itself in <IntroReveal> and marks its parts with
  * data-intro="label" | "title" | "text" | "actions" | "media". A missing part is simply skipped.
  *
- * No flash before the animation: globals.css hides [data-intro] from the first paint (only when scripts
- * run and motion is allowed) and shows it after 3 s anyway, in case the script never arrives. If the parts
- * are already visible when this runs (reduced motion, or the 3 s fallback came first), nothing moves.
+ * With «reduce motion» (motionModes.calm) the same order and timing, but every part only fades in where it is:
+ * no rise, the title as a whole, the photo fades instead of opening.
+ *
+ * No flash before the animation: globals.css hides [data-intro] from the first paint (only when scripts run, also
+ * with «reduce motion») and shows it after 3 s anyway, in case the script never arrives. If the parts are already
+ * visible when this runs (the 3 s fallback came first), nothing moves.
  */
 
 // Start of each part on the timeline (seconds). Last part (buttons) ends near 1.3 s, under the 1.5 s limit.
@@ -33,11 +36,14 @@ export function IntroReveal({ children }: { children: ReactNode }) {
       const parts = gsap.utils.toArray<HTMLElement>("[data-intro]", root.current);
       if (parts.length === 0) return;
 
-      // Already shown (reduced motion or the CSS fallback): leave the page as it is.
+      // Already shown (the CSS fallback came first): leave the page as it is.
       if (getComputedStyle(parts[0]).visibility === "visible") return;
 
       const mm = gsap.matchMedia();
-      mm.add(motionAllowed, () => {
+      mm.add(motionModes, (context) => {
+        const { calm } = context.conditions as MotionMode;
+        // How far a part rises into place: none with «reduce motion».
+        const rise = (px: number) => (calm ? 0 : px);
         const find = (role: string) => parts.filter((part) => part.dataset.intro === role);
         // Plays on every visit, also on return to a page Next.js kept in memory: together with the page crossfade.
         const tl = gsap.timeline({ defaults: { duration: motion.duration, ease: motion.ease } });
@@ -46,9 +52,13 @@ export function IntroReveal({ children }: { children: ReactNode }) {
         gsap.set(parts, { visibility: "visible" });
 
         const labels = find("label");
-        if (labels.length) tl.fromTo(labels, { opacity: 0, y: motion.shift / 2 }, shown, at.label);
+        if (labels.length) tl.fromTo(labels, { opacity: 0, y: rise(motion.shift / 2) }, shown, at.label);
 
         find("title").forEach((title) => {
+          if (calm) {
+            tl.fromTo(title, { opacity: 0 }, { opacity: 1, duration: motion.duration + wordsSpread }, at.title);
+            return;
+          }
           // Words keep the copper highlight spans; screen readers get the whole title (aria-label) meanwhile.
           const split = SplitText.create(title, { type: "words" });
           tl.fromTo(
@@ -61,21 +71,23 @@ export function IntroReveal({ children }: { children: ReactNode }) {
         });
 
         const texts = find("text");
-        if (texts.length) tl.fromTo(texts, { opacity: 0, y: motion.shift / 2 }, shown, at.text);
+        if (texts.length) tl.fromTo(texts, { opacity: 0, y: rise(motion.shift / 2) }, shown, at.text);
 
         find("actions").forEach((group) => {
           const buttons = Array.from(group.children);
           const restore = withoutCssTransitions(buttons);
           tl.fromTo(
             buttons,
-            { opacity: 0, y: motion.shift / 2 },
+            { opacity: 0, y: rise(motion.shift / 2) },
             { ...shown, stagger: actionsGap, onComplete: restore },
             at.actions,
           );
         });
 
         const media = find("media");
-        if (media.length) {
+        if (media.length && calm) {
+          tl.fromTo(media, { opacity: 0 }, { opacity: 1, duration: mediaDuration, ease: "power1.out" }, at.media);
+        } else if (media.length) {
           // Opens from the top edge down; the rounded corners (rounded-card) stay round throughout.
           tl.fromTo(
             media,

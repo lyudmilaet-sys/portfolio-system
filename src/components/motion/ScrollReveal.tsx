@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, motionAllowed, reveal, ScrollTrigger, SplitText, useGSAP } from "@/app/lib/gsap";
+import { gsap, motionModes, reveal, ScrollTrigger, SplitText, useGSAP, type MotionMode } from "@/app/lib/gsap";
 import { openedTo, shown, withoutCssTransitions } from "./shared";
 
 /**
@@ -24,7 +24,10 @@ import { openedTo, shown, withoutCssTransitions } from "./shared";
  * navigation the page's sections appear again.
  * Elements that come into view together follow each other with a short pause (reveal.stagger).
  * No flash: globals.css hides [data-reveal] from the first paint, as for the first screen, and shows it after 3 s
- * if the script never arrives. With «reduce motion» nothing is hidden and nothing moves.
+ * if the script never arrives.
+ *
+ * With «reduce motion» (motionModes.calm) the same order and timing, but nothing moves: every element only fades in
+ * where it is — no rise, titles as a whole, lines and photos fade instead of drawing and opening, no parallax.
  */
 
 type Play = (delay: number) => void;
@@ -38,12 +41,19 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
       if (!scope) return;
       const mm = gsap.matchMedia();
 
-      mm.add(motionAllowed, () => {
+      mm.add(motionModes, (context) => {
+        const { calm } = context.conditions as MotionMode;
         const defaults = { duration: reveal.duration, ease: reveal.ease, paused: true };
         const plays = new Map<Element, Play>();
 
         // Prepares one element: puts it in its «before» state now and returns how to bring it in later.
         const prepare = (el: HTMLElement, role: string): Play => {
+          if (calm) {
+            // «Reduce motion»: a fade in place, whatever the element is.
+            const restore = withoutCssTransitions([el]);
+            const tween = gsap.fromTo(el, { opacity: 0 }, { ...defaults, opacity: 1, onComplete: restore });
+            return (delay) => tween.delay(delay).restart(true);
+          }
           if (role === "title") {
             const split = SplitText.create(el, { type: "words" });
             const tween = gsap.fromTo(
@@ -130,7 +140,8 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
         }
 
         // Photos drift inside their frame while they pass through the window; the frame (overflow-hidden) crops
-        // the edges, so the image is scaled up just enough to never show a gap.
+        // the edges, so the image is scaled up just enough to never show a gap. Not with «reduce motion».
+        if (calm) return;
         gsap.utils.toArray<HTMLElement>("[data-parallax]", scope).forEach((image) => {
           gsap.fromTo(
             image,
