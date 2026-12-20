@@ -128,3 +128,29 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
+
+/*
+ * Page change (src/app/_views/SiteDocument.tsx, <ViewTransition default="page">): a light crossfade, 250 ms.
+ * The page's box doesn't stretch from the old height to the new one (no group animation): the old page fades
+ * out, the new one fades in. The header and footer are in the root snapshot and crossfade the same way.
+ * With «reduce motion» the page simply switches.
+ */
+::view-transition-group(.page) {
+  animation: none;
+}
+
+::view-transition-old(.page),
+::view-transition-new(.page),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
