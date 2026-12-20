@@ -94,6 +94,25 @@
   }
 }
 
+/*
+ * First-screen entrance (src/components/motion/IntroReveal.tsx): its parts stay hidden from the very first
+ * paint, so they don't flash before the animation shows them. Only when scripts run and motion is allowed;
+ * a browser that can't tell («scripting» unknown) shows everything at once. If the script never arrives,
+ * the parts appear on their own after 3 s.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-intro] {
+    visibility: hidden;
+    animation: intro-fallback 0s 3s forwards;
+  }
+}
+
+@keyframes intro-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
 /* Pauses any animation: Marquee's Pause button, hover and keyboard focus (WCAG 2.2.2). */
 @utility animation-paused {
   animation-play-state: paused;

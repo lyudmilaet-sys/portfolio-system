@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getDictionary } from "@/app/lib/dictionaries";
 import { localePath, type Locale } from "@/app/lib/i18n";
 import type { WorkSummary } from "@/app/lib/work";
+import { IntroReveal } from "@/components/motion/IntroReveal";
 import { textLinkClass } from "./links";
 
 /**
@@ -18,31 +19,48 @@ export function CaseHeader({ item, locale }: { item: WorkSummary; locale: Locale
   ].filter((fact) => fact.value);
 
   return (
-    <section id="case" aria-labelledby="case-title" className="flex flex-col gap-6">
-      <Link href={localePath(locale, "/work")} className={`self-start font-medium ${textLinkClass}`}>
-        <span aria-hidden="true" className="text-accent">
-          ←
-        </span>{" "}
-        {common.allWorks}
-      </Link>
-      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-5 lg:items-end lg:gap-section-48">
-        <div className="flex flex-col gap-3 lg:col-span-3">
-          <h1 id="case-title" className="max-w-headline text-heading md:text-display-tablet xl:text-display">
-            {item.title}
-          </h1>
-          {item.summary && <p className="max-w-lead text-body md:text-lead">{item.summary}</p>}
+    <IntroReveal>
+      <section id="case" aria-labelledby="case-title" className="flex flex-col gap-6">
+        <Link
+          href={localePath(locale, "/work")}
+          data-intro="label"
+          className={`self-start font-medium ${textLinkClass}`}
+        >
+          <span aria-hidden="true" className="text-accent">
+            ←
+          </span>{" "}
+          {common.allWorks}
+        </Link>
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-5 lg:items-end lg:gap-section-48">
+          <div className="flex flex-col gap-3 lg:col-span-3">
+            <h1
+              id="case-title"
+              data-intro="title"
+              className="max-w-headline text-heading md:text-display-tablet xl:text-display"
+            >
+              {item.title}
+            </h1>
+            {item.summary && (
+              <p data-intro="text" className="max-w-lead text-body md:text-lead">
+                {item.summary}
+              </p>
+            )}
+          </div>
+          {facts.length > 0 && (
+            <dl
+              data-intro="text"
+              className="grid gap-4 border-t border-line pt-6 md:grid-cols-3 md:gap-6 lg:col-span-2 lg:grid-cols-1 lg:gap-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6"
+            >
+              {facts.map((fact) => (
+                <div key={fact.term} className="flex flex-col gap-2">
+                  <dt className="text-caption text-ink-muted">{fact.term}</dt>
+                  <dd className="text-body">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-        {facts.length > 0 && (
-          <dl className="grid gap-4 border-t border-line pt-6 md:grid-cols-3 md:gap-6 lg:col-span-2 lg:grid-cols-1 lg:gap-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-            {facts.map((fact) => (
-              <div key={fact.term} className="flex flex-col gap-2">
-                <dt className="text-caption text-ink-muted">{fact.term}</dt>
-                <dd className="text-body">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </div>
-    </section>
+      </section>
+    </IntroReveal>
   );
 }
