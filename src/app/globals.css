@@ -101,7 +101,8 @@
  * the parts appear on their own after 3 s.
  */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-intro] {
+  [data-intro],
+  [data-reveal] {
     visibility: hidden;
     animation: intro-fallback 0s 3s forwards;
   }

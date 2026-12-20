@@ -16,17 +16,39 @@ const textWidth = (wide?: boolean) => (wide ? "w-full" : "max-w-lead");
 
 function CaseHeading({ level, wide, children }: { level: number; wide?: boolean; children: ReactNode }) {
   // Inside a section block (`wide`) the block's gap separates sections, so the heading needs no gap of its own.
-  if (level <= 2) return <h2 className={`${textWidth(wide)} text-heading ${wide ? "" : "pt-section-40"}`}>{children}</h2>;
-  return <h3 className={`${textWidth(wide)} pt-4 text-lead font-semibold`}>{children}</h3>;
+  if (level <= 2)
+    return (
+      <h2 data-reveal="title" className={`${textWidth(wide)} text-heading ${wide ? "" : "pt-section-40"}`}>
+        {children}
+      </h2>
+    );
+  return (
+    <h3 data-reveal="title" className={`${textWidth(wide)} pt-4 text-lead font-semibold`}>
+      {children}
+    </h3>
+  );
 }
 
 function CaseParagraph({ wide, children }: { wide?: boolean; children: ReactNode }) {
-  return <p className={`${textWidth(wide)} text-body`}>{children}</p>;
+  return (
+    <p data-reveal="text" className={`${textWidth(wide)} text-body`}>
+      {children}
+    </p>
+  );
 }
 
 function CaseList({ ordered, wide, children }: { ordered?: boolean; wide?: boolean; children: ReactNode }) {
   const className = `flex ${textWidth(wide)} flex-col gap-2 pl-6 text-body ${ordered ? "list-decimal" : "list-disc"}`;
-  return ordered ? <ol className={className}>{children}</ol> : <ul className={className}>{children}</ul>;
+  // Its points come out one after another on scroll (ScrollReveal).
+  return ordered ? (
+    <ol data-reveal="items" className={className}>
+      {children}
+    </ol>
+  ) : (
+    <ul data-reveal="items" className={className}>
+      {children}
+    </ul>
+  );
 }
 
 function CaseStrong({ children }: { children: ReactNode }) {
@@ -65,20 +87,29 @@ function CaseImage({
     : `(min-width: 1280px) ${Math.min(width, 1280)}px, 100vw`;
   return (
     <figure className="flex flex-col gap-3">
-      {/* Natural size, never wider than the content: small images are not stretched, wide ones scale down.
-          In draft preview the image comes straight from GitHub (a full https address) and loads as is. */}
-      <Image
-        src={src}
-        unoptimized={src.startsWith("https://")}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes={sizes}
-        loading={first ? "eager" : "lazy"}
-        fetchPriority={first ? "high" : undefined}
-        className="h-auto max-w-full rounded-card bg-surface"
-      />
-      {title && <figcaption className="text-caption text-ink-muted">{title}</figcaption>}
+      {/* The frame opens from the top down when it scrolls into view, and the image drifts a little inside it
+          (ScrollReveal); the frame is as big as the image, so the layout doesn't change. */}
+      <div data-reveal="media" className="max-w-full self-start overflow-hidden rounded-card bg-surface">
+        {/* Natural size, never wider than the content: small images are not stretched, wide ones scale down.
+            In draft preview the image comes straight from GitHub (a full https address) and loads as is. */}
+        <Image
+          src={src}
+          unoptimized={src.startsWith("https://")}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes={sizes}
+          loading={first ? "eager" : "lazy"}
+          fetchPriority={first ? "high" : undefined}
+          data-parallax
+          className="block h-auto max-w-full"
+        />
+      </div>
+      {title && (
+        <figcaption data-reveal="text" className="text-caption text-ink-muted">
+          {title}
+        </figcaption>
+      )}
     </figure>
   );
 }

@@ -13,13 +13,15 @@ export function AboutAI({ locale }: { locale: Locale }) {
   return (
     <section id="ai" aria-labelledby="ai-title" className="flex flex-col gap-8 pt-section-48">
       <div className="flex flex-col gap-3">
-        <h2 id="ai-title" className="text-heading">
+        <h2 id="ai-title" data-reveal="title" className="text-heading">
           {ai.title}
         </h2>
-        <p className="max-w-lead text-body md:text-lead">{ai.intro}</p>
+        <p data-reveal="text" className="max-w-lead text-body md:text-lead">
+          {ai.intro}
+        </p>
       </div>
 
-      <ol className="grid gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-5">
+      <ol data-reveal="items" className="grid gap-3 md:grid-cols-2 md:gap-6 xl:grid-cols-5">
         {ai.stages.map((item) => (
           <li key={item.stage} className="flex flex-col gap-3 rounded-card bg-surface p-6">
             {/* Stage as a small pill in `canvas` on the `surface` card, the same shape as the buttons. */}

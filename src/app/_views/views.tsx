@@ -21,6 +21,7 @@ import { Contacts } from "@/components/sections/Contacts";
 import { Hero } from "@/components/sections/Hero";
 import { MoreWork } from "@/components/sections/MoreWork";
 import { WorkList } from "@/components/sections/WorkList";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 /**
  * The site's pages, shared by both languages (docs/i18n.md). The route files are thin: English ones in
@@ -41,13 +42,15 @@ export function homeMetadata(locale: Locale): Metadata {
 
 export function HomeView({ locale }: { locale: Locale }) {
   return (
-    <main className="flex flex-col gap-section-48 pt-8 xl:pt-section-64">
-      <Hero locale={locale} />
-      <Cases locale={locale} />
-      <Areas locale={locale} />
-      <About locale={locale} />
-      <Contacts locale={locale} />
-    </main>
+    <ScrollReveal>
+      <main className="flex flex-col gap-section-48 pt-8 xl:pt-section-64">
+        <Hero locale={locale} />
+        <Cases locale={locale} />
+        <Areas locale={locale} />
+        <About locale={locale} />
+        <Contacts locale={locale} />
+      </main>
+    </ScrollReveal>
   );
 }
 
@@ -60,12 +63,14 @@ export function aboutMetadata(locale: Locale): Metadata {
 
 export function AboutView({ locale }: { locale: Locale }) {
   return (
-    <main className={pageMain}>
-      <AboutStory locale={locale} />
-      <AboutAI locale={locale} />
-      <AboutTestimonials locale={locale} />
-      <AboutCta locale={locale} />
-    </main>
+    <ScrollReveal>
+      <main className={pageMain}>
+        <AboutStory locale={locale} />
+        <AboutAI locale={locale} />
+        <AboutTestimonials locale={locale} />
+        <AboutCta locale={locale} />
+      </main>
+    </ScrollReveal>
   );
 }
 
@@ -78,11 +83,13 @@ export function contactMetadata(locale: Locale): Metadata {
 
 export function ContactView({ locale }: { locale: Locale }) {
   return (
-    <main className={pageMain}>
-      <ContactIntro locale={locale} />
-      {/* The contact channels stand next to the form, inside ContactFormSection. */}
-      <ContactFormSection locale={locale} />
-    </main>
+    <ScrollReveal>
+      <main className={pageMain}>
+        <ContactIntro locale={locale} />
+        {/* The contact channels stand next to the form, inside ContactFormSection. */}
+        <ContactFormSection locale={locale} />
+      </main>
+    </ScrollReveal>
   );
 }
 
@@ -96,9 +103,11 @@ export function workMetadata(locale: Locale): Metadata {
 export async function WorkView({ locale }: { locale: Locale }) {
   const cases = await getPublishedWork(locale);
   return (
-    <main className={pageMain}>
-      <WorkList cases={cases} locale={locale} />
-    </main>
+    <ScrollReveal>
+      <main className={pageMain}>
+        <WorkList cases={cases} locale={locale} />
+      </main>
+    </ScrollReveal>
   );
 }
 
@@ -150,14 +159,16 @@ export async function CaseView({ slug, locale }: { slug: string; locale: Locale 
   const others = (await getPublishedWork(locale)).filter((other) => other.slug !== slug);
 
   return (
-    <main className={pageMain}>
-      <CaseHeader item={item} locale={locale} />
-      <CaseContent
-        content={item.content}
-        imagesAboveHeadings={item.imagesAboveHeadings}
-        label={getDictionary(locale).work.case.content}
-      />
-      <MoreWork cases={others} locale={locale} />
-    </main>
+    <ScrollReveal>
+      <main className={pageMain}>
+        <CaseHeader item={item} locale={locale} />
+        <CaseContent
+          content={item.content}
+          imagesAboveHeadings={item.imagesAboveHeadings}
+          label={getDictionary(locale).work.case.content}
+        />
+        <MoreWork cases={others} locale={locale} />
+      </main>
+    </ScrollReveal>
   );
 }

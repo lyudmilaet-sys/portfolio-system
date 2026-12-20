@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, motion, motionAllowed, SplitText, useGSAP } from "@/app/lib/gsap";
+import { openedTo, revealed } from "./shared";
 
 /**
  * First screen of a page appears in order when the page opens (CLAUDE.md, «Анімації»):
@@ -35,11 +36,19 @@ export function IntroReveal({ children }: { children: ReactNode }) {
       // Already shown (reduced motion or the CSS fallback): leave the page as it is.
       if (getComputedStyle(parts[0]).visibility === "visible") return;
 
+      // Appears once: back on a page seen before (Next.js kept it in memory), the first screen just stands there.
+      if (revealed.has(parts[0])) {
+        gsap.set(parts, { visibility: "visible" });
+        return;
+      }
+
       const mm = gsap.matchMedia();
       mm.add(motionAllowed, () => {
         const find = (role: string) => parts.filter((part) => part.dataset.intro === role);
         const tl = gsap.timeline({
           defaults: { duration: motion.duration, ease: motion.ease },
+          // Counted as seen once it starts moving (not at setup: in development React sets effects up twice).
+          onStart: () => revealed.add(parts[0]),
         });
 
         // The wrappers become visible at once; what is inside starts transparent, so nothing flashes.
@@ -65,12 +74,11 @@ export function IntroReveal({ children }: { children: ReactNode }) {
         const media = find("media");
         if (media.length) {
           // Opens from the top edge down; the rounded corners (rounded-card) stay round throughout.
-          const radius = getComputedStyle(document.documentElement).getPropertyValue("--radius-card").trim();
           tl.fromTo(
             media,
-            { clipPath: `inset(0% 0% 100% 0% round ${radius})` },
+            { clipPath: openedTo("100%") },
             {
-              clipPath: `inset(0% 0% 0% 0% round ${radius})`,
+              clipPath: openedTo("0%"),
               duration: mediaDuration,
               ease: "power2.inOut",
               clearProps: "clipPath",

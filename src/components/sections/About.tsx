@@ -13,10 +13,10 @@ export function About({ locale }: { locale: Locale }) {
   const { about } = getDictionary(locale).home;
   return (
     <section id="about" aria-labelledby="about-title" className="flex flex-col gap-8 pt-section-48">
-      <h2 id="about-title" className="text-heading">
+      <h2 id="about-title" data-reveal="title" className="text-heading">
         {about.title}
       </h2>
-      <div className="flex flex-col gap-8 rounded-card bg-surface p-6 md:p-8">
+      <div data-reveal="block" className="flex flex-col gap-8 rounded-card bg-surface p-6 md:p-8">
         <div className="flex flex-col items-start gap-3 text-body md:text-lead">
           <p>{about.text}</p>
           {/* A text link, not a secondary Button: its `surface` hover would vanish on this card. */}
@@ -28,7 +28,7 @@ export function About({ locale }: { locale: Locale }) {
             </span>
           </Link>
         </div>
-        <dl className="grid gap-3 md:grid-cols-3 md:gap-6">
+        <dl data-reveal="items" className="grid gap-3 md:grid-cols-3 md:gap-6">
           {about.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end gap-2 rounded-card bg-canvas p-6">
               <dt className="text-caption text-ink-muted">{stat.label}</dt>

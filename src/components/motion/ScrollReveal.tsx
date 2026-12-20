@@ -1,0 +1,129 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { gsap, motionAllowed, reveal, ScrollTrigger, SplitText, useGSAP } from "@/app/lib/gsap";
+import { openedTo, revealed } from "./shared";
+
+/**
+ * Everything below the first screen appears as it scrolls into view, element by element, not section by section
+ * (CLAUDE.md, «Анімації»). Wraps a whole page (src/app/_views/views.tsx); the sections only mark their parts:
+ *
+ * - data-reveal="title" — a heading, word by word (copper phrases stay copper);
+ * - data-reveal="text" — a paragraph, link or small block: rises and fades in;
+ * - data-reveal="block" — a card or panel as a whole: the same, as one piece;
+ * - data-reveal="items" — a list or grid: its rows / cards come out one after another;
+ * - data-reveal="line" — a divider (a 1 px `bg-line` element): drawn from left to right;
+ * - data-reveal="media" — a photo frame: opens from the top edge down.
+ * - data-parallax — the image inside a photo frame: drifts a little against the scroll, the whole time it is in view.
+ *
+ * Each element appears once (shared.ts, `revealed`): on return to a page everything already seen stays in place.
+ * Elements that come into view together follow each other with a short pause (reveal.stagger).
+ * No flash: globals.css hides [data-reveal] from the first paint, as for the first screen, and shows it after 3 s
+ * if the script never arrives. With «reduce motion» nothing is hidden and nothing moves.
+ */
+
+type Play = (delay: number) => void;
+
+export function ScrollReveal({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const scope = root.current;
+      if (!scope) return;
+      const mm = gsap.matchMedia();
+
+      mm.add(motionAllowed, () => {
+        const defaults = { duration: reveal.duration, ease: reveal.ease, paused: true };
+        const plays = new Map<Element, Play>();
+
+        // Prepares one element: puts it in its «before» state now and returns how to bring it in later.
+        const prepare = (el: HTMLElement, role: string): Play => {
+          if (role === "title") {
+            const split = SplitText.create(el, { type: "words" });
+            const tween = gsap.from(split.words, {
+              ...defaults,
+              opacity: 0,
+              y: reveal.shift,
+              stagger: { amount: 0.3 },
+              onComplete: () => split.revert(),
+            });
+            return (delay) => tween.delay(delay).restart(true);
+          }
+          if (role === "line") {
+            const tween = gsap.fromTo(
+              el,
+              { scaleX: 0, transformOrigin: "left center" },
+              { ...defaults, scaleX: 1, duration: 0.8, ease: "power2.inOut" },
+            );
+            return (delay) => tween.delay(delay).restart(true);
+          }
+          if (role === "media") {
+            const tween = gsap.fromTo(
+              el,
+              { clipPath: openedTo("100%") },
+              { ...defaults, clipPath: openedTo("0%"), duration: 0.8, ease: "power2.inOut", clearProps: "clipPath" },
+            );
+            return (delay) => tween.delay(delay).restart(true);
+          }
+          // text, block, and each row / card of «items».
+          const tween = gsap.from(el, { ...defaults, opacity: 0, y: reveal.shift });
+          return (delay) => tween.delay(delay).restart(true);
+        };
+
+        gsap.utils.toArray<HTMLElement>("[data-reveal]", scope).forEach((part) => {
+          const role = part.dataset.reveal ?? "text";
+          // Shown by the 3 s CSS fallback before the script arrived: whatever is already on screen stays put.
+          const shownByFallback = getComputedStyle(part).visibility === "visible";
+          gsap.set(part, { visibility: "visible" });
+
+          const elements = role === "items" ? (Array.from(part.children) as HTMLElement[]) : [part];
+          elements.forEach((el) => {
+            const onScreen = el.getBoundingClientRect().top < window.innerHeight;
+            if (revealed.has(el) || (shownByFallback && onScreen)) {
+              revealed.add(el);
+              return;
+            }
+            plays.set(el, prepare(el, role === "items" ? "item" : role));
+          });
+        });
+
+        // One trigger per element; those that enter in the same moment are brought in one after another.
+        if (plays.size > 0) {
+          ScrollTrigger.batch([...plays.keys()], {
+            start: reveal.start,
+            once: true,
+            onEnter: (batch) =>
+              batch.forEach((el, i) => {
+                revealed.add(el);
+                // The queue is capped, so even a long list that enters at once is fully in within ~1.4 s.
+                plays.get(el)?.(Math.min(i, 5) * reveal.stagger);
+              }),
+          });
+        }
+
+        // Photos drift inside their frame while they pass through the window; the frame (overflow-hidden) crops
+        // the edges, so the image is scaled up just enough to never show a gap.
+        gsap.utils.toArray<HTMLElement>("[data-parallax]", scope).forEach((image) => {
+          gsap.fromTo(
+            image,
+            { yPercent: -reveal.parallax, scale: 1 + (reveal.parallax * 2.4) / 100 },
+            {
+              yPercent: reveal.parallax,
+              ease: "none",
+              scrollTrigger: { trigger: image.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        });
+      });
+    },
+    { scope: root },
+  );
+
+  // display: contents — the wrapper adds no box, so the page's layout is unchanged.
+  return (
+    <div ref={root} className="contents">
+      {children}
+    </div>
+  );
+}

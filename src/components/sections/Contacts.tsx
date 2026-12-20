@@ -24,13 +24,17 @@ export function Contacts({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             {/* Label that names the section for recruiters (text-lead, semibold); the call to action below is the large title. */}
-            <h2 id="contacts-title" className="text-lead font-semibold">
+            <h2 id="contacts-title" data-reveal="text" className="text-lead font-semibold">
               {contacts.label}
             </h2>
-            <h3 className="text-heading xl:text-display-tablet">{contacts.title}</h3>
-            <p className="text-body md:text-lead">{contacts.lead}</p>
+            <h3 data-reveal="title" className="text-heading xl:text-display-tablet">
+              {contacts.title}
+            </h3>
+            <p data-reveal="text" className="text-body md:text-lead">
+              {contacts.lead}
+            </p>
           </div>
-          <div className="flex flex-col gap-6">
+          <div data-reveal="items" className="flex flex-col gap-6">
             {contacts.groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-2">
                 <h4 className="text-caption font-medium text-surface">{group.title}</h4>
@@ -56,10 +60,10 @@ export function Contacts({ locale }: { locale: Locale }) {
 
         <div className="flex flex-col gap-6 self-start">
           {/* The card keeps the page colours inside (ink text, accent button). */}
-          <div className="rounded-card bg-surface p-6 text-ink">
+          <div data-reveal="block" className="rounded-card bg-surface p-6 text-ink">
             <ContactForm locale={locale} />
           </div>
-          <p className="text-body">
+          <p data-reveal="text" className="text-body">
             {contacts.moreBefore}
             <Link href={localePath(locale, "/contact")} className={`font-medium ${bandLinkClass}`}>
               {contacts.moreLink} <span aria-hidden="true">→</span>

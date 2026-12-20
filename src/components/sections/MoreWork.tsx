@@ -13,12 +13,14 @@ export function MoreWork({ cases, locale }: { cases: WorkSummary[]; locale: Loca
   if (cases.length === 0) return null;
   const { work, common } = getDictionary(locale);
   return (
-    <section id="more-work" aria-labelledby="more-work-title" className="flex flex-col gap-8 border-t border-line pt-section-48">
+    <section id="more-work" aria-labelledby="more-work-title" className="relative flex flex-col gap-8 pt-section-48">
+      {/* The `line` divider above the section: a 1 px element, so it can be drawn from left to right on scroll. */}
+      <span aria-hidden="true" data-reveal="line" className="absolute inset-x-0 top-0 h-px bg-line" />
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h2 id="more-work-title" className="text-heading">
+        <h2 id="more-work-title" data-reveal="title" className="text-heading">
           {work.case.more}
         </h2>
-        <Link href={localePath(locale, "/work")} className={`font-medium ${textLinkClass}`}>
+        <Link href={localePath(locale, "/work")} data-reveal="text" className={`font-medium ${textLinkClass}`}>
           {common.allWorks}{" "}
           <span aria-hidden="true" className="text-accent">
             →

@@ -30,4 +30,19 @@ export const motion = {
   shift: 24,
 } as const;
 
+/**
+ * Appearing on scroll (src/components/motion/ScrollReveal.tsx): clearly visible, each appearance 0.5–0.8 s.
+ * duration — one element (seconds); shift — how far it rises (px); stagger — the pause between elements that
+ * come into view together (list rows, cards); start — when it starts: its top reaches 88% of the window height;
+ * parallax — how far a photo drifts inside its frame while scrolling past (% of its height, each way).
+ */
+export const reveal = {
+  duration: 0.7,
+  ease: "power3.out",
+  shift: 48,
+  stagger: 0.12,
+  start: "top 88%",
+  parallax: 5,
+} as const;
+
 export { gsap, ScrollTrigger, SplitText, useGSAP };

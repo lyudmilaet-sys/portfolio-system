@@ -36,10 +36,10 @@ export function AboutTestimonials({ locale }: { locale: Locale }) {
   const columns = testimonials.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
   return (
     <section id="testimonials" aria-labelledby="testimonials-title" className="flex flex-col gap-8 pt-section-48">
-      <h2 id="testimonials-title" className="text-heading">
+      <h2 id="testimonials-title" data-reveal="title" className="text-heading">
         {text.title}
       </h2>
-      <ul className={`grid gap-3 md:gap-6 ${columns}`}>
+      <ul data-reveal="items" className={`grid gap-3 md:gap-6 ${columns}`}>
         {testimonials.map((item, index) => (
           <li key={index} className="flex">
             <figure className="flex flex-1 flex-col gap-6 rounded-card border border-line p-6 md:p-8">

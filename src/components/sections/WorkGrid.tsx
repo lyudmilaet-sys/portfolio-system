@@ -14,7 +14,7 @@ function details(item: WorkSummary) {
  */
 export function WorkGrid({ cases, locale }: { cases: WorkSummary[]; locale: Locale }) {
   return (
-    <ul className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+    <ul data-reveal="items" className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
       {cases.map((item) => (
         <li key={item.slug}>
           <WorkCard

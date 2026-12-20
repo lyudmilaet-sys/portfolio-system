@@ -48,7 +48,7 @@ export function ContactChannels({ text, newTab }: { text: Dictionary["contact"][
       <h3 id="contact-channels-title" className="sr-only">
         {text.title}
       </h3>
-      <ul className="flex flex-col gap-6">
+      <ul data-reveal="items" className="flex flex-col gap-6">
         {/* The button stays next to the address at its own width; it only moves under it if a line is too narrow. */}
         <li className="flex flex-wrap items-center gap-2 md:gap-3">
           <a href={`mailto:${email}`} className={channelLinkClass}>

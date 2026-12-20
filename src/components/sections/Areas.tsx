@@ -10,7 +10,9 @@ export function Areas({ locale }: { locale: Locale }) {
       <h2 id="areas-title" className="sr-only">
         {areas.title}
       </h2>
-      <Marquee items={areas.items} label={areas.label} pauseLabel={areas.pause} playLabel={areas.play} />
+      <div data-reveal="block">
+        <Marquee items={areas.items} label={areas.label} pauseLabel={areas.pause} playLabel={areas.play} />
+      </div>
     </section>
   );
 }

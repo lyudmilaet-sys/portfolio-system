@@ -47,6 +47,8 @@ export function Hero({ locale }: { locale: Locale }) {
               fill
               preload
               sizes="(min-width: 1024px) 320px, 100vw"
+              // Drifts a little inside the frame on scroll (ScrollReveal).
+              data-parallax
               className="object-cover"
             />
           </div>

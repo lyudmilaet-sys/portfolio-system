@@ -30,7 +30,7 @@ export async function Cases({ locale }: { locale: Locale }) {
       <h2 id="cases-title" className="sr-only">
         {home.cases.title}
       </h2>
-      <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal="items" className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {cases.map((item) => {
           const text = home.cases.items[item.slug];
           return (
@@ -46,7 +46,7 @@ export async function Cases({ locale }: { locale: Locale }) {
           );
         })}
       </ul>
-      <Link href={localePath(locale, "/work")} className={`self-start font-medium ${textLinkClass}`}>
+      <Link href={localePath(locale, "/work")} data-reveal="text" className={`self-start font-medium ${textLinkClass}`}>
         {common.allWorks}{" "}
         <span aria-hidden="true" className="text-accent">
           →

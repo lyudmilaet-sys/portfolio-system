@@ -62,17 +62,24 @@ export function AboutStory({ locale }: { locale: Locale }) {
                 fill
                 sizes="(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw"
                 placeholder="blur"
+                // Drifts a little inside the frame on scroll (ScrollReveal).
+                data-parallax
                 // Landscape shot: keep the left part, where Liudmyla stands, in the portrait frame.
                 className="object-cover object-left"
               />
             </div>
           </div>
 
-          <ol className="flex flex-1 flex-col self-start border-b border-line">
-            {steps.map((step) => (
-              <li key={step.label} className="grid gap-2 border-t border-line py-6 md:grid-cols-4 md:gap-6">
+          {/* The `line` dividers are 1 px elements, not borders, so they can be drawn from left to right on scroll. */}
+          <ol data-reveal="items" className="flex flex-1 flex-col self-start">
+            {steps.map((step, index) => (
+              <li key={step.label} className="relative grid gap-2 py-6 md:grid-cols-4 md:gap-6">
+                <span aria-hidden="true" data-reveal="line" className="absolute inset-x-0 top-0 h-px bg-line" />
                 <h2 className="text-body font-medium text-ink-muted">{step.label}</h2>
                 <p className="text-body md:col-span-3 md:text-lead">{step.text}</p>
+                {index === steps.length - 1 && (
+                  <span aria-hidden="true" data-reveal="line" className="absolute inset-x-0 bottom-0 h-px bg-line" />
+                )}
               </li>
             ))}
           </ol>

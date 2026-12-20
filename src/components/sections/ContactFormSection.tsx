@@ -17,12 +17,12 @@ export function ContactFormSection({ locale }: { locale: Locale }) {
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-section-96">
         <div className="flex flex-col gap-8">
           {/* «write to me» in copper (highlight), like the key phrases in the hero and the About thesis (Dec 17, 2026). */}
-          <h2 id="contact-form-title" className="text-heading xl:text-display-tablet">
+          <h2 id="contact-form-title" data-reveal="title" className="text-heading xl:text-display-tablet">
             <Rich text={contact.formTitle} />
           </h2>
           <ContactChannels text={contact.channels} newTab={common.newTab} />
         </div>
-        <div className="self-start rounded-card bg-surface p-6">
+        <div data-reveal="block" className="self-start rounded-card bg-surface p-6">
           <ContactForm locale={locale} />
         </div>
       </div>

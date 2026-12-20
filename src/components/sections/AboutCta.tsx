@@ -12,9 +12,12 @@ export function AboutCta({ locale }: { locale: Locale }) {
   const { cta } = getDictionary(locale).about;
   return (
     <section id="next" aria-labelledby="next-title" className="pt-section-48">
-      <div className="flex flex-col items-start gap-6 rounded-card bg-surface p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+      <div
+        data-reveal="block"
+        className="flex flex-col items-start gap-6 rounded-card bg-surface p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
+      >
         <div className="flex flex-col gap-3">
-          <h2 id="next-title" className="text-heading">
+          <h2 id="next-title" data-reveal="title" className="text-heading">
             {cta.title}
           </h2>
           <p className="text-body md:text-lead">{cta.text}</p>
