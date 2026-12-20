@@ -51,10 +51,10 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disable
   ref?: Ref<HTMLButtonElement>;
 };
 
-// outline-ink stays on all the time (invisible without a width), so transition-colors
-// doesn't animate the focus ring colour.
+// outline-ink stays on all the time (invisible without a width), so the transition doesn't animate the focus
+// ring colour. One soft 200 ms transition for colour and the press (scale), ease-out: no sudden jumps.
 const base =
-  "inline-flex items-center justify-center rounded-control font-sans outline-ink transition-colors " +
+  "inline-flex items-center justify-center rounded-control font-sans outline-ink transition duration-200 ease-out " +
   "focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const sizes: Record<ButtonSize, string> = {
@@ -63,10 +63,12 @@ const sizes: Record<ButtonSize, string> = {
 };
 
 // The secondary border is an inset ring, so it doesn't change the button size:
-// both variants have the same height.
+// both variants have the same height. Keyboard focus takes the hover colour too; a press shrinks the button a
+// little (only when motion is allowed). The disabled look has none of these.
+const press = "motion-safe:active:scale-97";
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-canvas hover:bg-ink cursor-pointer",
-  secondary: "ring-2 ring-inset ring-ink-muted text-accent hover:bg-surface cursor-pointer",
+  primary: `bg-accent text-canvas hover:bg-ink focus-visible:bg-ink active:bg-ink ${press} cursor-pointer`,
+  secondary: `ring-2 ring-inset ring-ink-muted text-accent hover:bg-surface focus-visible:bg-surface active:bg-surface ${press} cursor-pointer`,
 };
 
 // The button itself and, with a disabledReason, the wrapper that holds it and the reason.

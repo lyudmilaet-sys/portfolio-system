@@ -50,11 +50,11 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-6 rounded-card outline-ink focus-visible:outline-2 focus-visible:outline-offset-4"
+      className="group flex flex-col gap-6 rounded-card outline-ink transition-transform duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:active:scale-98"
     >
       {/* Pocket: back wall → sheet with the mockup → front wall on top. */}
       <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
-        <div className="absolute inset-x-sheet-inset top-4 bottom-4 overflow-hidden rounded-sheet bg-canvas transition-transform motion-safe:group-hover:-translate-y-3 motion-safe:group-focus-visible:-translate-y-3">
+        <div className="absolute inset-x-sheet-inset top-4 bottom-4 overflow-hidden rounded-sheet bg-canvas transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-3 motion-safe:group-focus-visible:-translate-y-3">
           {/* Real width and height from the file; the sheet crops any proportion to its top part. */}
           {image && (
             <Image
@@ -70,7 +70,7 @@ export function WorkCard({
         <div className="absolute inset-x-0 bottom-0 h-pocket-front rounded-t-pocket rounded-b-card bg-surface" />
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-lead font-semibold text-ink transition-colors group-hover:text-accent group-hover:underline">
+        <span className="text-lead font-semibold text-ink transition-colors duration-200 ease-out group-hover:text-accent group-hover:underline group-focus-visible:text-accent group-focus-visible:underline">
           {title}
         </span>
         {details && <span className="text-caption font-medium text-ink-muted">{details}</span>}

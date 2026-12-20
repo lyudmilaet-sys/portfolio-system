@@ -21,14 +21,14 @@ export type FormFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id"> &
   id?: string;
 };
 
-// outline-ink stays on all the time (invisible without a width), so transition-colors
-// doesn't animate the focus ring colour.
+// outline-ink stays on all the time (invisible without a width), so transition-colors doesn't animate the focus
+// ring colour; the border colour changes softly, 200 ms ease-out.
 const fieldBase =
-  "w-full border-2 px-6 py-3 font-sans text-body outline-ink transition-colors " +
+  "w-full border-2 px-6 py-3 font-sans text-body outline-ink transition-colors duration-200 ease-out " +
   "placeholder:text-ink-muted focus:outline-2 focus:outline-offset-2";
 
 const fieldStates = {
-  default: "bg-canvas text-ink border-ink-muted hover:border-ink",
+  default: "bg-canvas text-ink border-ink-muted hover:border-ink focus:border-ink",
   error: "bg-canvas text-ink border-danger",
   disabled: "bg-surface text-ink-muted border-surface cursor-not-allowed",
 };
