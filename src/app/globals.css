@@ -114,9 +114,11 @@
   }
 }
 
-/* Pauses any animation: Marquee's Pause button, hover and keyboard focus (WCAG 2.2.2). */
+/* Pauses any animation: Marquee's Pause button, hover and keyboard focus (WCAG 2.2.2).
+   !important: the `animation` shorthand of animate-* (e.g. motion-safe:animate-marquee) comes later in the CSS and
+   resets the play state to running, so without it the Pause button changed its label but the strip kept moving. */
 @utility animation-paused {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 /*

@@ -12,10 +12,14 @@ export const shown = { opacity: 1, y: 0 };
  * in, such a transition would smooth each of its steps, and an entrance could read a half-way value and stop there
  * (the CTA buttons stayed invisible). So the CSS transition is off while the element enters; the returned function
  * puts it back.
+ *
+ * It also removes what GSAP left on the element for the rise: inline `transform` and `translate / rotate / scale: none`.
+ * Those would override the button's own press (`motion-safe:active:scale-97`), so the first-screen buttons didn't
+ * shrink when pressed. The entrance has ended in place by then, so nothing moves.
  */
 export function withoutCssTransitions(targets: Element[]) {
   gsap.set(targets, { transition: "none" });
-  return () => void gsap.set(targets, { clearProps: "transition" });
+  return () => void gsap.set(targets, { clearProps: "transition,transform,translate,rotate,scale" });
 }
 
 /** The card corner radius (rounded-card token), so a photo opening with clip-path keeps its rounded corners. */
