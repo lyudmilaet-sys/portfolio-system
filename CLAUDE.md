@@ -106,7 +106,7 @@
 
 ## Анімації (GSAP)
 
-Анімації сайту робимо на **GSAP** (пакети `gsap` і `@gsap/react`, плагін ScrollTrigger), не на інших бібліотеках. Підказки — скіли `gsap-react`, `gsap-scrolltrigger`, `gsap-core`, `gsap-timeline`, `gsap-performance` (`.claude/skills/`). Простий рух при наведенні й фокусі (колір, висування аркуша) лишається на класах Tailwind (`transition-*`, `motion-safe:`).
+Анімації сайту робимо на **GSAP** (пакети `gsap` і `@gsap/react`, плагін ScrollTrigger), не на інших бібліотеках. **Перед будь-якою зміною руху читай скіл проєкту `site-motion`** (`.claude/skills/site-motion/SKILL.md`): у ньому всі наші правила руху разом — де код і `"use client"`, `data-intro` / `data-reveal`, сітка кейсів, мікровзаємодії на Tailwind, перехід через ViewTransition, «зменшити рух», тривалості, правило «після переходу й повернення всі блоки видно» і як це перевіряти. Підказки щодо самого GSAP — офіційні скіли `gsap-react`, `gsap-scrolltrigger`, `gsap-core`, `gsap-timeline`, `gsap-performance` (`.claude/skills/`). Простий рух при наведенні й фокусі (колір, висування аркуша) лишається на класах Tailwind (`transition-*`, `motion-safe:`).
 
 - **Підключення — лише `src/app/lib/gsap.ts`:** реєструє `useGSAP` і `ScrollTrigger`, експортує `gsap`, `ScrollTrigger`, `SplitText`, `useGSAP` і `motionModes`. Імпортувати звідти, не з `"gsap"` напряму.
 - **Код анімацій — клієнтські компоненти в `src/components/motion/`** (`"use client"`, одна анімація — один файл, наприклад обгортка «поява при скролі» чи «картки по черзі»). Секції лишаються серверними: вони лише обгортають свій вміст таким компонентом. GSAP не викликати в секціях, видах сторінок і компонентах системи напряму.
