@@ -18,7 +18,8 @@ export type MarqueeProps = {
 
 /**
  * Біжучий рядок: список напрямів, що повільно їде по колу справа наліво.
- * Зупиняється кнопкою Pause, наведенням миші й фокусом клавіатури. Для тих, хто вимкнув рух
+ * Зупиняється кнопкою Pause і, поки миша над самим рядком, наведенням. Наведення й фокус на кнопці рядок
+ * не зупиняють, тож він завжди відповідає написові на кнопці. Для тих, хто вимкнув рух
  * у системі, рядок не рухається: пункти стоять кількома рядками, кнопки немає.
  */
 export function Marquee({
@@ -52,12 +53,14 @@ export function Marquee({
   );
 
   return (
-    <div className="group flex items-center gap-6 border-y border-line py-6">
-      <div className="min-w-0 flex-1 overflow-hidden">
+    <div className="flex items-center gap-6 border-y border-line py-6">
+      {/* Hover pauses only the strip itself, not the button: the mouse and focus stay on the button after a
+          click, so pausing on them made Play do nothing (the label said Pause while the strip stood still). */}
+      <div className="group min-w-0 flex-1 overflow-hidden">
         <div
           className={
             "flex w-max text-lead md:text-heading motion-safe:animate-marquee motion-reduce:w-auto " +
-            "group-hover:animation-paused group-focus-within:animation-paused" +
+            "group-hover:animation-paused" +
             (paused ? " animation-paused" : "")
           }
         >
