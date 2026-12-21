@@ -15,6 +15,7 @@ const meta = {
 - \`items\` — пункти рядка (обов'язковий). Між пунктами — крапка \`·\`.
 - \`label\` — назва списку для скрінрідера, за замовчуванням «Areas of work».
 - \`defaultPaused\` — рядок стоїть одразу після завантаження, за замовчуванням \`false\`.
+- \`on\` — фон, на якому стоїть рядок (сам фон малює секція): \`canvas\` — сторінка, лінії \`line\` зверху й знизу, відступ \`py-6\` (за замовчуванням); \`surface\` — світла смуга без ліній, текст \`ink\`, крапки \`ink-muted\`, відступ \`py-8\`; \`accent\` — смуга \`accent\` без ліній, текст \`canvas\` (5,83:1), крапки \`surface\` (4,86:1), відступ \`py-8\`. Кнопка Pause / Play отримує той самий \`on\` (див. Button).
 - \`pauseLabel\` / \`playLabel\` — тексти кнопки мовою сторінки, за замовчуванням «Pause» / «Play»; на \`/de\` — «Pause» / «Abspielen».
 
 **Стани**
@@ -40,6 +41,7 @@ import { Marquee } from "@/components/Marquee/Marquee";
     },
   },
   argTypes: {
+    on: { control: "select", options: ["canvas", "surface", "accent"], description: "Фон під рядком; в історії його малює обгортка." },
     items: { control: "object" },
     label: { control: "text" },
     defaultPaused: { control: "boolean" },
@@ -66,13 +68,21 @@ import { Marquee } from "@/components/Marquee/Marquee";
     defaultPaused: false,
     pauseLabel: "Pause",
     playLabel: "Play",
+    on: "canvas",
   },
 } satisfies Meta<typeof Marquee>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// The background the strip stands on: on the site the section draws it across the window width.
+const backgrounds = { canvas: "", surface: "bg-surface px-6", accent: "bg-accent px-6" } as const;
+
 // key: a new defaultPaused from Controls restarts the component with that state.
 export const Playground: Story = {
-  render: (args) => <Marquee key={String(args.defaultPaused)} {...args} />,
+  render: (args) => (
+    <div className={backgrounds[args.on ?? "canvas"]}>
+      <Marquee key={String(args.defaultPaused)} {...args} />
+    </div>
+  ),
 };

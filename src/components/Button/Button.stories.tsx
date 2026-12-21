@@ -17,6 +17,7 @@ const description = `
 | \`download\` | boolean \\| текст | — | лише з \`href\`: завантажити файл (атрибут \`download\`); рядок — назва файлу |
 | \`disabled\` | boolean | \`false\` | вимикає кнопку через \`aria-disabled\`; вимкнена кнопка завжди \`<button>\`, навіть із \`href\` |
 | \`disabledReason\` | текст | — | пояснення під вимкненою кнопкою, зв'язане через \`aria-describedby\` |
+| \`on\` | \`canvas\` \\| \`surface\` \\| \`accent\` | \`canvas\` | фон під кнопкою, лише для \`secondary\`: сторінка, світла смуга чи смуга \`accent\` |
 | \`fullWidth\` | \`auto\` \\| \`mobile\` \\| \`always\` | \`auto\` | ширина: за текстом; на всю ширину лише на телефоні (до \`md\`); завжди на всю ширину |
 | \`type\` | \`button\` \\| \`submit\` \\| \`reset\` | \`button\` | тип кнопки у формі |
 
@@ -30,6 +31,11 @@ const description = `
 За виглядом:
 - **primary** — заливка \`accent\`, текст \`canvas\` (контраст 5,83:1).
 - **secondary** — без заливки, межа \`ink-muted\` (5,84:1 до \`canvas\`), текст \`accent\` (5,83:1).
+
+### Фон під кнопкою (\`on\`, лише secondary)
+- **canvas** (за замовчуванням) — сторінка; наведення й фокус заливають \`surface\`.
+- **surface** — світла смуга (біжучий рядок на \`surface\`); межа й текст ті самі (текст \`accent\` 4,84:1 до \`surface\`), а наведення й фокус заливають \`canvas\`, бо \`surface\` злилося б із фоном.
+- **accent** — смуга \`accent\` (біжучий рядок на \`accent\`); межа й текст \`canvas\` (5,83:1), наведення, фокус і натискання — заливка \`canvas\` з текстом \`accent\` (5,81:1), контур фокусу \`canvas\`, як у посилань на смузі. \`primary\` на \`accent\` не ставити: вона зливається з фоном.
 
 ### Розміри
 - **md** — текст \`text-button\`, відступи \`px-6 py-4\`. Розмір макета першого екрана.
@@ -94,6 +100,7 @@ const meta = {
     href: { control: "text", description: "Порожньо — `<button>`; з адресою — посилання `<a>`." },
     download: { control: "boolean" },
     fullWidth: { control: "select", options: ["auto", "mobile", "always"] },
+    on: { control: "select", options: ["canvas", "surface", "accent"], description: "Фон під кнопкою (лише secondary); в історії його малює обгортка." },
   },
   args: {
     children: "View case studies",
@@ -104,10 +111,20 @@ const meta = {
     href: "",
     download: false,
     fullWidth: "auto",
+    on: "canvas",
   },
 } satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+// The background the button stands on (on): in the story the wrapper draws it, on the site the section does.
+const backgrounds = { canvas: "", surface: "bg-surface p-6", accent: "bg-accent p-6" } as const;
+
+export const Playground: Story = {
+  render: (args) => (
+    <div className={`inline-flex ${backgrounds[args.on ?? "canvas"]}`}>
+      <Button {...args} />
+    </div>
+  ),
+};

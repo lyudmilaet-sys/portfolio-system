@@ -13,6 +13,8 @@ import {
 export type ButtonVariant = "primary" | "secondary";
 export type ButtonSize = "md" | "lg";
 export type ButtonWidth = "auto" | "mobile" | "always";
+/** Фон, на якому стоїть кнопка: сторінка, світла смуга чи смуга `accent`. */
+export type ButtonBackground = "canvas" | "surface" | "accent";
 
 export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
   /** Текст кнопки. Коротка дія дієсловом: «View case studies», «Download CV». */
@@ -47,14 +49,20 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disable
    * `always` — завжди на всю ширину контейнера.
    */
   fullWidth?: ButtonWidth;
+  /**
+   * Фон під кнопкою (лише для `secondary`): `canvas` — сторінка (за замовчуванням); `surface` — світла смуга,
+   * наведення заливає `canvas`, бо `surface` злилося б із фоном; `accent` — смуга `accent`: межа, текст і контур
+   * фокусу `canvas`, наведення — заливка `canvas` з текстом `accent`. `primary` ставити лише на `canvas` чи `surface`.
+   */
+  on?: ButtonBackground;
   /** Посилання на сам елемент (`<button>` або `<a>`), наприклад щоб повернути на нього фокус. */
   ref?: Ref<HTMLButtonElement>;
 };
 
-// outline-ink stays on all the time (invisible without a width), so the transition doesn't animate the focus
-// ring colour. One soft 200 ms transition for colour and the press (scale), ease-out: no sudden jumps.
+// The focus ring colour (outline-ink, outline-canvas on accent) stays on all the time (invisible without a width),
+// so the transition doesn't animate it. One soft 200 ms transition for colour and the press (scale), ease-out.
 const base =
-  "inline-flex items-center justify-center rounded-control font-sans outline-ink transition duration-200 ease-out " +
+  "inline-flex items-center justify-center rounded-control font-sans transition duration-200 ease-out " +
   "focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const sizes: Record<ButtonSize, string> = {
@@ -66,9 +74,14 @@ const sizes: Record<ButtonSize, string> = {
 // both variants have the same height. Keyboard focus takes the hover colour too; a press shrinks the button a
 // little (only when motion is allowed). The disabled look has none of these.
 const press = "motion-safe:active:scale-97";
-const variants: Record<ButtonVariant, string> = {
-  primary: `bg-accent text-canvas hover:bg-ink focus-visible:bg-ink active:bg-ink ${press} cursor-pointer`,
-  secondary: `ring-2 ring-inset ring-ink-muted text-accent hover:bg-surface focus-visible:bg-surface active:bg-surface ${press} cursor-pointer`,
+const primary = `outline-ink bg-accent text-canvas hover:bg-ink focus-visible:bg-ink active:bg-ink ${press} cursor-pointer`;
+// secondary by the background it stands on (on): the hover fill must differ from that background.
+const secondary: Record<ButtonBackground, string> = {
+  canvas: `outline-ink ring-2 ring-inset ring-ink-muted text-accent hover:bg-surface focus-visible:bg-surface active:bg-surface ${press} cursor-pointer`,
+  surface: `outline-ink ring-2 ring-inset ring-ink-muted text-accent hover:bg-canvas focus-visible:bg-canvas active:bg-canvas ${press} cursor-pointer`,
+  accent:
+    `outline-canvas ring-2 ring-inset ring-canvas text-canvas hover:bg-canvas hover:text-accent ` +
+    `focus-visible:bg-canvas focus-visible:text-accent active:bg-canvas active:text-accent ${press} cursor-pointer`,
 };
 
 // The button itself and, with a disabledReason, the wrapper that holds it and the reason.
@@ -78,14 +91,12 @@ const widths: Record<ButtonWidth, { button: string; wrapper: string }> = {
   always: { button: "w-full", wrapper: "flex w-full" },
 };
 
-const disabledVariants: Record<ButtonVariant, string> = {
-  primary: "bg-surface text-ink-muted cursor-not-allowed",
-  secondary: "bg-surface text-ink-muted cursor-not-allowed",
-};
+const disabledLook = "outline-ink bg-surface text-ink-muted cursor-not-allowed";
 
 /**
  * Кнопка дизайн-системи: одна дія на сайті-портфоліо.
- * Два варіанти (`primary`, `secondary`), два розміри (`md`, `lg`), кути `rounded-control`.
+ * Два варіанти (`primary`, `secondary`), два розміри (`md`, `lg`), кути `rounded-control`;
+ * `secondary` підлаштовується під фон, на якому стоїть (`on`: `canvas`, `surface`, `accent`).
  * З `href` — посилання з виглядом кнопки. Вимкнений стан — через `aria-disabled`, з поясненням під кнопкою.
  */
 export function Button({
@@ -97,6 +108,7 @@ export function Button({
   disabled = false,
   disabledReason,
   fullWidth = "auto",
+  on = "canvas",
   type = "button",
   className,
   onClick,
@@ -112,7 +124,7 @@ export function Button({
     base,
     sizes[size],
     widths[fullWidth].button,
-    disabled ? disabledVariants[variant] : variants[variant],
+    disabled ? disabledLook : variant === "primary" ? primary : secondary[on],
     className,
   ]
     .filter(Boolean)
