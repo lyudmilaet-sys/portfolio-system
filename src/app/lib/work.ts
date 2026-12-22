@@ -58,6 +58,15 @@ function applyContentCacheLife() {
   else cacheLife("max");
 }
 
+/**
+ * Stops the page when the case files can't be found at all (they didn't reach the server, see
+ * outputFileTracingIncludes in next.config.ts). An error during a refresh keeps the last good page on the
+ * site; an empty list would replace it with «no cases yet» and turn the case pages into 404.
+ */
+function assertContentFound(files: readonly unknown[]) {
+  if (files.length === 0) throw new Error("No case files in src/content/work: the folder is empty or missing on the server");
+}
+
 /** Finds an image by its site path (such as /images/work/old-lion-book-app/hero.webp) and reads its size. */
 type ImageSource = (src: string) => Promise<WorkImage>;
 
@@ -144,7 +153,9 @@ async function toSummary(slug: string, { entry, german }: Localized, images: Ima
 export async function getPublishedWork(locale: Locale): Promise<WorkSummary[]> {
   "use cache";
   applyContentCacheLife();
-  const entries = (await reader.collections.work.all()).filter(({ entry }) => !entry.draft);
+  const all = await reader.collections.work.all();
+  assertContentFound(all);
+  const entries = all.filter(({ entry }) => !entry.draft);
   const german =
     locale === "de" ? new Map((await reader.collections.workDe.all()).map(({ slug, entry }) => [slug, entry])) : null;
   const localized = entries.flatMap(({ slug, entry }): (Localized & { slug: string })[] => {
@@ -224,6 +235,7 @@ export async function getPublishedCase(slug: string, locale: Locale): Promise<Wo
   "use cache";
   applyContentCacheLife();
   const entry = await reader.collections.work.read(slug);
+  if (!entry) assertContentFound(await reader.collections.work.list());
   if (!entry || entry.draft) return null;
   if (locale === "en") return toCase(slug, { entry, german: null }, localImage);
   const german = await reader.collections.workDe.read(slug);
