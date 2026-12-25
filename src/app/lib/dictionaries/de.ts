@@ -160,7 +160,43 @@ export const de: Dictionary = {
         { stage: "Code", tool: "KI-gestützter Code", text: "Mit KI schreibe ich auch Code, obwohl ich keine professionelle Entwicklerin bin." },
       ],
     },
-    testimonials: { title: "Was andere sagen" },
+    testimonials: {
+      title: "Was andere sagen",
+      /** Shown under a quote that is a translation. The originals: docs/copy.md, «Відгуки». */
+      translated: "Aus dem Ukrainischen übersetzt",
+      items: [
+        {
+          name: "Olya Khodakovska",
+          role: "Head of E-Commerce, Verlag Old Lion",
+          translated: true,
+          quote: [
+            "Die Arbeit (Book Mobile App) ist gut strukturiert und hat eine durchdachte Logik. Sie ist lebendig und dynamisch und hat mir gefallen. Besonders gefallen haben mir diese Punkte:",
+            [
+              "Das Banner auf der Startseite zieht sofort die Aufmerksamkeit auf sich, eine sehr gelungene Lösung.",
+              "Die Idee mit dem „Buch der Woche“ ist toll. Das ist eine gute Möglichkeit, ein bestimmtes Buch zu bewerben, und vielleicht nutzen wir etwas Ähnliches auf der neuen Website.",
+              "Die Farbe ist recht mutig, wirkt in der App aber stimmig.",
+            ],
+          ],
+        },
+        {
+          name: "Kyrylo Tarasenko",
+          role: "Design-Mentor, GoIT",
+          // The author's own words, in English on both pages.
+          lang: "en",
+          quote: [
+            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The project involved many iterations, and Liudmyla worked through the feedback consistently to bring the design to a cohesive result. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
+          ],
+        },
+        {
+          name: "Liliia Pipiia",
+          role: "Mentorin, GoIT",
+          translated: true,
+          quote: [
+            "Während der Ausbildung haben Sie Verantwortungsbewusstsein, Sorgfalt im Detail und den aufrichtigen Wunsch gezeigt, sich weiterzuentwickeln. Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die Ihre Fähigkeiten im Design und in der Arbeit mit KI zeigt. Es war mir eine große Freude, Ihre Mentorin zu sein und Ihre berufliche Entwicklung zu verfolgen!",
+          ],
+        },
+      ],
+    },
     cta: {
       title: "Offen für Vollzeitstellen ab Januar 2027",
       text: "Remote oder hybrid, offen für internationale Stellen.",

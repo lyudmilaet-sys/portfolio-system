@@ -10,6 +10,18 @@
 /** Text with phrases in copper: «I design … <people like> …». */
 export type RichText = (string | { highlight: string })[];
 
+/** A quote on the About page. */
+export type Testimonial = {
+  name: string;
+  role: string;
+  /** Language of the quote when it differs from the page's, for screen readers. */
+  lang?: string;
+  /** The quote is a translation and gets the «Translated from Ukrainian» note. */
+  translated?: boolean;
+  /** Parts of the quote: a string is a paragraph, a list of strings is a bulleted list. */
+  quote: (string | string[])[];
+};
+
 export const en = {
   site: {
     title: "Liudmyla Khlystun | UX/UI Designer",
@@ -170,7 +182,41 @@ export const en = {
         { stage: "Code", tool: "AI-assisted code", text: "I also build code with AI, though I’m not a professional developer." },
       ],
     },
-    testimonials: { title: "What people say" },
+    testimonials: {
+      title: "What people say",
+      /** Shown under a quote that is a translation. The originals: docs/copy.md, «Відгуки». */
+      translated: "Translated from Ukrainian",
+      items: [
+        {
+          name: "Olya Khodakovska",
+          role: "Head of E-commerce, Old Lion Publishing House",
+          translated: true,
+          quote: [
+            "The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it. I especially liked these points:",
+            [
+              "The banner on the home screen catches the eye straight away; it’s a very good solution.",
+              "The “Book of the Week” idea is great. It’s a good way to promote a particular book, and we may use something similar on the new website.",
+              "The colour is quite bold, but it looks natural in the app.",
+            ],
+          ],
+        },
+        {
+          name: "Kyrylo Tarasenko",
+          role: "Design Mentor, GoIT",
+          quote: [
+            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The project involved many iterations, and Liudmyla worked through the feedback consistently to bring the design to a cohesive result. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
+          ],
+        },
+        {
+          name: "Liliia Pipiia",
+          role: "Mentor, GoIT",
+          translated: true,
+          quote: [
+            "During your studies, you showed responsibility, attention to detail and a genuine desire to grow. You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates your skills in design and in working with AI. It was a real pleasure to be your mentor and to watch your professional growth!",
+          ],
+        },
+      ] as Testimonial[],
+    },
     cta: {
       title: "Open to full-time roles from January 2027",
       text: "Remote or hybrid, open to international opportunities.",

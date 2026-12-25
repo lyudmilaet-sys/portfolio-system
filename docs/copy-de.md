@@ -119,11 +119,17 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 | Назви етапів | Research · Interfaces · Illustrations · Motion · Code | Recherche · Interfaces · Illustrationen · Motion · Code |
 | Інструмент для коду | AI-assisted code | KI-gestützter Code |
 | Заголовок відгуків | What people say | Was andere sagen |
+| Посада — Olya Khodakovska | Head of E-commerce, Old Lion Publishing House | Head of E-Commerce, Verlag Old Lion |
+| Посада — Kyrylo Tarasenko | Design Mentor, GoIT | Design-Mentor, GoIT |
+| Посада — Liliia Pipiia | Mentor, GoIT | Mentorin, GoIT |
+| Позначка перекладу | Translated from Ukrainian | Aus dem Ukrainischen übersetzt |
+| Відгук — Olya Khodakovska | The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it. I especially liked these points: — The banner on the home screen catches the eye straight away; it’s a very good solution. — The “Book of the Week” idea is great. It’s a good way to promote a particular book, and we may use something similar on the new website. — The colour is quite bold, but it looks natural in the app. | Die Arbeit (Book Mobile App) ist gut strukturiert und hat eine durchdachte Logik. Sie ist lebendig und dynamisch und hat mir gefallen. Besonders gefallen haben mir diese Punkte: — Das Banner auf der Startseite zieht sofort die Aufmerksamkeit auf sich, eine sehr gelungene Lösung. — Die Idee mit dem „Buch der Woche“ ist toll. Das ist eine gute Möglichkeit, ein bestimmtes Buch zu bewerben, und vielleicht nutzen wir etwas Ähnliches auf der neuen Website. — Die Farbe ist recht mutig, wirkt in der App aber stimmig. |
+| Відгук — Liliia Pipiia | During your studies, you showed responsibility, attention to detail and a genuine desire to grow. You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates your skills in design and in working with AI. It was a real pleasure to be your mentor and to watch your professional growth! | Während der Ausbildung haben Sie Verantwortungsbewusstsein, Sorgfalt im Detail und den aufrichtigen Wunsch gezeigt, sich weiterzuentwickeln. Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die Ihre Fähigkeiten im Design und in der Arbeit mit KI zeigt. Es war mir eine große Freude, Ihre Mentorin zu sein und Ihre berufliche Entwicklung zu verfolgen! |
 | Заклик | Open to full-time roles from January 2027 | Offen für Vollzeitstellen ab Januar 2027 |
 | Рядок | Remote or hybrid, open to international opportunities. | Remote oder hybrid, offen für internationale Stellen. |
 | Кнопка | Get in touch | Kontakt aufnehmen |
 
-Відгуки самі — мовою оригіналу, коли будуть тексти й згода авторів; перекладати цитати без згоди автора не варто.
+Два українські відгуки перекладено з оригіналу ([copy.md](copy.md)) з позначкою (рішення Liudmyla, Dec 25, 2026; згоду авторів питає Liudmyla). Відгук Kyrylo Tarasenko — англійською, як в оригіналі.
 
 ## Сторінка Contact (`/de/contact`)
 
