@@ -11,8 +11,9 @@ import { textLinkClass } from "./links";
  * and the page reserves its space before the image loads.
  */
 
-// `wide`: in a case whose sections open with an image, the text runs the full width of that image.
-const textWidth = (wide?: boolean) => (wide ? "w-full" : "max-w-lead");
+// Never wider than `max-w-lead` (about 75 characters a line). `wide`: in a case whose sections open with an image,
+// the text fills its column up to that width.
+const textWidth = (wide?: boolean) => (wide ? "w-full max-w-lead" : "max-w-lead");
 
 function CaseHeading({ level, wide, children }: { level: number; wide?: boolean; children: ReactNode }) {
   // Inside a section block (`wide`) the block's gap separates sections, so the heading needs no gap of its own.
@@ -138,7 +139,7 @@ function blocksOf(content: RenderableTreeNode, inColumn: boolean): RenderableTre
 
 /**
  * For a case with `imagesAboveHeadings` (a case field): splits the text into sections, each opening with an image
- * right above a section heading (or with the heading alone), and marks its text `wide`, the full width of the image.
+ * right above a section heading (or with the heading alone), and marks its text `wide` (it fills its column, see textWidth).
  * Returns new tags, the cached tree is not changed.
  */
 function sectionsOf(blocks: RenderableTreeNode[]): RenderableTreeNode[][] {

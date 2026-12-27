@@ -6,7 +6,10 @@ import { Button } from "@/components/Button/Button";
 import { IntroReveal } from "@/components/motion/IntroReveal";
 import { Rich } from "./Rich";
 
-/** First screen (#hero): text on the left, photo with the path caption on the right (photo first on narrow screens). */
+/**
+ * First screen (#hero): text on the left, photo with the path caption on the right. On a phone the photo goes under
+ * the text, so the headline and both buttons fit on the first screen; from 768 to 1023 the photo comes first.
+ */
 export function Hero({ locale }: { locale: Locale }) {
   const { home, common } = getDictionary(locale);
   const { hero } = home;
@@ -39,7 +42,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="order-first flex w-full max-w-photo shrink-0 flex-col gap-6 lg:order-none lg:w-photo">
+        <div className="flex w-full max-w-photo shrink-0 flex-col gap-6 md:order-first lg:order-none lg:w-photo">
           <div data-intro="media" className="relative aspect-portrait w-full overflow-hidden rounded-card bg-surface">
             <Image
               src={portrait}
