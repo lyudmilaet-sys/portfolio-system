@@ -89,7 +89,7 @@ export const en = {
           description: "Web service · GoIT School course project · Jun⁠–⁠Jul 2026",
         },
         "portfolio-website": {
-          title: "Portfolio: Meet Me in 30 Seconds",
+          title: "Portfolio: Meet Me at a Glance",
           description: "Website · GoIT School course project · Nov⁠–⁠Dec 2026",
         },
       } as Record<string, { title: string; description: string }>,

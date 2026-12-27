@@ -37,7 +37,7 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 | Опис Old Lion | Mobile app · GoIT School internship for Old Lion Publishing House · Oct–Nov 2026 | Mobile App · Praktikum bei der GoIT School für den Verlag Old Lion · Okt.–Nov. 2026 |
 | Опис Fluentia | Mobile app · GoIT School course project · Aug–Sep 2026 | Mobile App · Kursprojekt an der GoIT School · Aug.–Sep. 2026 |
 | Опис HealthMate | Web service · GoIT School course project · Jun–Jul 2026 | Webservice · Kursprojekt an der GoIT School · Juni–Juli 2026 |
-| Назва Portfolio | Portfolio: Meet Me in 30 Seconds | Portfolio: Kennenlernen in 30 Sekunden |
+| Назва Portfolio | Portfolio: Meet Me at a Glance | Portfolio: Ich auf einen Blick |
 | Опис Portfolio | Website · GoIT School course project · Nov–Dec 2026 | Website · Kursprojekt an der GoIT School · Nov.–Dez. 2026 |
 | Посилання | All works → | Alle Projekte → |
 

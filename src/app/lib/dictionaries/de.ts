@@ -68,7 +68,7 @@ export const de: Dictionary = {
           description: "Webservice · Kursprojekt an der GoIT School · Juni⁠–⁠Juli 2026",
         },
         "portfolio-website": {
-          title: "Portfolio: Kennenlernen in 30 Sekunden",
+          title: "Portfolio: Ich auf einen Blick",
           description: "Website · Kursprojekt an der GoIT School · Nov.⁠–⁠Dez. 2026",
         },
       },
