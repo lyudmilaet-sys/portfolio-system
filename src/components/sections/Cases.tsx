@@ -40,6 +40,7 @@ export async function Cases({ locale }: { locale: Locale }) {
             <li key={item.slug}>
               <WorkCard
                 title={text.title}
+                label={text.label}
                 description={text.description}
                 href={published.has(item.slug) ? localePath(locale, `/work/${item.slug}`) : "#cases"}
                 image={item.image}

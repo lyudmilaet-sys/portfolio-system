@@ -12,16 +12,17 @@ const description = `
 | Проп | Тип | За замовчуванням | Що робить |
 | --- | --- | --- | --- |
 | \`title\` | текст | — (обов'язковий) | назва роботи; це й текст посилання |
-| \`description\` | текст | — (обов'язковий) | короткий опис: на головній «тип продукту · період», у \`/work\` — опис результату з Keystatic |
+| \`description\` | текст | — (обов'язковий) | короткий опис: на головній «навчання чи стажування · період», у \`/work\` — опис результату з Keystatic |
 | \`href\` | текст | — (обов'язковий) | адреса сторінки кейсу |
 | \`image\` | імпортована картинка або \`{ src, width, height }\` | — | мокап кейсу на аркуші в кишені: з \`src/assets\` або з \`public\` (обкладинка з Keystatic) зі справжніми розмірами файлу; видно верхню частину, тож пропорція може бути будь-яка. Без нього аркуш порожній (\`canvas\`), як у макеті |
+| \`label\` | текст | — | наклейка з типом продукту на передній стінці кишені («Mobile app»); на головній є, у \`/work\` і «More work» немає: там це кажуть теги |
 | \`details\` | текст | — | рядок під назвою: роль і рік («UX/UI Designer · 2026»); без нього рядка немає |
 | \`tags\` | список текстів | \`[]\` | теги (платформа, індустрія) одним рядком через «·»; скрінрідер чує «Tags:» |
 | \`imageAlt\` | текст | \`""\` | опис мокапу; порожній — обкладинка декоративна |
 | \`sizes\` | текст | \`(min-width: 1024px) 33vw, 100vw\` | яку ширину займає картка, щоб браузер обрав розмір картинки |
 
 ### Варіанти
-Обкладинка зверху, під нею назва, далі (якщо передано) роль і рік, теги, а внизу опис. На головній — лише назва й опис; у \`/work\` і в блоці «More work» — усі рядки. Ширину задає контейнер (сітка на сторінці).
+Обкладинка зверху, під нею назва, далі (якщо передано) роль і рік, теги, а внизу опис. На головній — наклейка на кишені, назва й опис; у \`/work\` і в блоці «More work» — усі рядки. Ширину задає контейнер (сітка на сторінці).
 
 ### Стани
 - **default** — назва \`ink\` (14:1 до \`canvas\`), опис \`ink-muted\` (5,84:1); аркуш із мокапом сидить у кишені.
@@ -31,7 +32,8 @@ const description = `
 - Якщо в системі вимкнено анімацію (prefers-reduced-motion), аркуш не рухається й картка не зменшується; зміна назви лишається.
 
 ### Токени
-- Кишеня: \`aspect-cover\`, \`rounded-card\`; задня стінка \`line\`; аркуш \`canvas\`, \`rounded-sheet\`, відступи \`sheet-inset\` з боків і крок 4 зверху й знизу; передня стінка \`surface\`, \`rounded-pocket\` зверху, висота \`pocket-front\`.
+- Кишеня: \`aspect-cover\`, \`rounded-card\`; задня стінка \`line\`; аркуш \`canvas\`, \`rounded-sheet\`, відступи \`sheet-inset\` з боків і крок 4 зверху й знизу; передня стінка \`surface\`, \`rounded-pocket\` зверху, висота \`pocket-front\`; шов на ній — пунктир \`line\` 2 px, крок 2 від краю, \`rounded-seam\` зверху й \`rounded-sheet\` знизу.
+- Наклейка: \`canvas\`, \`rounded-control\`, \`text-caption\` + \`font-medium\`, \`ink\` (14:1), кроки 3 і 2 всередині, крок 6 від країв стінки; як пігулки етапів на сторінці About.
 - Текст: \`text-lead\` + \`font-semibold\` (назва, \`ink\`, при наведенні \`accent\`); \`text-caption\` + \`font-medium\` (роль і рік, \`ink-muted\`); \`text-caption\` (теги й опис, \`ink-muted\`).
 - Контур фокусу: \`ink\`. Відступи кроками 2 і 6.
 
@@ -73,6 +75,7 @@ const meta = {
     description: { control: "text" },
     href: { control: "text" },
     imageAlt: { control: "text" },
+    label: { control: "text" },
     details: { control: "text" },
     tags: { control: "object" },
     image: {
@@ -85,7 +88,8 @@ const meta = {
   },
   args: {
     title: "Old Lion: One App for Every Book",
-    description: "Mobile app · GoIT School internship for Old Lion Publishing House · Oct–Nov 2026",
+    label: "Mobile app",
+    description: "GoIT School internship for Old Lion Publishing House · Oct–Nov 2026",
     href: "/work/old-lion-book-app",
     details: "UX/UI Designer · 2026",
     tags: ["Mobile", "E-commerce"],

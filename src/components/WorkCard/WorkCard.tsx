@@ -7,7 +7,7 @@ export type WorkCardImage = { src: string; width: number; height: number };
 export type WorkCardProps = {
   /** Назва роботи, наприклад «Old Lion: One App for Every Book». Це й текст посилання. */
   title: string;
-  /** Короткий опис: на головній — «тип продукту · період», у списку робіт — опис результату. */
+  /** Короткий опис: на головній — «навчання чи стажування · період», у списку робіт — опис результату. */
   description: string;
   /** Куди веде картка: сторінка кейсу. */
   href: string;
@@ -23,6 +23,8 @@ export type WorkCardProps = {
    * тож обкладинку вважаємо декоративною. Заповнюйте, лише якщо на ній є важлива інформація.
    */
   imageAlt?: string;
+  /** Наклейка з типом продукту на передній стінці кишені, наприклад «Mobile app». Без неї стінка лише зі швом. */
+  label?: string;
   /** Рядок під назвою: роль і рік, наприклад «UX/UI Designer · 2026». Без нього рядка немає. */
   details?: string;
   /** Теги: платформа й індустрія. Показуються рядком через «·»; без них рядка немає. */
@@ -34,7 +36,8 @@ export type WorkCardProps = {
 /**
  * Картка роботи: обкладинка-«кишеня» (`aspect-cover`, `rounded-card`), назва, роль і рік, теги, короткий опис.
  * Кишеня: задня стінка `line`, аркуш `canvas` з мокапом (`rounded-sheet`, відступи `sheet-inset`),
- * передня стінка `surface` (`rounded-pocket` зверху, висота `pocket-front`). При наведенні аркуш висувається на 32 px, на 16 px вище кишені.
+ * передня стінка `surface` (`rounded-pocket` зверху, висота `pocket-front`)
+ * з пунктирним швом `line` (`rounded-seam`) і, якщо передано `label`, світлою наклейкою. При наведенні аркуш висувається на 32 px, на 16 px вище кишені.
  * Уся картка — одне посилання на сторінку кейсу.
  */
 export function WorkCard({
@@ -43,6 +46,7 @@ export function WorkCard({
   href,
   image,
   imageAlt = "",
+  label,
   details,
   tags = [],
   sizes = "(min-width: 1024px) 33vw, 100vw",
@@ -68,7 +72,14 @@ export function WorkCard({
             />
           )}
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-pocket-front rounded-t-pocket rounded-b-card bg-surface" />
+        <div className="absolute inset-x-0 bottom-0 h-pocket-front rounded-t-pocket rounded-b-card bg-surface">
+          <div className="absolute inset-2 rounded-t-seam rounded-b-sheet border-2 border-dashed border-line" />
+          {label && (
+            <span className="absolute bottom-6 left-6 rounded-control bg-canvas px-3 py-2 text-caption font-medium text-ink">
+              {label}
+            </span>
+          )}
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <span className="text-lead font-semibold text-ink transition-colors duration-200 ease-out group-hover:text-accent group-hover:underline group-focus-visible:text-accent group-focus-visible:underline">

@@ -57,19 +57,23 @@ export const de: Dictionary = {
       items: {
         "old-lion-book-app": {
           title: "Old Lion: Eine App für jedes Buch",
-          description: "Mobile App · Praktikum bei der GoIT School für den Verlag Old Lion · Okt.⁠–⁠Nov. 2026",
+          label: "Mobile App",
+          description: "Praktikum bei der GoIT School für den Verlag Old Lion · Okt.⁠–⁠Nov. 2026",
         },
         "fluentia-language-learning-app": {
           title: "Fluentia: Sprachen lernen im echten Gespräch",
-          description: "Mobile App · Kursprojekt an der GoIT School · Aug.⁠–⁠Sep. 2026",
+          label: "Mobile App",
+          description: "Kursprojekt an der GoIT School · Aug.⁠–⁠Sep. 2026",
         },
         "healthmate-web-service": {
           title: "HealthMate: Gesundheit einfach im Blick",
-          description: "Webservice · Kursprojekt an der GoIT School · Juni⁠–⁠Juli 2026",
+          label: "Webservice",
+          description: "Kursprojekt an der GoIT School · Juni⁠–⁠Juli 2026",
         },
         "portfolio-website": {
           title: "Portfolio: Ich auf einen Blick",
-          description: "Website · Kursprojekt an der GoIT School · Nov.⁠–⁠Dez. 2026",
+          label: "Website",
+          description: "Kursprojekt an der GoIT School · Nov.⁠–⁠Dez. 2026",
         },
       },
     },

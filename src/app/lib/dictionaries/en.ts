@@ -74,25 +74,29 @@ export const en = {
     },
     cases: {
       title: "Selected works",
-      /** Card texts by case address (slug). Order and covers: src/components/sections/Cases.tsx. */
+      /** Card texts by case address (slug); `label` is the product type on the pocket front. Order and covers: src/components/sections/Cases.tsx. */
       items: {
         "old-lion-book-app": {
           title: "Old Lion: One App for Every Book",
-          description: "Mobile app · GoIT School internship for Old Lion Publishing House · Oct⁠–⁠Nov 2026",
+          label: "Mobile app",
+          description: "GoIT School internship for Old Lion Publishing House · Oct⁠–⁠Nov 2026",
         },
         "fluentia-language-learning-app": {
           title: "Fluentia: Learn by Live Practice",
-          description: "Mobile app · GoIT School course project · Aug⁠–⁠Sep 2026",
+          label: "Mobile app",
+          description: "GoIT School course project · Aug⁠–⁠Sep 2026",
         },
         "healthmate-web-service": {
           title: "HealthMate: Simple Health Tracking",
-          description: "Web service · GoIT School course project · Jun⁠–⁠Jul 2026",
+          label: "Web service",
+          description: "GoIT School course project · Jun⁠–⁠Jul 2026",
         },
         "portfolio-website": {
           title: "Portfolio: Meet Me at a Glance",
-          description: "Website · GoIT School course project · Nov⁠–⁠Dec 2026",
+          label: "Website",
+          description: "GoIT School course project · Nov⁠–⁠Dec 2026",
         },
-      } as Record<string, { title: string; description: string }>,
+      } as Record<string, { title: string; label: string; description: string }>,
     },
     areas: {
       title: "What I do",

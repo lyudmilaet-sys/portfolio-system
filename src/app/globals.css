@@ -58,6 +58,7 @@
   /* Pocket — the case cover shape (Figma «Case card» → Pocket) */
   --radius-sheet: 12px; /* sheet with the mockup */
   --radius-pocket: 48px; /* top corners of the pocket front */
+  --radius-seam: 40px; /* top corners of the seam on the pocket front: pocket minus 8 px */
   --spacing-sheet-inset: 12%; /* sheet's side inset from the pocket edges */
   --spacing-pocket-front: 58%; /* pocket front height, share of the cover height */
 
