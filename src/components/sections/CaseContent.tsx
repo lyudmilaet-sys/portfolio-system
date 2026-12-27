@@ -88,8 +88,9 @@ function CaseImage({
     : `(min-width: 1280px) ${Math.min(width, 1280)}px, 100vw`;
   return (
     <figure className="flex flex-col gap-3">
-      {/* The frame opens from the top down when it scrolls into view, and the image drifts a little inside it
-          (ScrollReveal); the frame is as big as the image, so the layout doesn't change. */}
+      {/* The frame opens from the top down when it scrolls into view, as in ScrollReveal.
+          No data-parallax here: it scales the image up and crops its edges, and case images are screens with
+          captions, so they always show whole. */}
       <div data-reveal="media" className="max-w-full self-start overflow-hidden rounded-card bg-surface">
         {/* Natural size, never wider than the content: small images are not stretched, wide ones scale down.
             In draft preview the image comes straight from GitHub (a full https address) and loads as is. */}
@@ -102,7 +103,6 @@ function CaseImage({
           sizes={sizes}
           loading={first ? "eager" : "lazy"}
           fetchPriority={first ? "high" : undefined}
-          data-parallax
           className="block h-auto max-w-full"
         />
       </div>
