@@ -65,7 +65,8 @@ export function Contacts({ locale }: { locale: Locale }) {
           </div>
           <p data-reveal="text" className="text-body">
             {contacts.moreBefore}
-            <Link href={localePath(locale, "/contact")} className={`font-medium ${bandLinkClass}`}>
+            {/* nowrap: the arrow never moves to a line of its own. */}
+            <Link href={localePath(locale, "/contact")} className={`font-medium whitespace-nowrap ${bandLinkClass}`}>
               {contacts.moreLink} <span aria-hidden="true">→</span>
             </Link>
           </p>

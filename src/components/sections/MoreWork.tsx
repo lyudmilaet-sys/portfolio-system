@@ -27,7 +27,7 @@ export function MoreWork({ cases, locale }: { cases: WorkSummary[]; locale: Loca
           </span>
         </Link>
       </div>
-      <WorkGrid cases={cases} locale={locale} />
+      <WorkGrid cases={cases} locale={locale} threeInRow={cases.length === 3} />
     </section>
   );
 }
