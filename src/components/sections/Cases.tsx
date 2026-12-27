@@ -6,6 +6,7 @@ import { getPublishedWork } from "@/app/lib/work";
 import coverFluentia from "@/assets/cover-fluentia.png";
 import coverHealthMate from "@/assets/cover-healthmate.png";
 import coverOldLion from "@/assets/cover-old-lion.png";
+import coverPortfolio from "@/assets/cover-portfolio.webp";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 import { textLinkClass } from "./links";
 
@@ -16,11 +17,12 @@ const cases: { slug: string; image: StaticImageData }[] = [
   { slug: "old-lion-book-app", image: coverOldLion },
   { slug: "fluentia-language-learning-app", image: coverFluentia },
   { slug: "healthmate-web-service", image: coverHealthMate },
+  { slug: "portfolio-website", image: coverPortfolio },
 ];
 
 /**
- * Selected works (#cases): right under the hero. One column on a phone, two from 768, three across
- * the full width from 1024. Under the cards, «All works →» leads to the Works page (/work).
+ * Selected works (#cases): right under the hero. One column on a phone, two from 768, four across
+ * the full width from 1280. Under the cards, «All works →» leads to the Works page (/work).
  */
 export async function Cases({ locale }: { locale: Locale }) {
   const { home, common } = getDictionary(locale);
@@ -30,7 +32,7 @@ export async function Cases({ locale }: { locale: Locale }) {
       <h2 id="cases-title" className="sr-only">
         {home.cases.title}
       </h2>
-      <ul data-reveal="sequence" className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal="sequence" className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
         {cases.map((item) => {
           const text = home.cases.items[item.slug];
           return (
@@ -40,7 +42,7 @@ export async function Cases({ locale }: { locale: Locale }) {
                 description={text.description}
                 href={published.has(item.slug) ? localePath(locale, `/work/${item.slug}`) : "#cases"}
                 image={item.image}
-                sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw"
               />
             </li>
           );

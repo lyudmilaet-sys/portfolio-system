@@ -88,6 +88,10 @@ export const en = {
           title: "HealthMate: Simple Health Tracking",
           description: "Web service · GoIT School course project · Jun⁠–⁠Jul 2026",
         },
+        "portfolio-website": {
+          title: "Portfolio: Meet Me in 30 Seconds",
+          description: "Website · GoIT School course project · Nov⁠–⁠Dec 2026",
+        },
       } as Record<string, { title: string; description: string }>,
     },
     areas: {
@@ -120,7 +124,7 @@ export const en = {
       stats: [
         { value: "20", label: "years of teaching English" },
         { value: "2026", label: "in UX/UI design since March" },
-        { value: "3", label: "case studies" },
+        { value: "4", label: "case studies" },
       ],
     },
     contacts: {

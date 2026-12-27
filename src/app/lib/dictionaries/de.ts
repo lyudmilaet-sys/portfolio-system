@@ -67,6 +67,10 @@ export const de: Dictionary = {
           title: "HealthMate: Gesundheit einfach im Blick",
           description: "Webservice · Kursprojekt an der GoIT School · Juni⁠–⁠Juli 2026",
         },
+        "portfolio-website": {
+          title: "Portfolio: Kennenlernen in 30 Sekunden",
+          description: "Website · Kursprojekt an der GoIT School · Nov.⁠–⁠Dez. 2026",
+        },
       },
     },
     areas: {
@@ -99,7 +103,7 @@ export const de: Dictionary = {
       stats: [
         { value: "20", label: "Jahre Englischunterricht" },
         { value: "2026", label: "seit März im UX/UI Design" },
-        { value: "3", label: "Case Studies" },
+        { value: "4", label: "Case Studies" },
       ],
     },
     contacts: {
