@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDictionary } from "@/app/lib/dictionaries";
 import { localePath, type Locale } from "@/app/lib/i18n";
 import { getPublishedWork } from "@/app/lib/work";
-import coverFluentia from "@/assets/cover-fluentia.png";
+import coverFluentia from "@/assets/cover-fluentia-screens.webp";
 import coverHealthMate from "@/assets/cover-healthmate.png";
 import coverOldLion from "@/assets/cover-old-lion.png";
 import coverPortfolio from "@/assets/cover-portfolio.webp";
