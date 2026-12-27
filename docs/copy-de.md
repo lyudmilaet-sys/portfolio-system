@@ -24,7 +24,7 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 | --- | --- | --- |
 | Заголовок | I design intuitive products that **people like** and that **work for business**. | Ich gestalte intuitive Produkte, die **Menschen mögen** und die **sich für Unternehmen auszahlen**. |
 | Підзаголовок | UX/UI Designer & AI UX/UI Engineer with a **teaching background**, turning complex information into **clear digital products** for startups and tech companies. | UX/UI Designerin & AI UX/UI Engineer mit **Lehrerfahrung**. Ich verwandle komplexe Informationen in **klare digitale Produkte** für Start-ups und Tech-Unternehmen. |
-| Кнопка | View case studies | Case Studies ansehen |
+| Кнопка (веде на `/contact`; до Dec 27, 2026 — «View case studies» на `#cases`) | Get in touch | Kontakt aufnehmen |
 | Кнопка (на `/de` — німецьке резюме) | Download CV | Lebenslauf herunterladen |
 | Підпис під фото | 20 years of teaching → UX/UI → AI | 20 Jahre Unterricht → UX/UI → KI |
 | Між кроками підпису (скрінрідер) | , then | , dann |

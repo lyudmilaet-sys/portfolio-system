@@ -65,7 +65,7 @@ export const en = {
         { highlight: "clear digital products" },
         " for startups and tech companies.",
       ] as RichText,
-      casesButton: "View case studies",
+      contactButton: "Get in touch",
       cvButton: "Download CV",
       /** The CV in the page's language. */
       cvHref: "/cv/CV_Liudmyla_Khlystun.pdf",

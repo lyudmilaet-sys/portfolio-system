@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getDictionary } from "@/app/lib/dictionaries";
-import type { Locale } from "@/app/lib/i18n";
+import { localePath, type Locale } from "@/app/lib/i18n";
 import portrait from "@/assets/portrait.png";
 import { Button } from "@/components/Button/Button";
 import { IntroReveal } from "@/components/motion/IntroReveal";
@@ -32,8 +32,9 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
           {/* On a phone the buttons stack and fill the width (docs/homepage.md). */}
           <div data-intro="actions" className="flex flex-col gap-6 md:flex-row md:flex-wrap md:items-start">
-            <Button href="#cases" fullWidth="mobile">
-              {hero.casesButton}
+            {/* Not «View case studies»: the cases stand right under the hero (decision of Liudmyla, Dec 27, 2026). */}
+            <Button href={localePath(locale, "/contact")} fullWidth="mobile">
+              {hero.contactButton}
             </Button>
             {/* The CV in the page's language: English on /, German (Lebenslauf) on /de. Both are on the Contact page. */}
             <Button variant="secondary" fullWidth="mobile" href={hero.cvHref} download>

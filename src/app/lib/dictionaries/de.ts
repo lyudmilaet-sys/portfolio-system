@@ -46,7 +46,7 @@ export const de: Dictionary = {
         { highlight: "klare digitale Produkte" },
         " für Start-ups und Tech-Unternehmen.",
       ],
-      casesButton: "Case Studies ansehen",
+      contactButton: "Kontakt aufnehmen",
       cvButton: "Lebenslauf herunterladen",
       cvHref: "/cv/Lebenslauf_Liudmyla_Khlystun.pdf",
       photoAlt: "Liudmyla Khlystun",
