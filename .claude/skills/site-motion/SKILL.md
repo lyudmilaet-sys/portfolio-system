@@ -61,7 +61,7 @@ description: Правила руху саме цього сайту-портфо
 ## 5. Мікровзаємодії — на Tailwind, не на GSAP
 
 - Наведення, фокус і натискання — лише класами Tailwind у компонентах системи: колір, підкреслення, висування аркуша `-translate-y-*`, натискання `active:scale-97` / `active:scale-98`.
-- **Будь-який зсув, масштаб чи оберт у CSS — тільки з `motion-safe:`** (`motion-safe:active:scale-97`, `motion-safe:group-hover:-translate-y-3`). Колір і прозорість — без префікса.
+- **Будь-який зсув, масштаб чи оберт у CSS — тільки з `motion-safe:`** (`motion-safe:active:scale-97`, `motion-safe:group-hover:-translate-y-8`). Колір і прозорість — без префікса.
 - Контур фокусу не анімувати: `outline-ink` стоїть постійно, при фокусі вмикається лише товщина `outline-2`.
 - Якщо GSAP анімує сам інтерактивний елемент (як кнопки в `data-intro="actions"`), він мусить після появи **прибрати за собою** вбудовані `transition`, `transform`, `translate`, `rotate`, `scale`. Це робить `withoutCssTransitions()` з `shared.ts`: вона вимикає CSS-перехід на час появи і повертає функцію, яку викликаєш в `onComplete`. Інакше вбудований `scale: none` від GSAP глушить `active:scale-97`, а CSS-перехід на `opacity` дає GSAP прочитати проміжне значення.
 

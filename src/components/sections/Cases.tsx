@@ -23,12 +23,13 @@ const cases: { slug: string; image: StaticImageData }[] = [
 /**
  * Selected works (#cases): right under the hero. One column on a phone, two from 768, four across
  * the full width from 1280. Under the cards, «All works →» leads to the Works page (/work).
+ * pt-4 + main's 48 gap = 64 from the hero buttons (Dec 27, 2026).
  */
 export async function Cases({ locale }: { locale: Locale }) {
   const { home, common } = getDictionary(locale);
   const published = new Set((await getPublishedWork(locale)).map(({ slug }) => slug));
   return (
-    <section id="cases" aria-labelledby="cases-title" className="flex flex-col gap-8">
+    <section id="cases" aria-labelledby="cases-title" className="flex flex-col gap-8 pt-4">
       <h2 id="cases-title" className="sr-only">
         {home.cases.title}
       </h2>

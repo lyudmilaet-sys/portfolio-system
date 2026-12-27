@@ -34,7 +34,7 @@ export type WorkCardProps = {
 /**
  * Картка роботи: обкладинка-«кишеня» (`aspect-cover`, `rounded-card`), назва, роль і рік, теги, короткий опис.
  * Кишеня: задня стінка `line`, аркуш `canvas` з мокапом (`rounded-sheet`, відступи `sheet-inset`),
- * передня стінка `surface` (`rounded-pocket` зверху, висота `pocket-front`). При наведенні аркуш висувається.
+ * передня стінка `surface` (`rounded-pocket` зверху, висота `pocket-front`). При наведенні аркуш висувається на 32 px, на 16 px вище кишені.
  * Уся картка — одне посилання на сторінку кейсу.
  */
 export function WorkCard({
@@ -52,9 +52,10 @@ export function WorkCard({
       href={href}
       className="group flex flex-col gap-6 rounded-card outline-ink transition-transform duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 motion-safe:active:scale-98"
     >
-      {/* Pocket: back wall → sheet with the mockup → front wall on top. */}
-      <div className="relative aspect-cover overflow-hidden rounded-card bg-line">
-        <div className="absolute inset-x-sheet-inset top-4 bottom-4 overflow-hidden rounded-sheet bg-canvas transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-3 motion-safe:group-focus-visible:-translate-y-3">
+      {/* Pocket: back wall → sheet with the mockup → front wall on top. No overflow-hidden: on hover the sheet
+          rises 32 px and comes 16 px out above the pocket, so the card needs that much free space above it. */}
+      <div className="relative aspect-cover rounded-card bg-line">
+        <div className="absolute inset-x-sheet-inset top-4 bottom-4 overflow-hidden rounded-sheet bg-canvas transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-8 motion-safe:group-focus-visible:-translate-y-8">
           {/* Real width and height from the file; the sheet crops any proportion to its top part. */}
           {image && (
             <Image
