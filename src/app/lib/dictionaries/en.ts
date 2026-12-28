@@ -200,18 +200,15 @@ export const en = {
           role: "Head of E-commerce, Old Lion Publishing House",
           translated: true,
           quote: [
-            "The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it. I especially liked these points:",
-            [
-              "The banner on the home screen catches the eye straight away; it’s a very good solution.",
-              "The “Book of the Week” idea is great. It’s a good way to promote a particular book, and we may use something similar on the new website.",
-            ],
+            "The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it.",
+            "The “Book of the Week” idea is great. It’s a good way to promote a particular book, and we may use something similar on the new website.",
           ],
         },
         {
           name: "Kyrylo Tarasenko",
           role: "Design Mentor, GoIT",
           quote: [
-            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The project involved many iterations, and Liudmyla worked through the feedback consistently to bring the design to a cohesive result. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
+            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
           ],
         },
         {
@@ -219,7 +216,7 @@ export const en = {
           role: "Mentor, GoIT",
           translated: true,
           quote: [
-            "During your studies, you showed responsibility, attention to detail and a genuine desire to grow. You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates your skills in design and in working with AI. It was a real pleasure to be your mentor and to watch your professional growth!",
+            "You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates your skills in design and in working with AI.",
           ],
         },
       ] as Testimonial[],

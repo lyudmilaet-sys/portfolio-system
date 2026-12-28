@@ -22,7 +22,7 @@ export function AboutTestimonials({ locale }: { locale: Locale }) {
               <span aria-hidden="true" className="text-display-tablet text-accent">
                 “
               </span>
-              <blockquote lang={item.lang} className="flex flex-col gap-3 text-body md:text-lead">
+              <blockquote lang={item.lang} className="flex flex-col gap-3 text-body">
                 {item.quote.map((part, index) =>
                   typeof part === "string" ? (
                     <p key={index}>{part}</p>

@@ -34,7 +34,7 @@
 - Відгуків — два або три (зараз три); тексти — у словниках (`about.testimonials.items`), Keystatic не потрібен. Перелік у цитаті — список `list-disc`. Перекладений відгук (`translated`) має під цитатою, над іменем, позначку «Translated from Ukrainian» / «Aus dem Ukrainischen übersetzt» (`text-caption text-ink-muted`); цитата іншою мовою, ніж сторінка, — з `lang`.
 - Заголовок «What people say» (`h2`, `text-heading`) — у [copy.md](copy.md).
 - Картки: рамка `border-line` (1 px) без заливки, `rounded-card`, `p-6`, від `md` — `p-8`, `gap-6`; зверху декоративна лапка «“» `text-display-tablet text-accent` (`aria-hidden`), щоб секція відрізнялася від карток `#ai`.
-- Розмітка: `figure` → `blockquote` (цитата `text-body`, від `md` — `text-lead`) → `figcaption` (ім'я `text-body font-medium`, посада й компанія `text-caption text-ink-muted`, `gap-2`). Підпис притиснутий до низу картки (`mt-auto`), тож імена на одній лінії.
+- Розмітка: `figure` → `blockquote` (цитата `text-body` на всіх ширинах, Dec 28, 2026) → `figcaption` (ім'я `text-body font-medium`, посада й компанія `text-caption text-ink-muted`, `gap-2`). Підпис притиснутий до низу картки (`mt-auto`), тож імена на одній лінії.
 - Одна колонка (`gap-3`, від `md` — `gap-6`), далі один ряд: три відгуки — від 1280 (Dec 25, 2026; на 1024 три вузькі картки були вищі за екран), два — від 1024.
 - Порядок: Olya Khodakovska (видавництво), Kyrylo Tarasenko, Liliia Pipiia.
 - Фото автора — за згодою: маленький круглий аватар біля імені (ще не зроблено).

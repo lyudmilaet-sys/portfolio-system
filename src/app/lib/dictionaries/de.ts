@@ -178,11 +178,8 @@ export const de: Dictionary = {
           role: "Head of E-Commerce, Verlag Old Lion",
           translated: true,
           quote: [
-            "Die Arbeit (Book Mobile App) ist gut strukturiert und hat eine durchdachte Logik. Sie ist lebendig und dynamisch und hat mir gefallen. Besonders gefallen haben mir diese Punkte:",
-            [
-              "Das Banner auf der Startseite zieht sofort die Aufmerksamkeit auf sich, eine sehr gelungene Lösung.",
-              "Die Idee mit dem „Buch der Woche“ ist toll. Das ist eine gute Möglichkeit, ein bestimmtes Buch zu bewerben, und vielleicht nutzen wir etwas Ähnliches auf der neuen Website.",
-            ],
+            "Die Arbeit (Book Mobile App) ist gut strukturiert und hat eine durchdachte Logik. Sie ist lebendig und dynamisch und hat mir gefallen.",
+            "Die Idee mit dem „Buch der Woche“ ist toll. Das ist eine gute Möglichkeit, ein bestimmtes Buch zu bewerben, und vielleicht nutzen wir etwas Ähnliches auf der neuen Website.",
           ],
         },
         {
@@ -191,7 +188,7 @@ export const de: Dictionary = {
           // The author's own words, in English on both pages.
           lang: "en",
           quote: [
-            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The project involved many iterations, and Liudmyla worked through the feedback consistently to bring the design to a cohesive result. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
+            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
           ],
         },
         {
@@ -199,7 +196,7 @@ export const de: Dictionary = {
           role: "Mentorin, GoIT",
           translated: true,
           quote: [
-            "Während der Ausbildung haben Sie Verantwortungsbewusstsein, Sorgfalt im Detail und den aufrichtigen Wunsch gezeigt, sich weiterzuentwickeln. Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die Ihre Fähigkeiten im Design und in der Arbeit mit KI zeigt. Es war mir eine große Freude, Ihre Mentorin zu sein und Ihre berufliche Entwicklung zu verfolgen!",
+            "Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die Ihre Fähigkeiten im Design und in der Arbeit mit KI zeigt.",
           ],
         },
       ],
