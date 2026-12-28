@@ -31,11 +31,13 @@
 
 Розкладку затвердила Liudmyla, Dec 17, 2026, за макетом із заглушками (замінює попередній план — дві картки `surface`). Секція — `src/components/sections/AboutTestimonials.tsx`, між `#ai` і `#next`.
 
-- Відгуків — два або три (зараз три); тексти — у словниках (`about.testimonials.items`), Keystatic не потрібен. Перелік у цитаті — список `list-disc`. Перекладений відгук (`translated`) має під цитатою, над іменем, позначку «Translated from Ukrainian» / «Aus dem Ukrainischen übersetzt» (`text-caption text-ink-muted`); цитата іншою мовою, ніж сторінка, — з `lang`.
+- **Три однакові картки** (рішення Liudmyla, Dec 28, 2026; варіант з великою першою карткою відхилено). Тексти — у словниках (`about.testimonials.items`), Keystatic не потрібен. Перекладений відгук (`translated`) має під цитатою позначку «Translated from Ukrainian» / «Aus dem Ukrainischen übersetzt» (`text-caption text-ink-muted`); цитата іншою мовою, ніж сторінка, — з `lang`.
 - Заголовок «What people say» (`h2`, `text-heading`) — у [copy.md](copy.md).
-- Картки: рамка `border-line` (1 px) без заливки, `rounded-card`, `p-6`, від `md` — `p-8`, `gap-6`; зверху декоративна лапка «“» `text-display-tablet text-accent` (`aria-hidden`), щоб секція відрізнялася від карток `#ai`.
-- Розмітка: `figure` → `blockquote` (цитата `text-body` на всіх ширинах, Dec 28, 2026) → `figcaption` (ім'я `text-body font-medium`, посада й компанія `text-caption text-ink-muted`, `gap-2`). Підпис притиснутий до низу картки (`mt-auto`), тож імена на одній лінії.
-- Одна колонка (`gap-3`, від `md` — `gap-6`), далі один ряд: три відгуки — від 1280 (Dec 25, 2026; на 1024 три вузькі картки були вищі за екран), два — від 1024.
+- Картки: рамка `border-line` (1 px) без заливки, `rounded-card`, `p-6`, від `md` — `p-8`, `gap-6`. Зверху декоративна лапка «“» `text-display-tablet text-accent` (`aria-hidden`).
+- Розмітка: `figure` → `blockquote` → `figcaption` (ім'я `text-body font-medium`, посада й компанія `text-caption text-ink-muted`, `gap-2`; під ними, `gap-4`, посилання на кейс). Цитата — `text-body text-pretty` на всіх ширинах (без одного слова в останньому рядку). Підпис притиснутий до низу картки (`mt-auto`).
+- **Мідна фраза** (`text-highlight`) — по одній у кожному відгуку, частина `{ highlight }` у словнику; картки без заливки, бо мідний дозволений лише на `canvas`.
+- **Посилання на кейс** (`work`: slug і підпис): Olya й Kyrylo — Old Lion, Liliia — портфоліо.
+- Одна колонка (`gap-3`, від `md` — `gap-6`), від 1280 — три в ряд (на 1024 три вузькі картки вищі за екран).
 - Порядок: Olya Khodakovska (видавництво), Kyrylo Tarasenko, Liliia Pipiia.
 - Фото автора — за згодою: маленький круглий аватар біля імені (ще не зроблено).
 

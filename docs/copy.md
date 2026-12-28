@@ -94,16 +94,16 @@
 **Відгуки** (`#testimonials`) — тексти авторів надала Liudmyla, Dec 25, 2026. Два українські відгуки на сайті — у перекладі Claude (рішення Liudmyla, Dec 25, 2026) з позначкою «Translated from Ukrainian»; згоду авторів питає Liudmyla. Тексти сайту — у словниках (`about.testimonials`), німецькі — ще й у [copy-de.md](copy-de.md).
 
 - Заголовок: What people say
-- На сайті — скорочені відгуки (рішення Liudmyla, Dec 28, 2026): лише цілі речення авторів, без змін у словах. Оригінали нижче — повні.
+- На сайті — скорочені відгуки (рішення Liudmyla, Dec 28, 2026): лише цілі речення авторів, без змін у словах. Оригінали нижче — повні. Мідні фрази — **жирним**; під відгуками посилання «Old Lion case study» (Olya, Kyrylo) і «Portfolio case study» (Liliia).
 - **Olya Khodakovska** — Head of E-commerce, Old Lion Publishing House
   - Оригінал: Робота (Book Mobile App) структурована з добре продуманою логікою, яскрава та динамічна, мені сподобалась. Особливо сподобались такі моменти: — Банер на головній одразу привертає увагу, це дуже вдале рішення. — Ідея з «Книжкою тижня» класна. Це гарний спосіб просувати конкретну книжку, і можливо, ми використаємо щось подібне на новому сайті. — Колір досить сміливий, але в застосунку виглядає органічно.
-  - EN: The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it. The “Book of the Week” idea is great. It’s a good way to promote a particular book, and we may use something similar on the new website.
+  - EN: The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it. The “Book of the Week” idea is great. It’s a good way to promote a particular book, and **we may use something similar on the new website**.
 - **Kyrylo Tarasenko** — Design Mentor, GoIT (англійською, без перекладу на обох сторінках)
   - Оригінал: It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The project involved many iterations, and Liudmyla worked through the feedback consistently to bring the design to a cohesive result. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.
-  - EN: It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.
+  - EN: It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with **a visual style that reflects the brand’s character**. I appreciate her attention to detail and commitment to improving the work at every stage.
 - **Liliia Pipiia** — Mentor, GoIT
   - Оригінал: Під час навчання ви продемонстрували відповідальність, уважність до деталей та щире бажання розвиватися. Ви конструктивно працювали з фідбеком, шукали рішення та вдосконалювали свій проєкт на кожному етапі. Результатом став професійний сайт-портфоліо, який демонструє ваші навички дизайну та роботи з AI. Було дуже приємно бути вашим ментором і спостерігати за вашим професійним зростанням!
-  - EN: You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates your skills in design and in working with AI.
+  - EN: You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates **your skills in design and in working with AI**.
 
 **DE** — ще немає.
 

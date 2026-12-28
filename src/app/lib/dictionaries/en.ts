@@ -18,8 +18,10 @@ export type Testimonial = {
   lang?: string;
   /** The quote is a translation and gets the «Translated from Ukrainian» note. */
   translated?: boolean;
-  /** Parts of the quote: a string is a paragraph, a list of strings is a bulleted list. */
-  quote: (string | string[])[];
+  /** The case the quote is about: its address (slug) and the link under the quote. */
+  work: { slug: string; label: string };
+  /** Paragraphs of the quote, with one phrase in copper. */
+  quote: RichText[];
 };
 
 export const en = {
@@ -199,24 +201,39 @@ export const en = {
           name: "Olya Khodakovska",
           role: "Head of E-commerce, Old Lion Publishing House",
           translated: true,
+          work: { slug: "old-lion-book-app", label: "Old Lion case study" },
           quote: [
-            "The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it.",
-            "The “Book of the Week” idea is great. It’s a good way to promote a particular book, and we may use something similar on the new website.",
+            ["The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it."],
+            [
+              "The “Book of the Week” idea is great. It’s a good way to promote a particular book, and ",
+              { highlight: "we may use something similar on the new website" },
+              ".",
+            ],
           ],
         },
         {
           name: "Kyrylo Tarasenko",
           role: "Design Mentor, GoIT",
+          work: { slug: "old-lion-book-app", label: "Old Lion case study" },
           quote: [
-            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
+            [
+              "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with ",
+              { highlight: "a visual style that reflects the brand’s character" },
+              ". I appreciate her attention to detail and commitment to improving the work at every stage.",
+            ],
           ],
         },
         {
           name: "Liliia Pipiia",
           role: "Mentor, GoIT",
           translated: true,
+          work: { slug: "portfolio-website", label: "Portfolio case study" },
           quote: [
-            "You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates your skills in design and in working with AI.",
+            [
+              "You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates ",
+              { highlight: "your skills in design and in working with AI" },
+              ".",
+            ],
           ],
         },
       ] as Testimonial[],

@@ -177,9 +177,14 @@ export const de: Dictionary = {
           name: "Olya Khodakovska",
           role: "Head of E-Commerce, Verlag Old Lion",
           translated: true,
+          work: { slug: "old-lion-book-app", label: "Case Study Old Lion" },
           quote: [
-            "Die Arbeit (Book Mobile App) ist gut strukturiert und hat eine durchdachte Logik. Sie ist lebendig und dynamisch und hat mir gefallen.",
-            "Die Idee mit dem „Buch der Woche“ ist toll. Das ist eine gute Möglichkeit, ein bestimmtes Buch zu bewerben, und vielleicht nutzen wir etwas Ähnliches auf der neuen Website.",
+            ["Die Arbeit (Book Mobile App) ist gut strukturiert und hat eine durchdachte Logik. Sie ist lebendig und dynamisch und hat mir gefallen."],
+            [
+              "Die Idee mit dem „Buch der Woche“ ist toll. Das ist eine gute Möglichkeit, ein bestimmtes Buch zu bewerben, und ",
+              { highlight: "vielleicht nutzen wir etwas Ähnliches auf der neuen Website" },
+              ".",
+            ],
           ],
         },
         {
@@ -187,16 +192,26 @@ export const de: Dictionary = {
           role: "Design-Mentor, GoIT",
           // The author's own words, in English on both pages.
           lang: "en",
+          work: { slug: "old-lion-book-app", label: "Case Study Old Lion" },
           quote: [
-            "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with a visual style that reflects the brand’s character. I appreciate her attention to detail and commitment to improving the work at every stage.",
+            [
+              "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with ",
+              { highlight: "a visual style that reflects the brand’s character" },
+              ". I appreciate her attention to detail and commitment to improving the work at every stage.",
+            ],
           ],
         },
         {
           name: "Liliia Pipiia",
           role: "Mentorin, GoIT",
           translated: true,
+          work: { slug: "portfolio-website", label: "Case Study Portfolio" },
           quote: [
-            "Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die Ihre Fähigkeiten im Design und in der Arbeit mit KI zeigt.",
+            [
+              "Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die ",
+              { highlight: "Ihre Fähigkeiten im Design und in der Arbeit mit KI" },
+              " zeigt.",
+            ],
           ],
         },
       ],
