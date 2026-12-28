@@ -182,7 +182,6 @@ export const de: Dictionary = {
             [
               "Das Banner auf der Startseite zieht sofort die Aufmerksamkeit auf sich, eine sehr gelungene Lösung.",
               "Die Idee mit dem „Buch der Woche“ ist toll. Das ist eine gute Möglichkeit, ein bestimmtes Buch zu bewerben, und vielleicht nutzen wir etwas Ähnliches auf der neuen Website.",
-              "Die Farbe ist recht mutig, wirkt in der App aber stimmig.",
             ],
           ],
         },

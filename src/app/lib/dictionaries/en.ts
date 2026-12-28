@@ -204,7 +204,6 @@ export const en = {
             [
               "The banner on the home screen catches the eye straight away; it’s a very good solution.",
               "The “Book of the Week” idea is great. It’s a good way to promote a particular book, and we may use something similar on the new website.",
-              "The colour is quite bold, but it looks natural in the app.",
             ],
           ],
         },
