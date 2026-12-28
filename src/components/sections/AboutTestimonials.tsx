@@ -7,7 +7,8 @@ import { Rich } from "./Rich";
  * Equal cards: one column, then three in a row from `xl` (narrower columns make them taller than the screen).
  * Each quote is a figure shaped like the pocket on the work cards (WorkCard): the blockquote is a `canvas` sheet
  * with a large accent quote mark and one phrase in copper (copper needs `canvas`), the figcaption is the pocket front
- * with the seam and the author's name. Nothing moves on hover: the cards aren't links. Layout: docs/about.md, «Відгуки».
+ * with the seam and the author's name. Sheet and pocket are two shared grid rows (subgrid), so in a row all pockets
+ * have the same height even when one job title takes two lines. Nothing moves on hover: the cards aren't links. Layout: docs/about.md, «Відгуки».
  */
 export function AboutTestimonials({ locale }: { locale: Locale }) {
   const { testimonials: text } = getDictionary(locale).about;
@@ -18,10 +19,10 @@ export function AboutTestimonials({ locale }: { locale: Locale }) {
       </h2>
       <ul data-reveal="items" className="grid gap-6 xl:grid-cols-3">
         {text.items.map((item) => (
-          <li key={item.name} className="flex">
-            <figure className="isolate flex flex-1 flex-col">
+          <li key={item.name} className="row-span-2 grid grid-rows-subgrid gap-0">
+            <figure className="isolate row-span-2 grid grid-rows-subgrid gap-0">
               {/* The sheet: it goes 48 px down behind the pocket front, so its edge never shows above the round corners. */}
-              <div className="mx-3 -mb-section-48 flex flex-1 flex-col gap-4 rounded-t-card border border-line bg-canvas p-4 pb-section-80 md:mx-4 md:p-6 md:pb-section-80">
+              <div className="mx-3 -mb-section-48 flex flex-col gap-4 rounded-t-card border border-line bg-canvas p-4 pb-section-80 md:mx-4 md:p-6 md:pb-section-80">
                 <span aria-hidden="true" className="text-display-tablet text-accent">
                   “
                 </span>
