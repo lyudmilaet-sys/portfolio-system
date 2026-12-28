@@ -254,4 +254,10 @@ export const de: Dictionary = {
       more: "Weitere Projekte",
     },
   },
+  notFound: {
+    title: "Seite nicht gefunden | Liudmyla Khlystun",
+    heading: "Diese Seite gibt es nicht.",
+    homeButton: "Zur Startseite",
+    worksButton: "Alle Projekte ansehen",
+  },
 };

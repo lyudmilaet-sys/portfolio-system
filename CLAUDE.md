@@ -149,7 +149,7 @@
 - Затверджені тексти сайту: [docs/copy.md](docs/copy.md)
 - Німецька версія сайту (рішення й план): [docs/i18n.md](docs/i18n.md); німецькі тексти — [docs/copy-de.md](docs/copy-de.md)
 - Розкладка блоків головної поза макетом (форма заявки): [docs/homepage.md](docs/homepage.md)
-- Спільне для всіх сторінок (рамка, навігація, футер): [docs/layout.md](docs/layout.md)
+- Спільне для всіх сторінок (рамка, навігація, футер, сторінка 404): [docs/layout.md](docs/layout.md)
 - Сторінка About (`/about`): [docs/about.md](docs/about.md)
 - Сторінка Contact (`/contact`): [docs/contact.md](docs/contact.md)
 - Форма заявки: `src/app/(site)/contact/` — тексти й перевірки `validation.ts` (спільні для браузера й сервера), Server Action `actions.ts` (лист через `src/app/lib/mail.ts` і Resend на lyudmila.et@gmail.com, Reply-To — пошта відвідувача; ключ `RESEND_API_KEY` лише у Vercel і `.env.local`, не в коді), `ContactForm.tsx`

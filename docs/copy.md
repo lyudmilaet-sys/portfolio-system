@@ -125,6 +125,14 @@
 | Посилання на німецьке резюме | Lebenslauf (PDF, Deutsch) | — |
 | Заголовок біля форми | Or write to me here («write to me» — мідний `highlight`) | Або напишіть тут |
 
+## Сторінка 404
+
+Dec 28, 2026. Назва вкладки: Page not found | Liudmyla Khlystun.
+
+- Підпис: 404
+- Речення: This page doesn’t exist.
+- Кнопки: Go to home page · See all works
+
 ## Головна — форма заявки (`#contacts`)
 
 Затверджено Liudmyla, Nov 29, 2026. Звертання на ви (у DE — Sie). На сайті поки лише EN.

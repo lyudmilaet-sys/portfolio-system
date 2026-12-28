@@ -163,6 +163,15 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 | Підпис картинки (скрінрідер) | Case study | Case Study |
 | Секція внизу | More work | Weitere Projekte |
 
+## Сторінка 404
+
+| Що | EN | DE |
+| --- | --- | --- |
+| Назва вкладки | Page not found \| Liudmyla Khlystun | Seite nicht gefunden \| Liudmyla Khlystun |
+| Речення | This page doesn’t exist. | Diese Seite gibt es nicht. |
+| Кнопка на головну | Go to home page | Zur Startseite |
+| Кнопка до робіт | See all works | Alle Projekte ansehen |
+
 ## SEO: назви сторінок і описи
 
 | Сторінка | EN | DE |

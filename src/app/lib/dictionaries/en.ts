@@ -273,6 +273,13 @@ export const en = {
       more: "More work",
     },
   },
+  /** Page for an address that doesn't exist (404). */
+  notFound: {
+    title: "Page not found | Liudmyla Khlystun",
+    heading: "This page doesn’t exist.",
+    homeButton: "Go to home page",
+    worksButton: "See all works",
+  },
 };
 
 export type Dictionary = typeof en;

@@ -20,6 +20,7 @@ import { ContactIntro } from "@/components/sections/ContactIntro";
 import { Contacts } from "@/components/sections/Contacts";
 import { Hero } from "@/components/sections/Hero";
 import { MoreWork } from "@/components/sections/MoreWork";
+import { NotFound } from "@/components/sections/NotFound";
 import { WorkList } from "@/components/sections/WorkList";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
@@ -133,7 +134,7 @@ export async function caseStaticParams(locale: Locale) {
 
 export async function caseMetadata(slug: string, locale: Locale): Promise<Metadata> {
   const item = await getCase(slug, locale);
-  if (!item) return {};
+  if (!item) return notFoundMetadata(locale);
   // hreflang only to the languages the case is published in.
   const languages = (
     await Promise.all(locales.map(async (language) => ((await getPublishedCase(slug, language)) ? language : null)))
@@ -170,5 +171,23 @@ export async function CaseView({ slug, locale }: { slug: string; locale: Locale 
         <MoreWork cases={others} locale={locale} />
       </main>
     </ScrollReveal>
+  );
+}
+
+/*
+ * Not found (404): shown by src/app/(site)/not-found.tsx and src/app/(de)/not-found.tsx. A wrong case address gets
+ * here from CaseView, any other wrong address — from the catch-all pages ([...missing]) of each language, so the
+ * visitor always sees the header, the footer and their language. Next.js adds noindex itself.
+ */
+
+export function notFoundMetadata(locale: Locale): Metadata {
+  return { title: getDictionary(locale).notFound.title };
+}
+
+export function NotFoundView({ locale }: { locale: Locale }) {
+  return (
+    <main className={pageMain}>
+      <NotFound locale={locale} />
+    </main>
   );
 }
