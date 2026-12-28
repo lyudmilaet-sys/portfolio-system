@@ -16,10 +16,6 @@ export type Testimonial = {
   role: string;
   /** Language of the quote when it differs from the page's, for screen readers. */
   lang?: string;
-  /** The quote is a translation and gets the «Translated from Ukrainian» note. */
-  translated?: boolean;
-  /** The case the quote is about: its address (slug) and the link under the quote. */
-  work: { slug: string; label: string };
   /** Paragraphs of the quote, with one phrase in copper. */
   quote: RichText[];
 };
@@ -194,14 +190,11 @@ export const en = {
     },
     testimonials: {
       title: "What people say",
-      /** Shown under a quote that is a translation. The originals: docs/copy.md, «Відгуки». */
-      translated: "Translated from Ukrainian",
+      /** Two quotes are translated from Ukrainian. The originals: docs/copy.md, «Відгуки». */
       items: [
         {
           name: "Olya Khodakovska",
           role: "Head of E-commerce, Old Lion Publishing House",
-          translated: true,
-          work: { slug: "old-lion-book-app", label: "Old Lion case study" },
           quote: [
             ["The work (Book Mobile App) is well structured, with carefully thought-out logic. It is vivid and dynamic, and I liked it."],
             [
@@ -214,7 +207,6 @@ export const en = {
         {
           name: "Kyrylo Tarasenko",
           role: "Design Mentor, GoIT",
-          work: { slug: "old-lion-book-app", label: "Old Lion case study" },
           quote: [
             [
               "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with ",
@@ -226,13 +218,11 @@ export const en = {
         {
           name: "Liliia Pipiia",
           role: "Mentor, GoIT",
-          translated: true,
-          work: { slug: "portfolio-website", label: "Portfolio case study" },
           quote: [
             [
-              "You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates ",
+              "During your studies, you showed responsibility, attention to detail and a genuine desire to grow. You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates ",
               { highlight: "your skills in design and in working with AI" },
-              ".",
+              ". It was a real pleasure to be your mentor and to watch your professional growth!",
             ],
           ],
         },

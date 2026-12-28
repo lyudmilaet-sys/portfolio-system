@@ -1,15 +1,13 @@
-import Link from "next/link";
 import { getDictionary } from "@/app/lib/dictionaries";
-import { localePath, type Locale } from "@/app/lib/i18n";
-import { textLinkClass } from "./links";
+import type { Locale } from "@/app/lib/i18n";
 import { Rich } from "./Rich";
 
 /**
  * About page (/about), #testimonials: three quotes from people Liudmyla worked with, between #ai and #next.
  * Equal cards: one column, then three in a row from `xl` (narrower columns make them taller than the screen).
  * Each quote is a figure (blockquote + figcaption) with a decorative `line` border and no fill (the #ai cards above
- * are filled, and the copper phrases need `canvas`), a large accent quote mark, one phrase in copper and a link to
- * the case it is about. Quotes translated from Ukrainian carry a note under the text. Layout: docs/about.md, «Відгуки».
+ * are filled, and the copper phrases need `canvas`), a large accent quote mark and one phrase in copper.
+ * Layout: docs/about.md, «Відгуки».
  */
 export function AboutTestimonials({ locale }: { locale: Locale }) {
   const { testimonials: text } = getDictionary(locale).about;
@@ -32,19 +30,10 @@ export function AboutTestimonials({ locale }: { locale: Locale }) {
                   </p>
                 ))}
               </blockquote>
-              {item.translated && <p className="text-caption text-ink-muted">{text.translated}</p>}
-              {/* The caption sits at the bottom, so names and links line up when the quotes differ in length. */}
-              <figcaption className="mt-auto flex flex-col items-start gap-4">
-                <span className="flex flex-col gap-2">
-                  <span className="text-body font-medium">{item.name}</span>
-                  <span className="text-caption text-ink-muted">{item.role}</span>
-                </span>
-                <Link href={localePath(locale, `/work/${item.work.slug}`)} className={`text-body font-medium ${textLinkClass}`}>
-                  {item.work.label}{" "}
-                  <span aria-hidden="true" className="text-accent">
-                    →
-                  </span>
-                </Link>
+              {/* The caption sits at the bottom, so the names line up when the quotes differ in length. */}
+              <figcaption className="mt-auto flex flex-col gap-2">
+                <span className="text-body font-medium">{item.name}</span>
+                <span className="text-caption text-ink-muted">{item.role}</span>
               </figcaption>
             </figure>
           </li>

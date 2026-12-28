@@ -170,14 +170,11 @@ export const de: Dictionary = {
     },
     testimonials: {
       title: "Was andere sagen",
-      /** Shown under a quote that is a translation. The originals: docs/copy.md, «Відгуки». */
-      translated: "Aus dem Ukrainischen übersetzt",
+      /** Two quotes are translated from Ukrainian. The originals: docs/copy.md, «Відгуки». */
       items: [
         {
           name: "Olya Khodakovska",
           role: "Head of E-Commerce, Verlag Old Lion",
-          translated: true,
-          work: { slug: "old-lion-book-app", label: "Case Study Old Lion" },
           quote: [
             ["Die Arbeit (Book Mobile App) ist gut strukturiert und hat eine durchdachte Logik. Sie ist lebendig und dynamisch und hat mir gefallen."],
             [
@@ -192,7 +189,6 @@ export const de: Dictionary = {
           role: "Design-Mentor, GoIT",
           // The author's own words, in English on both pages.
           lang: "en",
-          work: { slug: "old-lion-book-app", label: "Case Study Old Lion" },
           quote: [
             [
               "It was a pleasure to work with Liudmyla on a project for the Old Lion Publishing House. The final case combines a thoughtful user experience with ",
@@ -204,13 +200,11 @@ export const de: Dictionary = {
         {
           name: "Liliia Pipiia",
           role: "Mentorin, GoIT",
-          translated: true,
-          work: { slug: "portfolio-website", label: "Case Study Portfolio" },
           quote: [
             [
-              "Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die ",
+              "Während der Ausbildung haben Sie Verantwortungsbewusstsein, Sorgfalt im Detail und den aufrichtigen Wunsch gezeigt, sich weiterzuentwickeln. Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die ",
               { highlight: "Ihre Fähigkeiten im Design und in der Arbeit mit KI" },
-              " zeigt.",
+              " zeigt. Es war mir eine große Freude, Ihre Mentorin zu sein und Ihre berufliche Entwicklung zu verfolgen!",
             ],
           ],
         },
