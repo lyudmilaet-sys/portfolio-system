@@ -84,7 +84,7 @@
 - **Відступи в компонентах:** кроки 2, 3, 4, 6, 8 у класах = 8, 12, 16, 24, 32 px (`gap-2`, `px-6`, `py-3`, `p-8`).
 - **Розкладка сторінки** (лише в `src/app/_views/*` і секціях `src/components/sections/*`; не в компонентах системи): ширини `max-w-content` (1280), `max-w-headline` (660), `max-w-lead` (640), `w-photo` / `max-w-photo` (320); секційні відступи `section-40`, `section-48`, `section-64`, `section-80`, `section-96`, `section-120` (`pt-section-64`, `gap-section-96`, `px-section-80`). Брейкпоінти — стандартні `md`, `lg`, `xl`.
 - **Радіуси:** `rounded-control` (пігулка: кнопки, поля, контур фокусу посилань), `rounded-card` (24: картки, фото, панель меню).
-- **Форма кишені** (лише WorkCard): `rounded-sheet` (12, аркуш), `rounded-t-pocket` (48, верх передньої стінки), `rounded-t-seam` (40, верх пунктирного шва на ній), `inset-x-sheet-inset` (12%), `h-pocket-front` (58%).
+- **Форма кишені** (WorkCard; низ карток відгуків `AboutTestimonials` — та сама стінка зі швом, висота за текстом): `rounded-sheet` (12, аркуш), `rounded-t-pocket` (48, верх передньої стінки), `rounded-t-seam` (40, верх пунктирного шва на ній), `inset-x-sheet-inset` (12%), `h-pocket-front` (58%).
 - **Пропорції:** `aspect-cover` (2:1, обкладинка кейсу), `aspect-portrait` (5:6, фото).
 - **Підкреслення посилань:** утиліта `link-underline` у `globals.css` (2 px, відступ 8 px), колір через `decoration-*`.
 - **Рух:** `animate-marquee` (оберт біжучого рядка) лише з `motion-safe:`; утиліта `animation-paused` у `globals.css` зупиняє анімацію. Кожен рух довше 5 с має кнопку паузи й вимикається для «зменшити рух».
@@ -136,7 +136,7 @@
 - **Стани:** кожен інтерактивний елемент має default, hover, focus і disabled (якщо дію можна вимкнути); поле форми — ще й помилку. Вимкнена кнопка — через `aria-disabled` з поясненням `disabledReason`, не атрибут `disabled`.
 - **Контур фокусу:** `outline-ink` стоїть постійно (на смузі `accent` — `outline-canvas`), при фокусі вмикається лише товщина `outline-2`. Відступ `outline-offset-2` для кнопок і полів, `outline-offset-4` для текстових посилань і карток. Кнопки й посилання — `focus-visible:`, поля — `focus:`.
 - **Межі:** декоративна `border-line` — 1 px (виняток — пунктирний шов кишені, 2 px); межа контролів `ink-muted` — 2 px (`border-2` або `ring-2 ring-inset`).
-- **Дозволений виняток без токена:** `z-10` для панелі меню.
+- **Дозволені винятки без токена:** `z-10` для панелі меню; `-z-10` для задньої стінки кишені у відгуках (у межах картки з `isolate`).
 - **Картинки** лежать у `src/assets` і імпортуються (`import cover from "@/assets/cover-old-lion.png"`); не з `public`. Виняток — картинки кейсів з Keystatic: їх кладе сама CMS у `public/images/work/<slug>/`. Перевіряти справжній формат файлу.
 - **Посилання на сторінки, яких ще немає,** — якорі на секції (`#cases`), без 404.
 - **Після змін у компоненті** в тому ж кроці оновлювати його історію (`argTypes`, `args`) і Docs; після змін `@theme` — сторінку `Foundations/Tokens`. Якщо Storybook не бачить нових класів — повторно зберегти `src/app/globals.css`.

@@ -220,8 +220,8 @@ export const en = {
           role: "Mentor, GoIT",
           quote: [
             [
-              "During your studies, you showed responsibility, attention to detail and a genuine desire to grow. You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates ",
-              { highlight: "your skills in design and in working with AI" },
+              "You worked constructively with feedback, looked for solutions and improved your project at every stage. The result is a professional portfolio website that demonstrates ",
+              { highlight: "your skills in design and in working with\u00a0AI" },
               ". It was a real pleasure to be your mentor and to watch your professional growth!",
             ],
           ],

@@ -202,7 +202,7 @@ export const de: Dictionary = {
           role: "Mentorin, GoIT",
           quote: [
             [
-              "Während der Ausbildung haben Sie Verantwortungsbewusstsein, Sorgfalt im Detail und den aufrichtigen Wunsch gezeigt, sich weiterzuentwickeln. Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die ",
+              "Sie sind konstruktiv mit Feedback umgegangen, haben nach Lösungen gesucht und Ihr Projekt in jeder Phase verbessert. Das Ergebnis ist eine professionelle Portfolio-Website, die ",
               { highlight: "Ihre Fähigkeiten im Design und in der Arbeit mit KI" },
               " zeigt. Es war mir eine große Freude, Ihre Mentorin zu sein und Ihre berufliche Entwicklung zu verfolgen!",
             ],
