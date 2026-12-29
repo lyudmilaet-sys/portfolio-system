@@ -35,8 +35,9 @@ Für Struktur, Design und Inhalte war ich allein verantwortlich. Claude lieferte
 ## Wie ich mit KI gearbeitet habe
 
 - **Tools.** Figma für den ersten Bildschirm und die Farben, Claude Code für den Code, Storybook für das Designsystem, Keystatic zum Bearbeiten der Case Studies, GitHub und Vercel für die Veröffentlichung.
-- **Prompt 1:** „Gestalte die Plätze für die Case Studies wie Mappen.“ Claude entwarf gewöhnliche Mappen, also bat ich um andere Formen. Von vier Varianten empfahl Claude zwei, ich entschied mich für eine andere: die Tasche.
-- **Prompt 2:** „Füge einen einfachen, weichen Übergang zwischen den Seiten der Website hinzu: eine leichte Überblendung, wenn ich einem Link folge. Ohne komplizierte Effekte. Den Admin-Bereich /keystatic nicht anfassen.“ Die Seiten flackerten und sprangen; erst ein weiterer Prompt behob das.
+- **Prompt 1:** “Turn the first screen from the attached mockup screenshot into code.” Die erste Version kam meinem Entwurf nahe. Später ließ ich den Bildschirm aus Komponenten des Designsystems neu aufbauen, damit alle Seiten denselben Regeln folgen.
+- **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” Zuerst standen dort Platzhalter-Zitate. Ich habe sie durch drei echte Referenzen ersetzt, kürzen lassen und für die Karten die Taschenform gewählt.
+- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” Der Status war „Ready“, die Website war gebaut. Ein erfolgreicher Build zeigt aber nicht jedes Problem, wie der nächste Punkt beweist.
 - **Wo die KI falsch lag.** Einen Tag nach einer Veröffentlichung verschwanden meine Case Studies von der Website: Claude hatte übersehen, dass ihre Dateien nicht auf dem Server lagen. Danach behob Claude den Fehler und ergänzte eine Absicherung.
 
 ![Die Seiten Home, About, Works und Contact neben den Zahlen: 4 Hauptseiten, 2 Sprachen, 8 Farben, 8 Textstile, 7 Komponenten](/images/work/portfolio-website/numbers-pockets.webp)

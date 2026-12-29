@@ -41,8 +41,9 @@ I was solely responsible for the structure, design and content. Claude produced 
 ## How I worked with AI
 
 - **Tools.** Figma for the first screen and the colours, Claude Code for the code, Storybook for the design system, Keystatic for editing the case studies, GitHub and Vercel for publishing.
-- **Prompt 1:** “Make the spaces for the case studies look like folders.” Claude drew ordinary folders, so I asked for other shapes. It recommended two of the four options, but I chose a different one: the pocket.
-- **Prompt 2:** “Add a simple, smooth transition between the site’s pages: a light crossfade when I follow a link. No complex effects. Don’t touch the /keystatic admin.” The screens flickered and jumped, and it took one more prompt to fix that.
+- **Prompt 1:** “Turn the first screen from the attached mockup screenshot into code.” The first version was close to my mockup. Later I had the screen rebuilt from design system components, so that every page follows the same rules.
+- **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” The section first had placeholder quotes. I replaced them with three real reviews, had them shortened and chose a pocket shape for the cards.
+- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” The status was “Ready” and the site was built. But a successful build doesn’t show every problem, as the next point proves.
 - **Where AI got it wrong.** A day after a release, my case studies disappeared from the live site: Claude had missed that their files were not on the server. It then fixed this and added a safeguard.
 
 ![The Home, About, Works and Contact pages next to the numbers: 4 main pages, 2 languages, 8 colours, 8 text styles, 7 components](/images/work/portfolio-website/numbers-pockets.webp)
