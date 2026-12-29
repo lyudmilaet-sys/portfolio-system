@@ -21,30 +21,50 @@ draft: false
 
 ![HealthMate dashboard «How am I today?» on a laptop](/images/work/healthmate-web-service/summary-product.webp)
 
-## Product and goal
+HealthMate is my course project at GoIT School: a web service that tracks sleep, water, nutrition, activity, mood and energy. The task was to help busy people understand how they feel today and take one small step. I designed a first version, then reworked it into 25 screens for web and mobile.
 
-HealthMate is my course project at GoIT School: a web service for tracking sleep, water intake, nutrition, physical activity, mood and energy levels. My goal was to help people quickly understand how they feel today and suggest one manageable step towards a healthier habit.
+![Persona card of Sergii, 34, who wants energy for his family and has no time to analyse data, next to the HealthMate day score and gentle notifications on two phones](/images/work/healthmate-web-service/desk-sergii.webp)
+
+## The task and its limits
+
+My main persona is Sergii, 34, a new father. He wants energy for his family but has no time to analyse data. MapMyFitness, MyHealthMate.ai and Lifesum focus on workouts, medical data or diets, not on the whole day.
+
+The brief set the personas and six trackers. It was a study project, so I haven’t tested it with users yet.
 
 ![The HealthMate user flow in five steps, with the dashboard below it as a greyscale wireframe and as the finished UI design](/images/work/healthmate-web-service/desk-flow.webp)
 
-## How I worked
+## My role
 
-I worked through the brief and compared three products: MapMyFitness, MyHealthMate.ai and Lifesum. My main persona is Sergii, 34, a new father who wants energy for his family but has no time to analyse data. I mapped his journey from sign-up and choosing goals to daily logging and viewing progress. I started with greyscale wireframes to focus on structure, then designed the interface and adapted the main scenarios for smartphones.
+I worked on my own, from competitor analysis and user flow to wireframes, UI and a design system in Figma. Claude helped with the UI design. I checked the screens against WCAG 2.2 AA.
 
-![Four HealthMate mobile screens on a wooden desk: the day score, the quick log sheet, gentle notifications and reminder settings](/images/work/healthmate-web-service/desk-decisions.webp)
+![Before: five equal metric cards under «How am I today?». After: a day score of 68 with a short explanation and one step, a 10-minute walk](/images/work/healthmate-web-service/desk-day-change.webp)
 
-## Key decisions
+## Decision 1: one answer instead of five numbers
 
-The products I compared focus on workouts, diets or medical data. I built HealthMate around one question instead: how am I today? The day score gives the answer, and one short tip suggests the next step. Logging takes a few taps, and meals are logged without counting calories. Reminders are gentle and respect quiet hours, and the service asks for consent to process health data separately.
+In the first version, “How am I today?” led to five equal cards, and Sergii had to work out the answer himself. Now a day score answers first, with a short reason and one step for today.
 
-![A laptop on a wooden desk showing the HealthMate design system: colours, buttons, statuses and metric cards](/images/work/healthmate-web-service/desk-system.webp)
+![Before: the sleep and water trackers show only weekly charts. After: sleep times and glasses of water can be logged right on the cards](/images/work/healthmate-web-service/desk-tracker-change.webp)
 
-## Tools
+## Decision 2: quick logging instead of more charts
 
-In Figma I built the user flow, created the layouts and put together a design system with reusable components, text styles and variables. I worked with Claude on the UI design. I checked the interface for accessibility against the WCAG 2.2 AA guidelines.
+The Trackers page used to show weekly charts, much like Analytics. I moved the trends to Analytics and left Trackers for logging: a glass of water takes one tap, and meals need no calorie counting.
+
+![Before: a sign-up form without consent. After: a sign-up form with a separate checkbox for processing health data](/images/work/healthmate-web-service/desk-consent-change.webp)
+
+## Decision 3: separate consent instead of a plain sign-up
+
+The first sign-up form didn’t ask for consent at all. Health data is sensitive, so the new form asks for it separately and says it can be withdrawn at any time.
 
 ![HealthMate analytics for the week on a desktop screen and on a phone](/images/work/healthmate-web-service/desk-analytics.webp)
 
 ## Outcome
 
-I designed 25 screens: 17 for desktop and 8 for mobile. On the home screen you can see how your day is going, quickly log an entry and get a personal tip, and in analytics you can follow changes over a week or a month. This project taught me that clarity matters more than the amount of data. The next step is to test my ideas with real users.
+The design covers 17 desktop and 8 mobile screens, from sign-up to weekly analytics.
+
+After launch, I would measure how many daily tips people complete or turn into a reminder, because one small step a day is the main goal.
+
+![A laptop on a wooden desk showing the HealthMate design system: colours, buttons, statuses and metric cards](/images/work/healthmate-web-service/desk-system.webp)
+
+## What I learned
+
+Clarity matters more than the amount of data. My first version also missed nutrition, although the brief asked for it. Next time, I would check the screens against the brief earlier and test the day score with real people.

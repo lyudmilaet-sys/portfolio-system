@@ -16,30 +16,50 @@ coverAlt: >-
 
 ![HealthMate-Dashboard „How am I today?“ auf einem Laptop](/images/work/healthmate-web-service/summary-product.webp)
 
-## Produkt und Ziel
+HealthMate ist mein Kursprojekt an der GoIT School: ein Webservice, der Schlaf, Wasser, Ernährung, Aktivität, Stimmung und Energie erfasst. Die Aufgabe war, Menschen mit wenig Zeit zu zeigen, wie es ihnen heute geht und welcher kleine Schritt guttut. Ich habe eine erste Version gestaltet und sie dann zu 25 Screens für Web und Smartphone überarbeitet.
 
-HealthMate ist mein Kursprojekt an der GoIT School: ein Webservice, mit dem man Schlaf, Wasseraufnahme, Ernährung, körperliche Aktivität, Stimmung und Energielevel im Blick behält. Mein Ziel war es, Menschen zu helfen, schnell zu verstehen, wie es ihnen heute geht, und ihnen einen machbaren Schritt hin zu einer gesünderen Gewohnheit vorzuschlagen.
+![Persona-Karte von Sergii, 34, der Energie für seine Familie möchte und keine Zeit für Datenanalyse hat, daneben Tageswert und sanfte Benachrichtigungen von HealthMate auf zwei Smartphones](/images/work/healthmate-web-service/desk-sergii.webp)
+
+## Aufgabe und Rahmen
+
+Meine wichtigste Persona ist Sergii, 34, der gerade Vater geworden ist. Er wünscht sich Energie für seine Familie, hat aber keine Zeit, Daten auszuwerten. MapMyFitness, MyHealthMate.ai und Lifesum konzentrieren sich auf Training, medizinische Daten oder Ernährung, nicht auf den ganzen Tag.
+
+Personas und sechs Tracker waren im Briefing vorgegeben. Es war ein Lernprojekt, deshalb habe ich es noch nicht mit Nutzern getestet.
 
 ![Der User Flow von HealthMate in fünf Schritten, darunter das Dashboard als graues Wireframe und als fertiges UI-Design](/images/work/healthmate-web-service/desk-flow.webp)
 
-## Wie ich gearbeitet habe
+## Meine Rolle
 
-Ich habe das Briefing durchgearbeitet und drei Produkte verglichen: MapMyFitness, MyHealthMate.ai und Lifesum. Meine wichtigste Persona ist Sergii, 34, der gerade Vater geworden ist: Er wünscht sich Energie für seine Familie, hat aber keine Zeit, Daten auszuwerten. Ich habe seinen Weg von der Registrierung und der Wahl der Ziele bis zur täglichen Erfassung und zur Fortschrittsansicht abgebildet. Begonnen habe ich mit Wireframes in Graustufen, um mich auf die Struktur zu konzentrieren, dann das Interface gestaltet und die wichtigsten Szenarien für Smartphones angepasst.
+Ich habe allein gearbeitet: von Wettbewerbsanalyse und User Flow bis zu Wireframes, UI und Designsystem in Figma. Claude hat beim UI-Design geholfen. Die Screens habe ich anhand der WCAG 2.2 AA geprüft.
 
-![Vier mobile HealthMate-Screens auf einem Holztisch: Tageswert, schnelle Erfassung, sanfte Benachrichtigungen und Einstellungen für Erinnerungen](/images/work/healthmate-web-service/desk-decisions.webp)
+![Vorher: fünf gleich große Kennzahlen-Karten unter „How am I today?“. Nachher: ein Tageswert von 68 mit kurzer Erklärung und einem Schritt, einem 10-minütigen Spaziergang](/images/work/healthmate-web-service/desk-day-change.webp)
 
-## Wichtige Entscheidungen
+## Entscheidung 1: eine Antwort statt fünf Zahlen
 
-Die verglichenen Produkte konzentrieren sich auf Training, Ernährung oder medizinische Daten. HealthMate habe ich stattdessen um eine Frage herum aufgebaut: Wie geht es mir heute? Der Tageswert gibt die Antwort, und ein kurzer Tipp zeigt den nächsten Schritt. Die Erfassung braucht nur wenige Fingertipps, und Mahlzeiten trägt man ein, ohne Kalorien zu zählen. Erinnerungen sind sanft und halten sich an Ruhezeiten, und die Einwilligung zur Verarbeitung von Gesundheitsdaten wird separat eingeholt.
+In der ersten Version führte „How am I today?“ zu fünf gleichwertigen Karten, und Sergii musste die Antwort selbst herausfinden. Jetzt antwortet zuerst ein Tageswert, mit kurzer Begründung und einem Schritt für heute.
 
-![Ein Laptop auf einem Holztisch zeigt das Designsystem von HealthMate: Farben, Buttons, Status und Kennzahlen-Karten](/images/work/healthmate-web-service/desk-system.webp)
+![Vorher: Die Tracker für Schlaf und Wasser zeigen nur Wochendiagramme. Nachher: Schlafzeiten und Wassergläser lassen sich direkt auf den Karten eintragen](/images/work/healthmate-web-service/desk-tracker-change.webp)
 
-## Tools
+## Entscheidung 2: schnell eintragen statt noch mehr Diagramme
 
-In Figma habe ich den User Flow aufgebaut, die Layouts erstellt und ein Designsystem mit wiederverwendbaren Komponenten, Textstilen und Variablen zusammengestellt. Am UI-Design habe ich mit Claude gearbeitet. Die Barrierefreiheit des Interface habe ich anhand der Richtlinien WCAG 2.2 AA geprüft.
+Die Tracker-Seite zeigte früher Wochendiagramme, ähnlich wie die Analyse. Die Trends habe ich in die Analyse verschoben, die Tracker sind nur noch zum Eintragen da: Ein Glas Wasser braucht einen Tipp, und bei Mahlzeiten zählt man keine Kalorien.
+
+![Vorher: ein Registrierungsformular ohne Einwilligung. Nachher: ein Formular mit eigenem Kontrollkästchen für die Verarbeitung von Gesundheitsdaten](/images/work/healthmate-web-service/desk-consent-change.webp)
+
+## Entscheidung 3: eigene Einwilligung statt einfacher Registrierung
+
+Das erste Registrierungsformular fragte gar nicht nach einer Einwilligung. Gesundheitsdaten sind sensibel, deshalb holt das neue Formular sie separat ein und weist darauf hin, dass man sie jederzeit widerrufen kann.
 
 ![Die Wochenanalyse von HealthMate auf einem Desktop-Bildschirm und auf einem Smartphone](/images/work/healthmate-web-service/desk-analytics.webp)
 
 ## Ergebnis
 
-Ich habe 25 Screens gestaltet: 17 für den Desktop und 8 für Mobilgeräte. Auf dem Startbildschirm sieht man, wie der Tag läuft, kann schnell einen Eintrag erfassen und einen persönlichen Tipp erhalten; in der Analyse lassen sich Veränderungen über eine Woche oder einen Monat verfolgen. In diesem Projekt habe ich gelernt, dass Klarheit wichtiger ist als die Menge an Daten. Der nächste Schritt ist, meine Ideen mit echten Nutzern zu testen.
+Das Design umfasst 17 Desktop- und 8 mobile Screens, von der Registrierung bis zur Wochenanalyse.
+
+Nach dem Launch würde ich messen, wie viele Tagestipps umgesetzt oder als Erinnerung gespeichert werden, denn ein kleiner Schritt pro Tag ist das wichtigste Ziel.
+
+![Ein Laptop auf einem Holztisch zeigt das Designsystem von HealthMate: Farben, Buttons, Status und Kennzahlen-Karten](/images/work/healthmate-web-service/desk-system.webp)
+
+## Was ich gelernt habe
+
+Klarheit ist wichtiger als die Menge an Daten. In meiner ersten Version fehlte außerdem die Ernährung, obwohl das Briefing sie verlangte. Nächstes Mal würde ich die Screens früher mit dem Briefing abgleichen und den Tageswert mit echten Menschen testen.
