@@ -36,33 +36,10 @@ Für Struktur, Design und Inhalte war ich allein verantwortlich. Claude lieferte
 
 ## Wie ich mit KI gearbeitet habe
 
-### Tools
-
-- **Figma:** das Layout des ersten Bildschirms, die Farbpalette und die Design-Tokens.
-- **Claude Code:** der gesamte Code, Entwürfe für einen Teil der Texte, die deutsche Übersetzung und Prüfungen der fertigen Seiten.
-- **Storybook:** ein Katalog des Designsystems, in dem ich jede Komponente und ihre Zustände prüfe.
-- **Keystatic:** ein Admin-Bereich, in dem ich die Case Studies bearbeite, ohne den Code anzufassen.
-- **GitHub und Vercel:** Versionsverlauf und Veröffentlichung.
-
-### Zwei Prompts
-
-**1. Die Cover der Case Studies.** „Gestalte die Plätze für die Case Studies wie Mappen.“
-
-Claude entwarf gewöhnliche Mappen mit Reiter. Mein nächster Prompt lautete: „Kannst du eine andere Form für die Mappen vorschlagen?“ Ich bekam vier Varianten. Claude empfahl zwei andere, ich entschied mich für die Tasche, aus der oben das Projekt herausschaut. Heute ist sie auf jeder Projektkarte zu sehen, und beim Darüberfahren gleitet das Projekt heraus.
-
-**2. Der Wechsel zwischen den Seiten.** „Füge einen einfachen, weichen Übergang zwischen den Seiten der Website hinzu: eine leichte Überblendung, wenn ich einem Link folge. Ohne komplizierte Effekte. Den Admin-Bereich /keystatic nicht anfassen.“
-
-Der Code bestand die Prüfungen von Claude, doch im Browser sah ich ein Problem. Mein nächster Prompt lautete: „Die Bildschirme flackern und springen beim Wechsel von Seite zu Seite. Entferne das.“ Jetzt wird der ganze Bildschirm als ein Bild überblendet.
-
-### Wo die KI falsch lag
-
-Einen Tag nach einer Veröffentlichung verschwanden meine Case Studies von der Website: Die Projektseite war leer, und Case-Seiten zeigten den Fehler 404. Claude hatte die Seiten so gebaut, dass der Server sie einmal am Tag erneuert, aber die Dateien mit den Texten lagen dort nicht. Bei den Prüfungen vor der Veröffentlichung war das nicht aufgefallen. Bemerkt habe ich es, als ich meine eigene Website öffnete. Claude fand dann die Ursache, ergänzte die fehlenden Dateien und eine Absicherung: Lassen sich die Dateien nicht lesen, bleibt die letzte funktionierende Seite online.
-
-## Der Plan aus Woche 1 und das Ergebnis
-
-- **Was ich geplant hatte.** Sechs Seiten: Startseite, drei Case Studies, „Über mich“ und Kontakt. Die Startseite hatte neun Blöcke, darunter Fähigkeiten, meine Arbeit mit KI und Referenzen, dazu Akzente mit violettem Farbverlauf. Die Überschrift lautete „Ich mache Komplexes verständlich – durch Design und KI“.
-- **Was daraus wurde.** Startseite, „Über mich“, Projekte und Kontakt sowie vier Case Studies, alles auf Englisch und Deutsch. Die Startseite ist kürzer: erster Bildschirm, Case Studies, Laufband mit Arbeitsbereichen, ein kurzer Text über mich und das Kontaktformular. Die Farben sind warme Mokkatöne.
-- **Was sich geändert hat und warum.** Den Block mit den Fähigkeiten habe ich entfernt, weil er das Laufband wiederholte. Meine Arbeit mit KI und die Referenzen stehen jetzt auf der Seite „Über mich“, damit die Case Studies zuerst kommen. Mokka ersetzte Violett, weil die warme, ruhige Stimmung besser zu meiner Geschichte als Lehrerin passt. Die Überschrift habe ich geändert, weil die erste meine Arbeitsweise beschrieb und nicht das Ergebnis.
+- **Tools.** Figma für den ersten Bildschirm und die Farben, Claude Code für den Code, Storybook für das Designsystem, Keystatic zum Bearbeiten der Case Studies, GitHub und Vercel für die Veröffentlichung.
+- **Prompt 1:** „Gestalte die Plätze für die Case Studies wie Mappen.“ Claude entwarf gewöhnliche Mappen, also bat ich um andere Formen. Von vier Varianten empfahl Claude zwei, ich entschied mich für eine andere: die Tasche.
+- **Prompt 2:** „Füge einen einfachen, weichen Übergang zwischen den Seiten der Website hinzu: eine leichte Überblendung, wenn ich einem Link folge. Ohne komplizierte Effekte. Den Admin-Bereich /keystatic nicht anfassen.“ Die Seiten flackerten und sprangen; erst ein weiterer Prompt behob das.
+- **Wo die KI falsch lag.** Einen Tag nach einer Veröffentlichung verschwanden meine Case Studies von der Website: Claude hatte übersehen, dass ihre Dateien nicht auf dem Server lagen. Danach behob Claude den Fehler und ergänzte eine Absicherung.
 
 ![Die Seiten Home, About, Works und Contact neben den Zahlen: 4 Hauptseiten, 2 Sprachen, 8 Farben, 8 Textstile, 7 Komponenten](/images/work/portfolio-website/numbers-pockets.webp)
 

@@ -42,33 +42,10 @@ I was solely responsible for the structure, design and content. Claude produced 
 
 ## How I worked with AI
 
-### Tools
-
-- **Figma:** the layout of the first screen, the colour palette and the design tokens.
-- **Claude Code:** all the code, drafts of some texts, the German translation and checks of the finished pages.
-- **Storybook:** a catalogue of the design system, where I check every component and its states.
-- **Keystatic:** an admin panel where I edit the case studies without touching the code.
-- **GitHub and Vercel:** version history and publishing.
-
-### Two prompts
-
-**1. The case covers.** “Make the spaces for the case studies look like folders.”
-
-Claude drew ordinary folders with a tab. My next prompt was: “Can you suggest another folder shape?” I got four options. Claude recommended two others, but I chose the pocket, with the case peeking out of the top. It is now on every case card, and on hover the case slides out.
-
-**2. Moving between pages.** “Add a simple, smooth transition between the site’s pages: a light crossfade when I follow a link. No complex effects. Don’t touch the /keystatic admin.”
-
-The code passed Claude’s checks, but in the browser I saw a problem. My next prompt was: “The screens flicker and jump when I go from page to page. Remove this.” Now the whole screen fades as one picture.
-
-### Where AI got it wrong
-
-One day after a release, my case studies disappeared from the live site: the Works page was empty and case pages showed a 404 error. Claude had built the pages so that they refreshed on the server once a day, but the files with the case texts were not there. Its checks before publishing had not caught this. I noticed it when I opened my own site. Claude then found the cause, added the missing files and a safeguard: if the files can’t be read, the last working page stays online.
-
-## The week 1 plan and the result
-
-- **What I planned.** Six pages: Home, three case studies, About and Contact. The home page had nine blocks, including skills, my work with AI and testimonials, and accents in a purple gradient. The headline was “I make the complex clear, through design and AI”.
-- **What I got.** Home, About, Works and Contact, plus four case studies, all in English and German. The home page is shorter: the first screen, case studies, a scrolling strip of work areas, a short About me and the contact form. The palette is warm mocha.
-- **What changed and why.** I removed the skills block because it repeated the scrolling strip. My work with AI and the testimonials moved to the About page, so that the case studies come first. Mocha replaced purple because its warm, calm mood suits my teaching story better. I changed the headline because the first one described my approach, not the result.
+- **Tools.** Figma for the first screen and the colours, Claude Code for the code, Storybook for the design system, Keystatic for editing the case studies, GitHub and Vercel for publishing.
+- **Prompt 1:** “Make the spaces for the case studies look like folders.” Claude drew ordinary folders, so I asked for other shapes. It recommended two of the four options, but I chose a different one: the pocket.
+- **Prompt 2:** “Add a simple, smooth transition between the site’s pages: a light crossfade when I follow a link. No complex effects. Don’t touch the /keystatic admin.” The screens flickered and jumped, and it took one more prompt to fix that.
+- **Where AI got it wrong.** A day after a release, my case studies disappeared from the live site: Claude had missed that their files were not on the server. It then fixed this and added a safeguard.
 
 ![The Home, About, Works and Contact pages next to the numbers: 4 main pages, 2 languages, 8 colours, 8 text styles, 7 components](/images/work/portfolio-website/numbers-pockets.webp)
 
