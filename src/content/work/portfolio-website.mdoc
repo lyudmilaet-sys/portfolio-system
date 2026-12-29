@@ -18,6 +18,8 @@ imagesAboveHeadings: true
 draft: false
 ---
 
+Course project at GoIT School: my own portfolio website, live and in use.
+
 ![The portfolio home page in a browser window and on a phone](/images/work/portfolio-website/home-pockets.webp)
 
 I designed and launched my own portfolio website in English and German. My goal was for a recruiter to understand who I am and open a case study within 30 seconds. I planned the structure and designed the interface and design system, while Claude wrote the code under my direction.
@@ -37,6 +39,61 @@ I was solely responsible for the structure, design and content. Claude produced 
 - **A headline about value.** I replaced “I make the complex clear, through design and AI” with “I design intuitive products that people like and that work for business.” The new headline speaks about the result, not just my approach.
 - **A shorter home page.** I reworked the skills block several times, then removed it because it repeated the scrolling strip of work areas. I placed my AI workflow and testimonials on the About page: the case studies should spark interest first, and the details are for those who want to know more.
 - **Visitors choose the language.** I decided against detecting the browser language and added an EN / DE switch instead. This way, a link always opens in the language I shared it in.
+
+## How I worked with AI
+
+### Tools
+
+- **Figma:** the layout of the first screen, the colour palette and the design tokens.
+- **Claude Code:** all the code, drafts of some texts, the German translation and checks of the finished pages.
+- **Storybook:** a catalogue of the design system, where I check every component and its states.
+- **Keystatic:** an admin panel where I edit the case studies without touching the code.
+- **GitHub and Vercel:** version history and publishing.
+
+### Three prompts, word for word
+
+I write to Claude in Ukrainian, so the prompts are in the original, with a short explanation in English.
+
+**1. The headline.** I asked for five headlines with subheadings, based only on facts I had listed, with word limits and a list of banned clichés.
+
+“На основі списку фактів напиши 5 варіантів заголовка першого екрана, до кожного — підзаголовок. Умови:
+
+- заголовок до 10 слів, підзаголовок до 25 слів;
+- заголовок каже, що я роблю і для кого; сама назва ролі UX/UI Designer AI UX/UI Engineer без продовження не підходить;
+- використовуй тільки факти зі списку; чого там немає, не вигадуй;
+- без слів «унікальний», «інноваційний», «креативний», «ключовий», «бездоганний», «пристрасть»;
+- без конструкцій «не лише…, а й…» і без переліків із трьох прикметників;
+- без тире всередині речення.
+
+Під кожним варіантом одним рядком напиши, на який факт він спирається.”
+
+Claude gave me five options with the fact behind each one. In my next prompts I combined the second and the fifth and asked to add my teaching background. Then I rewrote the ending myself: “products that convert” became “work for business”, because I have no conversion figures to show.
+
+**2. The skills block.** I didn’t quite like the skill tags and asked what would happen if I removed them altogether.
+
+“щось мені ці пігулки не зовсім подобаються. А якщо їх прибрати взагалі? Що ти думаєш?”
+
+Claude compared the tags with the rest of the page and showed that almost all of them repeated the scrolling strip or the About me text. I had the block and its component removed.
+
+**3. Moving between pages.** I asked for a simple, soft crossfade between pages, without complex effects.
+
+“Додай простий плавний перехід між сторінками сайту — легке перетікання (crossfade), коли переходжу за посиланням. Без складних ефектів. Адмінку /keystatic не чіпай.”
+
+The code passed Claude’s checks, but in the browser I saw the screens flicker and jump. My next prompt was:
+
+“Екрани блимають та стрибають при переході зі сторінку на сторінку. Прибери це”
+
+After that, the whole screen fades as one picture, and the jumps are gone.
+
+### Where AI got it wrong
+
+One day after a release, my case studies disappeared from the live site: the Works page was empty and case pages showed a 404 error. Claude had built the pages so that they refreshed on the server once a day, but the files with the case texts were not there. Its checks before publishing had not caught this. I noticed it when I opened my own site. Claude then found the cause, added the missing files and a safeguard: if the files can’t be read, the last working page stays online.
+
+## The week 1 plan and the result
+
+- **What I planned.** Six pages: Home, three case studies, About and Contact. The home page had nine blocks, including skills, my work with AI and testimonials, and accents in a purple gradient. The headline was “I make the complex clear, through design and AI”.
+- **What I got.** Home, About, Works and Contact, plus four case studies, all in English and German. The home page is shorter: the first screen, case studies, a scrolling strip of work areas, a short About me and the contact form. The palette is warm mocha.
+- **What changed and why.** I removed the skills block because it repeated the scrolling strip. My work with AI and the testimonials moved to the About page, so that the case studies come first. Mocha replaced purple because its warm, calm mood suits my teaching story better. I changed the headline because the first one described my approach, not the result.
 
 ![The Home, About, Works and Contact pages next to the numbers: 4 main pages, 2 languages, 8 colours, 8 text styles, 7 components](/images/work/portfolio-website/numbers-pockets.webp)
 

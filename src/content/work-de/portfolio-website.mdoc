@@ -12,6 +12,8 @@ coverAlt: >-
   Browserfenster und auf einem Smartphone.
 ---
 
+Kursprojekt an der GoIT School: meine eigene Portfolio-Website, online und im Einsatz.
+
 ![Die Startseite des Portfolios in einem Browserfenster und auf einem Smartphone](/images/work/portfolio-website/home-pockets.webp)
 
 Ich habe meine eigene Portfolio-Website auf Englisch und Deutsch gestaltet und veröffentlicht. Mein Ziel: Recruiter sollen innerhalb von 30 Sekunden verstehen, wer ich bin, und eine Case Study öffnen. Ich habe die Struktur geplant sowie das Interface und das Designsystem entwickelt. Den Code hat Claude nach meinen Vorgaben geschrieben.
@@ -31,6 +33,61 @@ Für Struktur, Design und Inhalte war ich allein verantwortlich. Claude lieferte
 - **Eine Überschrift über den Nutzen.** „Ich mache Komplexes verständlich – durch Design und KI“ habe ich ersetzt durch „Ich gestalte intuitive Produkte, die Menschen mögen und die sich für Unternehmen auszahlen“. Die neue Überschrift spricht über das Ergebnis und nicht nur über meine Arbeitsweise.
 - **Eine kürzere Startseite.** Den Block mit meinen Fähigkeiten habe ich mehrmals überarbeitet und schließlich entfernt, weil er das Laufband mit meinen Arbeitsbereichen wiederholte. Meine Arbeit mit KI und die Referenzen stehen auf der Seite „Über mich“: Zuerst sollen die Case Studies Interesse wecken, die Details sind für alle, die mehr wissen möchten.
 - **Besucher wählen die Sprache selbst.** Ich habe mich gegen eine automatische Erkennung der Browsersprache entschieden und stattdessen einen Umschalter EN / DE eingebaut. So öffnet sich ein Link immer in der Sprache, in der ich ihn geteilt habe.
+
+## Wie ich mit KI gearbeitet habe
+
+### Tools
+
+- **Figma:** das Layout des ersten Bildschirms, die Farbpalette und die Design-Tokens.
+- **Claude Code:** der gesamte Code, Entwürfe für einen Teil der Texte, die deutsche Übersetzung und Prüfungen der fertigen Seiten.
+- **Storybook:** ein Katalog des Designsystems, in dem ich jede Komponente und ihre Zustände prüfe.
+- **Keystatic:** ein Admin-Bereich, in dem ich die Case Studies bearbeite, ohne den Code anzufassen.
+- **GitHub und Vercel:** Versionsverlauf und Veröffentlichung.
+
+### Drei Prompts im Wortlaut
+
+Mit Claude schreibe ich auf Ukrainisch. Die Prompts stehen deshalb im Original, jeweils mit einer kurzen Erklärung auf Deutsch.
+
+**1. Die Überschrift.** Ich bat um fünf Überschriften mit Unterzeile, nur auf Grundlage meiner Faktenliste, mit begrenzter Wortzahl und einer Liste verbotener Floskeln.
+
+„На основі списку фактів напиши 5 варіантів заголовка першого екрана, до кожного — підзаголовок. Умови:
+
+- заголовок до 10 слів, підзаголовок до 25 слів;
+- заголовок каже, що я роблю і для кого; сама назва ролі UX/UI Designer AI UX/UI Engineer без продовження не підходить;
+- використовуй тільки факти зі списку; чого там немає, не вигадуй;
+- без слів «унікальний», «інноваційний», «креативний», «ключовий», «бездоганний», «пристрасть»;
+- без конструкцій «не лише…, а й…» і без переліків із трьох прикметників;
+- без тире всередині речення.
+
+Під кожним варіантом одним рядком напиши, на який факт він спирається.“
+
+Claude lieferte fünf Varianten und nannte zu jeder den passenden Fakt. In den nächsten Prompts habe ich die zweite und die fünfte kombiniert und meine Unterrichtserfahrung ergänzen lassen. Den Schluss habe ich selbst umgeschrieben: Aus „products that convert“ wurde „work for business“, weil ich keine Conversion-Zahlen vorweisen kann.
+
+**2. Der Block mit meinen Fähigkeiten.** Die Tags mit meinen Fähigkeiten gefielen mir nicht ganz, und ich fragte, ob man sie ganz entfernen könnte.
+
+„щось мені ці пігулки не зовсім подобаються. А якщо їх прибрати взагалі? Що ти думаєш?“
+
+Claude verglich die Tags mit dem Rest der Seite und zeigte, dass fast alle das Laufband oder den Text „Über mich“ wiederholten. Ich ließ den Block samt Komponente entfernen.
+
+**3. Der Wechsel zwischen den Seiten.** Ich bat um eine einfache, weiche Überblendung zwischen den Seiten, ohne komplizierte Effekte.
+
+„Додай простий плавний перехід між сторінками сайту — легке перетікання (crossfade), коли переходжу за посиланням. Без складних ефектів. Адмінку /keystatic не чіпай.“
+
+Der Code bestand die Prüfungen von Claude, doch im Browser sah ich, dass die Seiten flackerten und sprangen. Mein nächster Prompt lautete:
+
+„Екрани блимають та стрибають при переході зі сторінку на сторінку. Прибери це“
+
+Seitdem wird der ganze Bildschirm als ein Bild überblendet, und nichts springt mehr.
+
+### Wo die KI falsch lag
+
+Einen Tag nach einer Veröffentlichung verschwanden meine Case Studies von der Website: Die Projektseite war leer, und Case-Seiten zeigten den Fehler 404. Claude hatte die Seiten so gebaut, dass der Server sie einmal am Tag erneuert, aber die Dateien mit den Texten lagen dort nicht. Bei den Prüfungen vor der Veröffentlichung war das nicht aufgefallen. Bemerkt habe ich es, als ich meine eigene Website öffnete. Claude fand dann die Ursache, ergänzte die fehlenden Dateien und eine Absicherung: Lassen sich die Dateien nicht lesen, bleibt die letzte funktionierende Seite online.
+
+## Der Plan aus Woche 1 und das Ergebnis
+
+- **Was ich geplant hatte.** Sechs Seiten: Startseite, drei Case Studies, „Über mich“ und Kontakt. Die Startseite hatte neun Blöcke, darunter Fähigkeiten, meine Arbeit mit KI und Referenzen, dazu Akzente mit violettem Farbverlauf. Die Überschrift lautete „Ich mache Komplexes verständlich – durch Design und KI“.
+- **Was daraus wurde.** Startseite, „Über mich“, Projekte und Kontakt sowie vier Case Studies, alles auf Englisch und Deutsch. Die Startseite ist kürzer: erster Bildschirm, Case Studies, Laufband mit Arbeitsbereichen, ein kurzer Text über mich und das Kontaktformular. Die Farben sind warme Mokkatöne.
+- **Was sich geändert hat und warum.** Den Block mit den Fähigkeiten habe ich entfernt, weil er das Laufband wiederholte. Meine Arbeit mit KI und die Referenzen stehen jetzt auf der Seite „Über mich“, damit die Case Studies zuerst kommen. Mokka ersetzte Violett, weil die warme, ruhige Stimmung besser zu meiner Geschichte als Lehrerin passt. Die Überschrift habe ich geändert, weil die erste meine Arbeitsweise beschrieb und nicht das Ergebnis.
 
 ![Die Seiten Home, About, Works und Contact neben den Zahlen: 4 Hauptseiten, 2 Sprachen, 8 Farben, 8 Textstile, 7 Komponenten](/images/work/portfolio-website/numbers-pockets.webp)
 
