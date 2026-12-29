@@ -50,40 +50,15 @@ I was solely responsible for the structure, design and content. Claude produced 
 - **Keystatic:** an admin panel where I edit the case studies without touching the code.
 - **GitHub and Vercel:** version history and publishing.
 
-### Three prompts, word for word
+### Two prompts
 
-I write to Claude in Ukrainian, so the prompts are in the original, with a short explanation in English.
+**1. The case covers.** “Make the spaces for the case studies look like folders.”
 
-**1. The headline.** I asked for five headlines with subheadings, based only on facts I had listed, with word limits and a list of banned clichés.
+Claude drew ordinary folders with a tab. My next prompt was: “Can you suggest another folder shape?” I got four options. Claude recommended two others, but I chose the pocket, with the case peeking out of the top. It is now on every case card, and on hover the case slides out.
 
-“На основі списку фактів напиши 5 варіантів заголовка першого екрана, до кожного — підзаголовок. Умови:
+**2. Moving between pages.** “Add a simple, smooth transition between the site’s pages: a light crossfade when I follow a link. No complex effects. Don’t touch the /keystatic admin.”
 
-- заголовок до 10 слів, підзаголовок до 25 слів;
-- заголовок каже, що я роблю і для кого; сама назва ролі UX/UI Designer AI UX/UI Engineer без продовження не підходить;
-- використовуй тільки факти зі списку; чого там немає, не вигадуй;
-- без слів «унікальний», «інноваційний», «креативний», «ключовий», «бездоганний», «пристрасть»;
-- без конструкцій «не лише…, а й…» і без переліків із трьох прикметників;
-- без тире всередині речення.
-
-Під кожним варіантом одним рядком напиши, на який факт він спирається.”
-
-Claude gave me five options with the fact behind each one. In my next prompts I combined the second and the fifth and asked to add my teaching background. Then I rewrote the ending myself: “products that convert” became “work for business”, because I have no conversion figures to show.
-
-**2. The skills block.** I didn’t quite like the skill tags and asked what would happen if I removed them altogether.
-
-“щось мені ці пігулки не зовсім подобаються. А якщо їх прибрати взагалі? Що ти думаєш?”
-
-Claude compared the tags with the rest of the page and showed that almost all of them repeated the scrolling strip or the About me text. I had the block and its component removed.
-
-**3. Moving between pages.** I asked for a simple, soft crossfade between pages, without complex effects.
-
-“Додай простий плавний перехід між сторінками сайту — легке перетікання (crossfade), коли переходжу за посиланням. Без складних ефектів. Адмінку /keystatic не чіпай.”
-
-The code passed Claude’s checks, but in the browser I saw the screens flicker and jump. My next prompt was:
-
-“Екрани блимають та стрибають при переході зі сторінку на сторінку. Прибери це”
-
-After that, the whole screen fades as one picture, and the jumps are gone.
+The code passed Claude’s checks, but in the browser I saw a problem. My next prompt was: “The screens flicker and jump when I go from page to page. Remove this.” Now the whole screen fades as one picture.
 
 ### Where AI got it wrong
 
