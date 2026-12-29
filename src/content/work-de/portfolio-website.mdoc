@@ -12,11 +12,11 @@ coverAlt: >-
   Browserfenster und auf einem Smartphone.
 ---
 
-![Die Startseite des Portfolios in einem Browserfenster und auf einem Smartphone](/images/work/portfolio-website/home-pockets.webp)
+![Die Startseite des Portfolios in einem Browserfenster und auf einem Smartphone](/images/work/portfolio-website/home-seam.webp)
 
 Diese Portfolio-Website ist mein Kursprojekt an der GoIT School: Ich habe sie auf Englisch und Deutsch gestaltet und veröffentlicht. Mein Ziel: Recruiter sollen innerhalb von 30 Sekunden verstehen, wer ich bin, und eine Case Study öffnen. Ich habe die Struktur geplant sowie das Interface und das Designsystem entwickelt. Den Code hat Claude nach meinen Vorgaben geschrieben.
 
-![Die Seite „About“ mit der Überschrift „I came from teaching to designing clear digital products“](/images/work/portfolio-website/about-headline.webp)
+![Die Seite „About“ mit der Überschrift „I came from teaching to designing clear digital products“](/images/work/portfolio-website/about-seam.webp)
 
 ## Aufgabe und meine Rolle
 
@@ -24,7 +24,7 @@ Ich wollte meine Fähigkeiten und Case Studies zeigen und meinen Wechsel ins UX/
 
 Ich habe allein gearbeitet und war für Struktur, Design und Inhalte verantwortlich. Claude lieferte den Code, Entwürfe für einen Teil der Texte und die deutsche Übersetzung; ich habe die Ergebnisse geprüft und überarbeitet. Feedback bekam ich von meiner Mentorin bei GoIT.
 
-![Vorher und nachher: die erste Überschrift in englischer Übersetzung und die heutige](/images/work/portfolio-website/headline-before-after.webp)
+![Vorher und nachher: die erste Überschrift in englischer Übersetzung und die heutige](/images/work/portfolio-website/headline-seam.webp)
 
 ## Drei zentrale Entscheidungen
 
@@ -32,13 +32,13 @@ Ich habe allein gearbeitet und war für Struktur, Design und Inhalte verantwortl
 - **Eine kürzere Startseite.** Den Block mit meinen Fähigkeiten habe ich mehrmals überarbeitet und schließlich entfernt, weil er das Laufband mit meinen Arbeitsbereichen wiederholte. Meine Arbeit mit KI und die Referenzen stehen auf der Seite „Über mich“: Zuerst sollen die Case Studies Interesse wecken, die Details sind für alle, die mehr wissen möchten.
 - **Besucher wählen die Sprache selbst.** Ich habe mich gegen eine automatische Erkennung der Browsersprache entschieden und stattdessen einen Umschalter EN / DE eingebaut. So öffnet sich ein Link immer in der Sprache, in der ich ihn geteilt habe.
 
-![Fünf Tools und ihre Aufgaben: Figma für den ersten Bildschirm und die Farben, Claude Code für den gesamten Code, Storybook für das Designsystem, Keystatic für die Case Studies, GitHub und Vercel für die Veröffentlichung](/images/work/portfolio-website/ai-tools.webp)
+![Fünf Tools und ihre Aufgaben: Figma für den ersten Bildschirm und die Farben, Claude Code für den gesamten Code, Storybook für das Designsystem, Keystatic für die Case Studies, GitHub und Vercel für die Veröffentlichung](/images/work/portfolio-website/tools-seam.webp)
 
 ## Wie ich mit KI gearbeitet habe
 
 Ich habe entschieden, was entsteht und wie es aussieht, Claude hat den Code geschrieben. Den ersten Bildschirm und die Farben habe ich in Figma gestaltet, Claude Code hat den Bildschirm nach meinem Entwurf gebaut. Für die anderen Seiten ließ ich mir von Claude mehrere Layoutvarianten zeigen, wählte eine aus und verfeinerte sie Schritt für Schritt. In Storybook liegt das Designsystem, in Keystatic bearbeite ich die Case Studies, und über GitHub und Vercel wird die Website veröffentlicht.
 
-![Ein Prompt für einen Bereich mit Referenzen, darunter die erste Version der Karte mit einem Platzhalter-Zitat und die endgültige Karte in Taschenform mit Worten aus einer echten Referenz](/images/work/portfolio-website/ai-prompt-versions.webp)
+![Ein Prompt für einen Bereich mit Referenzen, darunter die erste Version der Karte mit einem Platzhalter-Zitat und die endgültige Karte in Taschenform mit Worten aus einer echten Referenz](/images/work/portfolio-website/prompt-seam.webp)
 
 ## Drei Prompts
 
@@ -46,7 +46,7 @@ Ich habe entschieden, was entsteht und wie es aussieht, Claude hat den Code gesc
 - **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” Zuerst standen dort Platzhalter-Zitate. Ich habe sie durch drei echte Referenzen ersetzt, diese kürzen lassen und für die Karten die Taschenform gewählt.
 - **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” Der Status war „Ready“, die Website war gebaut. Ein erfolgreicher Build macht aber nicht jedes Problem sichtbar, wie der nächste Abschnitt zeigt.
 
-![Die Seite „Works“ auf zwei Smartphones: ohne Case Studies am Tag nach einer Veröffentlichung, für diese Case Study nachgestellt, und nach der Korrektur wieder mit Case Studies](/images/work/portfolio-website/ai-missing-works.webp)
+![Die Seite „Works“ auf zwei Smartphones: ohne Case Studies am Tag nach einer Veröffentlichung, für diese Case Study nachgestellt, und nach der Korrektur wieder mit Case Studies](/images/work/portfolio-website/missing-seam.webp)
 
 ## Wo die KI falsch lag
 
@@ -54,7 +54,7 @@ Ich habe entschieden, was entsteht und wie es aussieht, Claude hat den Code gesc
 - **Was Claude übersehen hatte.** Der Server baut die Seiten einmal am Tag neu, damit die Jahreszahl im Footer aktuell bleibt. Die Dateien mit meinen Case Studies waren nicht auf den Server kopiert worden, deshalb fanden die neu gebauten Seiten keine. Direkt nach der Veröffentlichung sah alles gut aus, darum fiel es niemandem auf.
 - **Wie der Fehler behoben wurde.** Ich fragte Claude zuerst nach der Ursache und gab erst dann die Korrektur frei. Jetzt werden die Dateien immer mit der Website veröffentlicht. Sollten sie doch einmal fehlen, sehen Besucher weiterhin die letzte funktionierende Seite.
 
-![Die Seiten Home, About, Works und Contact neben den Zahlen: 4 Hauptseiten, 2 Sprachen, 8 Farben, 8 Textstile, 7 Komponenten](/images/work/portfolio-website/numbers-pockets.webp)
+![Die Seiten Home, About, Works und Contact neben den Zahlen: 4 Hauptseiten, 2 Sprachen, 8 Farben, 8 Textstile, 7 Komponenten](/images/work/portfolio-website/numbers-seam.webp)
 
 ## Ergebnis
 
@@ -62,7 +62,7 @@ Ich habe eine zweisprachige Website mit vier Hauptseiten und einer eigenen Seite
 
 Ob 30 Sekunden wirklich reichen, habe ich noch nicht getestet. Ich möchte den ersten Bildschirm Recruitern zeigen und beobachten, wie oft Besucher die Case Studies öffnen und mir schreiben.
 
-![Die Startseite auf Englisch mit vierzeiliger und auf Deutsch mit fünfzeiliger Überschrift, bei der die Case Studies weiter unten beginnen](/images/work/portfolio-website/english-german.webp)
+![Die Startseite auf Englisch mit vierzeiliger und auf Deutsch mit fünfzeiliger Überschrift, bei der die Case Studies weiter unten beginnen](/images/work/portfolio-website/languages-seam.webp)
 
 ## Was ich gelernt habe
 
