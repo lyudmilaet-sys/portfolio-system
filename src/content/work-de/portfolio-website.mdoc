@@ -16,13 +16,13 @@ coverAlt: >-
 
 Diese Portfolio-Website ist mein Kursprojekt an der GoIT School: Ich habe sie auf Englisch und Deutsch gestaltet und veröffentlicht. Mein Ziel: Recruiter sollen innerhalb von 30 Sekunden verstehen, wer ich bin, und eine Case Study öffnen. Ich habe die Struktur geplant sowie das Interface und das Designsystem entwickelt. Den Code hat Claude nach meinen Vorgaben geschrieben.
 
-![Die Seite „About“ mit der Überschrift „I came from teaching to designing clear digital products“](/images/work/portfolio-website/about-mocha.webp)
+![Die Seite „About“ mit der Überschrift „I came from teaching to designing clear digital products“](/images/work/portfolio-website/about-headline.webp)
 
 ## Aufgabe und meine Rolle
 
 Ich wollte meine Fähigkeiten und Case Studies zeigen und meinen Wechsel ins UX/UI Design nach 20 Jahren Englischunterricht erklären. Für alles hatte ich sieben Wochen Zeit. Parallel dazu lernte ich die Grundlagen der Webentwicklung, Claude Code und das Schreiben von Prompts.
 
-Für Struktur, Design und Inhalte war ich allein verantwortlich. Claude lieferte den Code, Entwürfe für einen Teil der Texte und die deutsche Übersetzung; ich habe die Ergebnisse geprüft und überarbeitet. Feedback bekam ich von meiner Mentorin bei GoIT.
+Ich habe allein gearbeitet und war für Struktur, Design und Inhalte verantwortlich. Claude lieferte den Code, Entwürfe für einen Teil der Texte und die deutsche Übersetzung; ich habe die Ergebnisse geprüft und überarbeitet. Feedback bekam ich von meiner Mentorin bei GoIT.
 
 ![Vorher und nachher: die erste Überschrift in englischer Übersetzung und die heutige](/images/work/portfolio-website/headline-before-after.webp)
 
@@ -36,21 +36,23 @@ Für Struktur, Design und Inhalte war ich allein verantwortlich. Claude lieferte
 
 ## Wie ich mit KI gearbeitet habe
 
-Ich habe entschieden, was entsteht und wie es aussieht, Claude hat den Code geschrieben. Den ersten Bildschirm und die Farben habe ich in Figma gestaltet, Claude Code hat daraus Seiten gebaut. In Storybook liegt das Designsystem, in Keystatic bearbeite ich die Case Studies, und über GitHub und Vercel wird die Website veröffentlicht.
+Ich habe entschieden, was entsteht und wie es aussieht, Claude hat den Code geschrieben. Den ersten Bildschirm und die Farben habe ich in Figma gestaltet, Claude Code hat den Bildschirm nach meinem Entwurf gebaut. Für die anderen Seiten ließ ich mir von Claude mehrere Layoutvarianten zeigen, wählte eine aus und verfeinerte sie Schritt für Schritt. In Storybook liegt das Designsystem, in Keystatic bearbeite ich die Case Studies, und über GitHub und Vercel wird die Website veröffentlicht.
 
-![Ein Prompt für einen Bereich mit Referenzen, darunter die Karte vorher mit einem Platzhalter-Zitat und nachher mit einer echten Referenz einer Mentorin in Taschenform](/images/work/portfolio-website/ai-prompt-reviews.webp)
+![Ein Prompt für einen Bereich mit Referenzen, darunter die erste Version der Karte mit einem Platzhalter-Zitat und die endgültige Karte in Taschenform mit Worten aus einer echten Referenz](/images/work/portfolio-website/ai-prompt-versions.webp)
 
 ## Drei Prompts
 
 - **Prompt 1:** “Turn the first screen from the attached mockup screenshot into code.” Die erste Version kam meinem Entwurf nahe. Später ließ ich den Bildschirm aus Komponenten des Designsystems neu aufbauen, damit alle Seiten denselben Regeln folgen.
-- **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” Zuerst standen dort Platzhalter-Zitate. Ich habe sie durch drei echte Referenzen ersetzt, kürzen lassen und für die Karten die Taschenform gewählt.
-- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” Der Status war „Ready“, die Website war gebaut. Ein erfolgreicher Build zeigt aber nicht jedes Problem, wie der nächste Abschnitt zeigt.
+- **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” Zuerst standen dort Platzhalter-Zitate. Ich habe sie durch drei echte Referenzen ersetzt, diese kürzen lassen und für die Karten die Taschenform gewählt.
+- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” Der Status war „Ready“, die Website war gebaut. Ein erfolgreicher Build macht aber nicht jedes Problem sichtbar, wie der nächste Abschnitt zeigt.
 
-![Die Seite „Works“ auf zwei Smartphones: ohne Case Studies am Tag nach einer Veröffentlichung, für diese Case Study nachgestellt, und nach der Korrektur wieder mit Case Studies](/images/work/portfolio-website/ai-missing-cases.webp)
+![Die Seite „Works“ auf zwei Smartphones: ohne Case Studies am Tag nach einer Veröffentlichung, für diese Case Study nachgestellt, und nach der Korrektur wieder mit Case Studies](/images/work/portfolio-website/ai-missing-works.webp)
 
 ## Wo die KI falsch lag
 
-Einen Tag nach einer Veröffentlichung verschwanden meine Case Studies von der Website: Claude hatte übersehen, dass ihre Dateien nicht auf dem Server lagen. Danach behob Claude den Fehler und ergänzte eine Absicherung.
+Einen Tag nach einer Veröffentlichung öffnete ich meine Website und sah meine Case Studies nicht mehr. Ich fragte Claude zuerst nach der Ursache und ließ den Fehler erst dann beheben.
+
+Die Seite wird einmal am Tag auf dem Server aktualisiert, und Claude hatte übersehen, dass die Dateien der Case Studies dort fehlten. Jetzt werden sie immer mit der Website veröffentlicht. Sollten sie doch einmal fehlen, sehen Besucher weiterhin die letzte funktionierende Seite.
 
 ![Die Seiten Home, About, Works und Contact neben den Zahlen: 4 Hauptseiten, 2 Sprachen, 8 Farben, 8 Textstile, 7 Komponenten](/images/work/portfolio-website/numbers-pockets.webp)
 
@@ -64,7 +66,7 @@ Ob 30 Sekunden wirklich reichen, habe ich noch nicht getestet. Ich möchte den e
 
 ## Was ich gelernt habe
 
-Dieses Projekt hat mir gezeigt, dass gutes Design nicht immer bedeutet, neue Elemente hinzuzufügen. Manchmal ist es die beste Lösung, Überflüssiges zu entfernen und das zu behalten, was die Nutzer wirklich brauchen.
+Den Block mit meinen Fähigkeiten habe ich mehrmals überarbeitet, bis ich merkte, dass die Startseite ohne ihn besser ist. Beim nächsten Mal frage ich zuerst, ob ein Block überhaupt nötig ist, und erst dann, wie er aussehen soll.
 
 In künftigen Projekten würde ich auf zwei Dinge mehr achten:
 

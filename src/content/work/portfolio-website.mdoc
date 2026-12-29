@@ -22,13 +22,13 @@ draft: false
 
 This portfolio website is my course project at GoIT School: I designed and launched it in English and German. My goal was for a recruiter to understand who I am and open a case study within 30 seconds. I planned the structure and designed the interface and design system, while Claude wrote the code under my direction.
 
-![The About page with the headline «I came from teaching to designing clear digital products»](/images/work/portfolio-website/about-mocha.webp)
+![The About page with the headline “I came from teaching to designing clear digital products”](/images/work/portfolio-website/about-headline.webp)
 
 ## The task and my role
 
 I needed to present my skills and case studies and explain my move into UX/UI after 20 years of teaching English. I had seven weeks for everything, while also learning the basics of web development, Claude Code and prompt writing.
 
-I was solely responsible for the structure, design and content. Claude produced the code, drafts of some texts and the German translation, and I reviewed and edited the results. My mentor at GoIT gave me feedback.
+I worked on my own and was responsible for the structure, design and content. Claude produced the code, drafts of some texts and the German translation, and I reviewed and edited the results. My mentor at GoIT gave me feedback.
 
 ![Before and after: the first headline, translated into English, and the current one](/images/work/portfolio-website/headline-before-after.webp)
 
@@ -42,21 +42,23 @@ I was solely responsible for the structure, design and content. Claude produced 
 
 ## How I worked with AI
 
-I decided what to build and how it should look, and Claude wrote the code. I designed the first screen and the colours in Figma, and Claude Code turned them into pages. Storybook holds the design system, in Keystatic I edit the case studies, and GitHub and Vercel publish the site.
+I decided what to build and how it should look, and Claude wrote the code. I designed the first screen and the colours in Figma, and Claude Code built the screen from my mockup. For the other pages, I asked Claude for several layout options, chose one and refined it step by step. Storybook holds the design system, in Keystatic I edit the case studies, and GitHub and Vercel publish the site.
 
-![A prompt asking for a Testimonials section, with the review card before, holding a placeholder quote, and after, with a real review from a mentor in a pocket-shaped card](/images/work/portfolio-website/ai-prompt-reviews.webp)
+![A prompt asking for a Testimonials section, with the first version of the review card, holding a placeholder quote, and the final one, a pocket-shaped card with words from a real review by a mentor](/images/work/portfolio-website/ai-prompt-versions.webp)
 
 ## Three prompts
 
 - **Prompt 1:** “Turn the first screen from the attached mockup screenshot into code.” The first version was close to my mockup. Later I had the screen rebuilt from design system components, so that every page follows the same rules.
 - **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” The section first had placeholder quotes. I replaced them with three real reviews, had them shortened and chose a pocket shape for the cards.
-- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” The status was “Ready” and the site was built. But a successful build doesn’t show every problem, as the next section shows.
+- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” The status was “Ready” and the site was built. But a successful build doesn’t reveal every problem, as the next section shows.
 
-![The Works page on two phones: without case studies the day after a release, recreated for this case, and with the case studies back after the fix](/images/work/portfolio-website/ai-missing-cases.webp)
+![The Works page on two phones: without case studies the day after a release, recreated for this case, and with the case studies back after the fix](/images/work/portfolio-website/ai-missing-works.webp)
 
 ## Where AI got it wrong
 
-A day after a release, my case studies disappeared from the live site: Claude had missed that their files were not on the server. It then fixed this and added a safeguard.
+A day after a release, I opened my live site and couldn’t see my case studies. I asked Claude for the cause first and only then had it fix the problem.
+
+The page refreshes on the server once a day, and Claude had missed that the case study files were not there. Now they are always published with the site. If they ever go missing again, visitors will still see the last working page.
 
 ![The Home, About, Works and Contact pages next to the numbers: 4 main pages, 2 languages, 8 colours, 8 text styles, 7 components](/images/work/portfolio-website/numbers-pockets.webp)
 
@@ -70,7 +72,7 @@ I haven’t yet tested whether 30 seconds is really enough. I plan to show the f
 
 ## What I learned
 
-This project taught me that good design doesn’t always mean adding new elements. Sometimes the best solution is to remove what is unnecessary and keep what the user really needs.
+I reworked the skills block several times before I saw that the home page was better without it. Next time, I will first ask whether a block is needed at all, and only then how it should look.
 
 In future projects, I would pay more attention to two things:
 
