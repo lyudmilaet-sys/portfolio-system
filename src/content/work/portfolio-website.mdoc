@@ -56,9 +56,9 @@ I decided what to build and how it should look, and Claude wrote the code. I des
 
 ## Where AI got it wrong
 
-A day after a release, I opened my live site and couldn’t see my case studies. I asked Claude for the cause first and only then had it fix the problem.
-
-The page refreshes on the server once a day, and Claude had missed that the case study files were not there. Now they are always published with the site. If they ever go missing again, visitors will still see the last working page.
+- **What I saw.** On 22 December, a day after a release, my Works page was empty. Instead of the case studies, it said “Case studies are on their way”, and links to them led to a 404 error.
+- **What Claude had missed.** The server rebuilds the pages once a day to keep the year in the footer up to date. The files with my case studies had not been copied to the server, so the rebuilt pages found none. Right after the release everything looked fine, so nobody noticed.
+- **How it was fixed.** I asked Claude for the cause first and only then approved the fix. Now the files are always published with the site. If they ever go missing again, visitors will still see the last working page.
 
 ![The Home, About, Works and Contact pages next to the numbers: 4 main pages, 2 languages, 8 colours, 8 text styles, 7 components](/images/work/portfolio-website/numbers-pockets.webp)
 
