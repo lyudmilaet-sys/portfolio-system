@@ -32,13 +32,25 @@ Für Struktur, Design und Inhalte war ich allein verantwortlich. Claude lieferte
 - **Eine kürzere Startseite.** Den Block mit meinen Fähigkeiten habe ich mehrmals überarbeitet und schließlich entfernt, weil er das Laufband mit meinen Arbeitsbereichen wiederholte. Meine Arbeit mit KI und die Referenzen stehen auf der Seite „Über mich“: Zuerst sollen die Case Studies Interesse wecken, die Details sind für alle, die mehr wissen möchten.
 - **Besucher wählen die Sprache selbst.** Ich habe mich gegen eine automatische Erkennung der Browsersprache entschieden und stattdessen einen Umschalter EN / DE eingebaut. So öffnet sich ein Link immer in der Sprache, in der ich ihn geteilt habe.
 
+![Fünf Tools und ihre Aufgaben: Figma für den ersten Bildschirm und die Farben, Claude Code für den gesamten Code, Storybook für das Designsystem, Keystatic für die Case Studies, GitHub und Vercel für die Veröffentlichung](/images/work/portfolio-website/ai-tools.webp)
+
 ## Wie ich mit KI gearbeitet habe
 
-- **Tools.** Figma für den ersten Bildschirm und die Farben, Claude Code für den Code, Storybook für das Designsystem, Keystatic zum Bearbeiten der Case Studies, GitHub und Vercel für die Veröffentlichung.
+Ich habe entschieden, was entsteht und wie es aussieht, Claude hat den Code geschrieben. Den ersten Bildschirm und die Farben habe ich in Figma gestaltet, Claude Code hat daraus Seiten gebaut. In Storybook liegt das Designsystem, in Keystatic bearbeite ich die Case Studies, und über GitHub und Vercel wird die Website veröffentlicht.
+
+![Ein Prompt für einen Bereich mit Referenzen, darunter die Karte vorher mit einem Platzhalter-Zitat und nachher mit einer echten Referenz einer Mentorin in Taschenform](/images/work/portfolio-website/ai-prompt-reviews.webp)
+
+## Drei Prompts
+
 - **Prompt 1:** “Turn the first screen from the attached mockup screenshot into code.” Die erste Version kam meinem Entwurf nahe. Später ließ ich den Bildschirm aus Komponenten des Designsystems neu aufbauen, damit alle Seiten denselben Regeln folgen.
 - **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” Zuerst standen dort Platzhalter-Zitate. Ich habe sie durch drei echte Referenzen ersetzt, kürzen lassen und für die Karten die Taschenform gewählt.
-- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” Der Status war „Ready“, die Website war gebaut. Ein erfolgreicher Build zeigt aber nicht jedes Problem, wie der nächste Punkt beweist.
-- **Wo die KI falsch lag.** Einen Tag nach einer Veröffentlichung verschwanden meine Case Studies von der Website: Claude hatte übersehen, dass ihre Dateien nicht auf dem Server lagen. Danach behob Claude den Fehler und ergänzte eine Absicherung.
+- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” Der Status war „Ready“, die Website war gebaut. Ein erfolgreicher Build zeigt aber nicht jedes Problem, wie der nächste Abschnitt zeigt.
+
+![Die Seite „Works“ auf zwei Smartphones: ohne Case Studies am Tag nach einer Veröffentlichung, für diese Case Study nachgestellt, und nach der Korrektur wieder mit Case Studies](/images/work/portfolio-website/ai-missing-cases.webp)
+
+## Wo die KI falsch lag
+
+Einen Tag nach einer Veröffentlichung verschwanden meine Case Studies von der Website: Claude hatte übersehen, dass ihre Dateien nicht auf dem Server lagen. Danach behob Claude den Fehler und ergänzte eine Absicherung.
 
 ![Die Seiten Home, About, Works und Contact neben den Zahlen: 4 Hauptseiten, 2 Sprachen, 8 Farben, 8 Textstile, 7 Komponenten](/images/work/portfolio-website/numbers-pockets.webp)
 

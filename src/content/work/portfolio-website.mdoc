@@ -38,13 +38,25 @@ I was solely responsible for the structure, design and content. Claude produced 
 - **A shorter home page.** I reworked the skills block several times, then removed it because it repeated the scrolling strip of work areas. I placed my AI workflow and testimonials on the About page: the case studies should spark interest first, and the details are for those who want to know more.
 - **Visitors choose the language.** I decided against detecting the browser language and added an EN / DE switch instead. This way, a link always opens in the language I shared it in.
 
+![Five tools and what each was for: Figma for the first screen and colours, Claude Code for all the code, Storybook for the design system, Keystatic for the case studies, GitHub and Vercel for publishing](/images/work/portfolio-website/ai-tools.webp)
+
 ## How I worked with AI
 
-- **Tools.** Figma for the first screen and the colours, Claude Code for the code, Storybook for the design system, Keystatic for editing the case studies, GitHub and Vercel for publishing.
+I decided what to build and how it should look, and Claude wrote the code. I designed the first screen and the colours in Figma, and Claude Code turned them into pages. Storybook holds the design system, in Keystatic I edit the case studies, and GitHub and Vercel publish the site.
+
+![A prompt asking for a Testimonials section, with the review card before, holding a placeholder quote, and after, with a real review from a mentor in a pocket-shaped card](/images/work/portfolio-website/ai-prompt-reviews.webp)
+
+## Three prompts
+
 - **Prompt 1:** “Turn the first screen from the attached mockup screenshot into code.” The first version was close to my mockup. Later I had the screen rebuilt from design system components, so that every page follows the same rules.
 - **Prompt 2:** “Add a new “Testimonials” section to the page: three reviews with a name, a role and a short text. Follow CLAUDE.md and the project’s design system. Show me a preview.” The section first had placeholder quotes. I replaced them with three real reviews, had them shortened and chose a pocket shape for the cards.
-- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” The status was “Ready” and the site was built. But a successful build doesn’t show every problem, as the next point proves.
-- **Where AI got it wrong.** A day after a release, my case studies disappeared from the live site: Claude had missed that their files were not on the server. It then fixed this and added a safeguard.
+- **Prompt 3:** “Check the latest deployment of this project via the Vercel CLI: the status, the address and whether the site was built. If the build failed, find the error in the build logs. Don’t fix anything without my confirmation.” The status was “Ready” and the site was built. But a successful build doesn’t show every problem, as the next section shows.
+
+![The Works page on two phones: without case studies the day after a release, recreated for this case, and with the case studies back after the fix](/images/work/portfolio-website/ai-missing-cases.webp)
+
+## Where AI got it wrong
+
+A day after a release, my case studies disappeared from the live site: Claude had missed that their files were not on the server. It then fixed this and added a safeguard.
 
 ![The Home, About, Works and Contact pages next to the numbers: 4 main pages, 2 languages, 8 colours, 8 text styles, 7 components](/images/work/portfolio-website/numbers-pockets.webp)
 
