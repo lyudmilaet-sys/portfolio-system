@@ -99,12 +99,20 @@
  * First-screen entrance (src/components/motion/IntroReveal.tsx): its parts stay hidden from the very first
  * paint, so they don't flash before the animation shows them — also with «reduce motion», where they fade in
  * without moving. Only when scripts run; a browser that can't tell («scripting» unknown) shows everything at
- * once. If the script never arrives, the parts appear on their own after 3 s.
+ * once. If the script is late or never arrives, the parts appear on their own: the first screen after 1 s (on a slow
+ * phone the text must not wait for the script), the parts that appear on scroll after 3 s.
  */
 @media (scripting: enabled) {
   [data-intro],
   [data-reveal] {
     visibility: hidden;
+  }
+
+  [data-intro] {
+    animation: intro-fallback 0s 1s forwards;
+  }
+
+  [data-reveal] {
     animation: intro-fallback 0s 3s forwards;
   }
 }

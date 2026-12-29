@@ -16,8 +16,8 @@ import { openedTo, shown, withoutCssTransitions } from "./shared";
  * no rise, the title as a whole, the photo fades instead of opening.
  *
  * No flash before the animation: globals.css hides [data-intro] from the first paint (only when scripts run, also
- * with «reduce motion») and shows it after 3 s anyway, in case the script never arrives. If the parts are already
- * visible when this runs (the 3 s fallback came first), nothing moves.
+ * with «reduce motion») and shows it after 1 s anyway, in case the script is late (a slow phone). If the parts are already
+ * visible when this runs (the 1 s fallback came first), nothing moves.
  */
 
 // Start of each part on the timeline (seconds). Last part (buttons) ends near 1.3 s, under the 1.5 s limit.
