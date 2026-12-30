@@ -78,11 +78,12 @@
 - Заголовок: How I work with AI
 - Вступ: I go through the whole process, from research to interactive prototypes, and use AI tools at every step. Here is how it worked in Old Lion.
 - Етапи — картки (етап — інструмент — речення). Dec 3, 2026, з переходом на картки Claude прибрав із речень назви інструментів, бо вони стоять великим шрифтом над реченням; затверджено Liudmyla, Dec 3, 2026:
-  - Research — Copilot — Analysed reviews of competing apps and turned them into a list of user pain points.
-  - Interfaces — Claude — Created the app’s interfaces.
-  - Illustrations — ChatGPT, Recraft — Made the illustrations.
-  - Motion — Figma Make — Created the animations.
+  - Research — Copilot — I analysed reviews of competing apps and turned them into a list of user pain points.
+  - Interfaces — Claude — I explored UI options, chose the best ones and refined them into the final screens.
+  - Illustrations — ChatGPT, Recraft — I generated illustrations and picked those that fit the publisher’s brand.
+  - Motion — Figma Make — I decided what should move and built the animations.
   - Code — AI-assisted code — I also build code with AI, though I’m not a professional developer. (Назви інструмента для коду у фактах немає; «AI-assisted code» затверджено, конкретний інструмент можна поставити пізніше.)
+- Нова редакція карток від «I» (Dec 30, 2026, запропонував Claude, затверджено Liudmyla): видно, що рішення її, а AI — інструмент.
 - Claude — інтерфейси, як у facts.md (підтверджено Liudmyla, Dec 3, 2026; plan.md виправлено). Речення «This website is an example: I built it with Claude Code on a design system of my own» запропоновано, але не додано.
 
 **Заклик** (`#next`) — чернетка Claude з фактів («Умови роботи»), затверджено Liudmyla, Dec 3, 2026.

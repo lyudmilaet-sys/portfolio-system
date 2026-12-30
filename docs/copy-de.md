@@ -117,10 +117,10 @@ Dec 18, 2026 · переклад Claude з англійських текстів
 | Alt фото | Liudmyla at a viewpoint above a forest and sandstone rocks | Liudmyla an einem Aussichtspunkt über einem Wald und Sandsteinfelsen |
 | Заголовок | How I work with AI | Wie ich mit KI arbeite |
 | Вступ | I go through the whole process, from research to interactive prototypes, and use AI tools at every step. Here is how it worked in Old Lion. | Ich begleite den gesamten Prozess – von der Recherche bis zu interaktiven Prototypen – und nutze bei jedem Schritt KI-Tools. So hat es bei Old Lion funktioniert. |
-| Картка Research — Copilot | Analysed reviews of competing apps and turned them into a list of user pain points. | Bewertungen konkurrierender Apps analysiert und daraus eine Liste von Pain Points der Nutzer erstellt. |
-| Картка Interfaces — Claude | Created the app’s interfaces. | Die Interfaces der App erstellt. |
-| Картка Illustrations — ChatGPT, Recraft | Made the illustrations. | Die Illustrationen erstellt. |
-| Картка Motion — Figma Make | Created the animations. | Die Animationen erstellt. |
+| Картка Research — Copilot | I analysed reviews of competing apps and turned them into a list of user pain points. | Ich habe Bewertungen konkurrierender Apps analysiert und daraus eine Liste von Pain Points der Nutzer erstellt. |
+| Картка Interfaces — Claude | I explored UI options, chose the best ones and refined them into the final screens. | Ich habe UI-Varianten erkundet, die besten ausgewählt und zu fertigen Screens ausgearbeitet. |
+| Картка Illustrations — ChatGPT, Recraft | I generated illustrations and picked those that fit the publisher’s brand. | Ich habe Illustrationen generiert und die ausgewählt, die zur Marke des Verlags passen. |
+| Картка Motion — Figma Make | I decided what should move and built the animations. | Ich habe entschieden, was sich bewegen soll, und die Animationen erstellt. |
 | Картка Code — AI-assisted code | I also build code with AI, though I’m not a professional developer. | Mit KI schreibe ich auch Code, obwohl ich keine professionelle Entwicklerin bin. |
 | Назви етапів | Research · Interfaces · Illustrations · Motion · Code | Recherche · Interfaces · Illustrationen · Motion · Code |
 | Інструмент для коду | AI-assisted code | KI-gestützter Code |
